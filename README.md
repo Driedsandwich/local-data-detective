@@ -74,13 +74,17 @@ npm run build -- --from-raw
 
 `fetch:data` は 2026 年版 CSV と解説 PDF を元の取得記録の URL から取り直し、サイズと SHA-256 が一致した原本だけを採用します。CSV の Shift_JIS（CP932系）はビルド時に読み取ります。取得日時、URL、バイト数、SHA-256 は [source-manifest.json](data/manifests/source-manifest.json) に収録しています。配布物には必要な地域・年・項目だけを収録しました。元の行番号とセルの文字列を保持しています。画面、API の生成、MCP は [stat-core](packages/stat-core/src/index.ts) の計算をまとめた `site/assets/engine.js` を使います。
 
+原本と Playwright のブラウザを用意し、`npm run screens -- --cross-browser && npm run facts` で撮影・測定した同じ `check.json` からブラウザ測定値を含む `facts.json` を更新します。
+
+`npm run check:pages` で、公開時と同じ `/local-data-detective/` 配下でトップ、API の応答とスキーマ、`openapi.json`、`llms.txt`、独自404からの復帰、元表とカード保存を確認できます。撮影と同じ Chromium 環境を使います。
+
 ## 提出資料用の成果物
 
 [画面の写しと測定結果](submission/screens/) に 1440px と 390px での操作を収録しました。[図](submission/figures/) の SVG は文字を編集できます。[実測値](submission/facts.json) には原本の行列数、使用した系列、試験件数が入っています。
 
 `npm run screens` は Playwright 対応の Chromium と OS のブラウザ実行ライブラリを使います。Chromium をこの作業フォルダに導入する場合は `PLAYWRIGHT_BROWSERS_PATH=.playwright npm exec -- playwright-core install chromium` を実行し、撮影時にも同じ `PLAYWRIGHT_BROWSERS_PATH` を指定します。既存の実行ファイルを使う場合は `DETECTIVE_CHROMIUM` で指定します。`npm run figures` は SVG を作り、原本のある状態で `npm run facts` を実行すると、試験と型検査を再実行して実測値を更新します。
 
-Playwright の WebKit と Firefox も導入した環境では `npm run screens -- --cross-browser` で幅390pxの各問題・各操作のはみ出しを `check.json` に追記できます。
+Playwright の WebKit と Firefox を導入すると、`--cross-browser` で幅390pxの各問題・各操作のはみ出しも測定できます。測定できなかったブラウザは状況だけを記録します。画像を保持したまま現行の画面を測定する場合は `npm run screens -- --cross-browser --measure-only` を使います。同梱の PNG は撮影済みの画像で、`check.json` の `capture_mode` が「測定のみ」の場合は画像とは別の実行です。
 
 ## 出典と加工
 

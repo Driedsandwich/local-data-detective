@@ -44,13 +44,16 @@ export function documentOpenAPI(index) {
           evidence_ids: strings,
         }),
         Index: withEnvelope({ endpoints: { type: 'object' } }),
-        Challenges: withEnvelope({ topics: array(object({
-          id: string, label: string, questions: array(object({
-            id: reference('QuestionId'), title: string, hypothesis: string, series: strings,
-            regions: array(object({ code: string, name: string })), years: array({ type: 'integer' }),
-            control: { enum: ['view', 'axis', 'year'] }, options: strings, observations: string, results: string,
+        Challenges: withEnvelope({
+          answers: object({ correct: string, revise: string, incomparable: string }),
+          topics: array(object({
+            id: string, label: string, questions: array(object({
+              id: reference('QuestionId'), title: string, hypothesis: string, series: strings,
+              regions: array(object({ code: string, name: string })), years: array({ type: 'integer' }),
+              control: { enum: ['view', 'axis', 'year'] }, options: strings, observations: string, results: string,
+            })),
           })),
-        })) }),
+        }),
         QuestionId: { enum: ['Q1', 'Q2', 'Q3', 'Q4', 'Q5', 'Q6'] },
         Evidence: object({
           dataset_version: string, area_code: string, item_code: string, year: { type: ['integer', 'null'] },

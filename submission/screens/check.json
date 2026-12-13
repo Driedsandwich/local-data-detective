@@ -1,28 +1,8 @@
 {
   "browser": "Chromium 143.0.7499.4",
   "mount_path": "/local-data-detective/",
-  "screenshots": [
-    "1440-01-initial.png",
-    "1440-02-share.png",
-    "1440-03-card.png",
-    "1440-07-q2-share.png",
-    "1440-04-axis.png",
-    "1440-08-q4-cropped.png",
-    "1440-05-year-original.png",
-    "1440-06-year-aligned.png",
-    "1440-09-q6-original.png",
-    "1440-10-q6-aligned.png",
-    "390-01-initial.png",
-    "390-02-share.png",
-    "390-03-card.png",
-    "390-07-q2-share.png",
-    "390-04-axis.png",
-    "390-08-q4-cropped.png",
-    "390-05-year-original.png",
-    "390-06-year-aligned.png",
-    "390-09-q6-original.png",
-    "390-10-q6-aligned.png"
-  ],
+  "capture_mode": "測定のみ",
+  "screenshots": [],
   "overflow_390_px": 0,
   "minimum_measured_control_height_px": 44,
   "states": [
@@ -35,13 +15,27 @@
       "overflow_px": 0,
       "smallest_control_px": 44,
       "japanese_text_width_px": 54,
+      "plot_width_px": 763,
+      "bar_widths_px": [
+        147.95095825195312,
+        147.95098876953125
+      ],
       "svg_text_clipped_count": 0,
       "svg_value_label_overlaps": 0,
+      "finding_frame": {
+        "scroll_y_px": 0,
+        "finding_top_px": 735.96875,
+        "finding_bottom_px": 775.96875,
+        "next_action_top_px": 783.96875,
+        "next_action_bottom_px": 827.96875,
+        "both_visible": true
+      },
       "first_view": {
         "chart_top_px": 186,
         "chart_height_px": 411,
         "plot_axis_height_px": 254,
-        "card_link_bottom_px": 828
+        "card_link_bottom_px": 828,
+        "scroll_y_px": 0
       }
     },
     {
@@ -53,13 +47,33 @@
       "overflow_px": 0,
       "smallest_control_px": 44,
       "japanese_text_width_px": 54,
+      "plot_width_px": 763,
+      "bar_widths_px": [
+        147.95095825195312,
+        147.95098876953125
+      ],
       "svg_text_clipped_count": 0,
       "svg_value_label_overlaps": 0,
+      "finding_frame": {
+        "scroll_y_px": 0,
+        "finding_top_px": 735.96875,
+        "finding_bottom_px": 799.96875,
+        "next_action_top_px": 807.96875,
+        "next_action_bottom_px": 851.96875,
+        "both_visible": true
+      },
       "first_view": {
         "chart_top_px": 186,
         "chart_height_px": 411,
         "plot_axis_height_px": 254,
-        "card_link_bottom_px": 852
+        "card_link_bottom_px": 852,
+        "scroll_y_px": 0
+      },
+      "rail_font_px": {
+        "name": 16,
+        "value": 20,
+        "denominator.total strong": 16,
+        "share": 16
       }
     },
     {
@@ -71,8 +85,21 @@
       "overflow_px": 0,
       "smallest_control_px": 44,
       "japanese_text_width_px": 54,
+      "plot_width_px": 763,
+      "bar_widths_px": [
+        147.95095825195312,
+        147.95098876953125
+      ],
       "svg_text_clipped_count": 0,
-      "svg_value_label_overlaps": 0
+      "svg_value_label_overlaps": 0,
+      "finding_frame": {
+        "scroll_y_px": 0,
+        "finding_top_px": 735.96875,
+        "finding_bottom_px": 799.96875,
+        "next_action_top_px": 807.96875,
+        "next_action_bottom_px": 851.96875,
+        "both_visible": true
+      }
     },
     {
       "state": "03-card",
@@ -83,8 +110,21 @@
       "overflow_px": 0,
       "smallest_control_px": 44,
       "japanese_text_width_px": 54,
+      "plot_width_px": 763,
+      "bar_widths_px": [
+        147.95095825195312,
+        147.95098876953125
+      ],
       "svg_text_clipped_count": 0,
-      "svg_value_label_overlaps": 0
+      "svg_value_label_overlaps": 0,
+      "finding_frame": {
+        "scroll_y_px": 667,
+        "finding_top_px": 68.96875,
+        "finding_bottom_px": 132.96875,
+        "next_action_top_px": 140.96875,
+        "next_action_bottom_px": 184.96875,
+        "both_visible": true
+      }
     },
     {
       "state": "Q2-count",
@@ -95,8 +135,21 @@
       "overflow_px": 0,
       "smallest_control_px": 44,
       "japanese_text_width_px": 54,
+      "plot_width_px": 763,
+      "bar_widths_px": [
+        147.95095825195312,
+        147.95098876953125
+      ],
       "svg_text_clipped_count": 0,
-      "svg_value_label_overlaps": 0
+      "svg_value_label_overlaps": 0,
+      "finding_frame": {
+        "scroll_y_px": 0,
+        "finding_top_px": 735.96875,
+        "finding_bottom_px": 775.96875,
+        "next_action_top_px": 783.96875,
+        "next_action_bottom_px": 827.96875,
+        "both_visible": true
+      }
     },
     {
       "state": "07-q2-share",
@@ -107,8 +160,21 @@
       "overflow_px": 0,
       "smallest_control_px": 44,
       "japanese_text_width_px": 54,
+      "plot_width_px": 763,
+      "bar_widths_px": [
+        147.95095825195312,
+        147.95098876953125
+      ],
       "svg_text_clipped_count": 0,
-      "svg_value_label_overlaps": 0
+      "svg_value_label_overlaps": 0,
+      "finding_frame": {
+        "scroll_y_px": 0,
+        "finding_top_px": 735.96875,
+        "finding_bottom_px": 799.96875,
+        "next_action_top_px": 807.96875,
+        "next_action_bottom_px": 851.96875,
+        "both_visible": true
+      }
     },
     {
       "state": "Q3-zero",
@@ -119,8 +185,21 @@
       "overflow_px": 0,
       "smallest_control_px": 44,
       "japanese_text_width_px": 54,
+      "plot_width_px": 763,
+      "bar_widths_px": [
+        147.95095825195312,
+        147.95098876953125
+      ],
       "svg_text_clipped_count": 0,
-      "svg_value_label_overlaps": 0
+      "svg_value_label_overlaps": 0,
+      "finding_frame": {
+        "scroll_y_px": 0,
+        "finding_top_px": 735.96875,
+        "finding_bottom_px": 775.96875,
+        "next_action_top_px": 783.96875,
+        "next_action_bottom_px": 827.96875,
+        "both_visible": true
+      }
     },
     {
       "state": "04-axis",
@@ -131,8 +210,21 @@
       "overflow_px": 0,
       "smallest_control_px": 44,
       "japanese_text_width_px": 54,
+      "plot_width_px": 763,
+      "bar_widths_px": [
+        147.95095825195312,
+        147.95098876953125
+      ],
       "svg_text_clipped_count": 0,
-      "svg_value_label_overlaps": 0
+      "svg_value_label_overlaps": 0,
+      "finding_frame": {
+        "scroll_y_px": 0,
+        "finding_top_px": 735.96875,
+        "finding_bottom_px": 775.96875,
+        "next_action_top_px": 783.96875,
+        "next_action_bottom_px": 827.96875,
+        "both_visible": true
+      }
     },
     {
       "state": "Q4-zero",
@@ -143,8 +235,21 @@
       "overflow_px": 0,
       "smallest_control_px": 44,
       "japanese_text_width_px": 54,
+      "plot_width_px": 763,
+      "bar_widths_px": [
+        147.95095825195312,
+        147.95098876953125
+      ],
       "svg_text_clipped_count": 0,
-      "svg_value_label_overlaps": 0
+      "svg_value_label_overlaps": 0,
+      "finding_frame": {
+        "scroll_y_px": 0,
+        "finding_top_px": 735.96875,
+        "finding_bottom_px": 775.96875,
+        "next_action_top_px": 783.96875,
+        "next_action_bottom_px": 827.96875,
+        "both_visible": true
+      }
     },
     {
       "state": "08-q4-cropped",
@@ -155,8 +260,21 @@
       "overflow_px": 0,
       "smallest_control_px": 44,
       "japanese_text_width_px": 54,
+      "plot_width_px": 763,
+      "bar_widths_px": [
+        147.95095825195312,
+        147.95098876953125
+      ],
       "svg_text_clipped_count": 0,
-      "svg_value_label_overlaps": 0
+      "svg_value_label_overlaps": 0,
+      "finding_frame": {
+        "scroll_y_px": 0,
+        "finding_top_px": 735.96875,
+        "finding_bottom_px": 775.96875,
+        "next_action_top_px": 783.96875,
+        "next_action_bottom_px": 827.96875,
+        "both_visible": true
+      }
     },
     {
       "state": "05-year-original",
@@ -167,8 +285,21 @@
       "overflow_px": 0,
       "smallest_control_px": 44,
       "japanese_text_width_px": 54,
+      "plot_width_px": 763,
+      "bar_widths_px": [
+        147.95095825195312,
+        147.95098876953125
+      ],
       "svg_text_clipped_count": 0,
-      "svg_value_label_overlaps": 0
+      "svg_value_label_overlaps": 0,
+      "finding_frame": {
+        "scroll_y_px": 0,
+        "finding_top_px": 735.96875,
+        "finding_bottom_px": 823.96875,
+        "next_action_top_px": 831.96875,
+        "next_action_bottom_px": 875.96875,
+        "both_visible": true
+      }
     },
     {
       "state": "06-year-aligned",
@@ -179,8 +310,21 @@
       "overflow_px": 0,
       "smallest_control_px": 44,
       "japanese_text_width_px": 54,
+      "plot_width_px": 763,
+      "bar_widths_px": [
+        147.95095825195312,
+        147.95098876953125
+      ],
       "svg_text_clipped_count": 0,
-      "svg_value_label_overlaps": 0
+      "svg_value_label_overlaps": 0,
+      "finding_frame": {
+        "scroll_y_px": 0,
+        "finding_top_px": 735.96875,
+        "finding_bottom_px": 775.96875,
+        "next_action_top_px": 783.96875,
+        "next_action_bottom_px": 827.96875,
+        "both_visible": true
+      }
     },
     {
       "state": "09-q6-original",
@@ -191,8 +335,22 @@
       "overflow_px": 0,
       "smallest_control_px": 44,
       "japanese_text_width_px": 54,
+      "plot_width_px": 763,
+      "bar_widths_px": [
+        147.950927734375,
+        147.950927734375,
+        147.95098876953125
+      ],
       "svg_text_clipped_count": 0,
-      "svg_value_label_overlaps": 0
+      "svg_value_label_overlaps": 0,
+      "finding_frame": {
+        "scroll_y_px": 0,
+        "finding_top_px": 735.96875,
+        "finding_bottom_px": 871.96875,
+        "next_action_top_px": 879.96875,
+        "next_action_bottom_px": 923.96875,
+        "both_visible": true
+      }
     },
     {
       "state": "10-q6-aligned",
@@ -203,8 +361,23 @@
       "overflow_px": 0,
       "smallest_control_px": 44,
       "japanese_text_width_px": 54,
+      "plot_width_px": 763,
+      "bar_widths_px": [
+        119.96023559570312,
+        119.96023559570312,
+        119.960205078125,
+        119.960205078125
+      ],
       "svg_text_clipped_count": 0,
-      "svg_value_label_overlaps": 0
+      "svg_value_label_overlaps": 0,
+      "finding_frame": {
+        "scroll_y_px": 0,
+        "finding_top_px": 735.96875,
+        "finding_bottom_px": 847.96875,
+        "next_action_top_px": 855.96875,
+        "next_action_bottom_px": 899.96875,
+        "both_visible": true
+      }
     },
     {
       "state": "01-initial",
@@ -215,13 +388,27 @@
       "overflow_px": 0,
       "smallest_control_px": 44,
       "japanese_text_width_px": 54,
+      "plot_width_px": 202,
+      "bar_widths_px": [
+        65,
+        65
+      ],
       "svg_text_clipped_count": 0,
       "svg_value_label_overlaps": 0,
+      "finding_frame": {
+        "scroll_y_px": 0,
+        "finding_top_px": 739.046875,
+        "finding_bottom_px": 779.046875,
+        "next_action_top_px": 787.046875,
+        "next_action_bottom_px": 831.046875,
+        "both_visible": true
+      },
       "first_view": {
         "chart_top_px": 228,
         "chart_height_px": 357,
         "plot_axis_height_px": 210,
-        "card_link_bottom_px": 831
+        "card_link_bottom_px": 831,
+        "scroll_y_px": 0
       }
     },
     {
@@ -233,13 +420,33 @@
       "overflow_px": 0,
       "smallest_control_px": 44,
       "japanese_text_width_px": 54,
+      "plot_width_px": 202,
+      "bar_widths_px": [
+        65,
+        65
+      ],
       "svg_text_clipped_count": 0,
       "svg_value_label_overlaps": 0,
+      "finding_frame": {
+        "scroll_y_px": 0,
+        "finding_top_px": 772.5,
+        "finding_bottom_px": 836.5,
+        "next_action_top_px": 844.5,
+        "next_action_bottom_px": 888.5,
+        "both_visible": true
+      },
       "first_view": {
         "chart_top_px": 228,
-        "chart_height_px": 391,
+        "chart_height_px": 390,
         "plot_axis_height_px": 210,
-        "card_link_bottom_px": 890
+        "card_link_bottom_px": 889,
+        "scroll_y_px": 0
+      },
+      "rail_font_px": {
+        "name": 16,
+        "value": 17,
+        "denominator.total strong": 16,
+        "share": 16
       }
     },
     {
@@ -251,8 +458,21 @@
       "overflow_px": 0,
       "smallest_control_px": 44,
       "japanese_text_width_px": 54,
+      "plot_width_px": 202,
+      "bar_widths_px": [
+        65,
+        65
+      ],
       "svg_text_clipped_count": 0,
-      "svg_value_label_overlaps": 0
+      "svg_value_label_overlaps": 0,
+      "finding_frame": {
+        "scroll_y_px": 0,
+        "finding_top_px": 772.5,
+        "finding_bottom_px": 836.5,
+        "next_action_top_px": 844.5,
+        "next_action_bottom_px": 888.5,
+        "both_visible": true
+      }
     },
     {
       "state": "03-card",
@@ -263,8 +483,21 @@
       "overflow_px": 0,
       "smallest_control_px": 44,
       "japanese_text_width_px": 54,
+      "plot_width_px": 202,
+      "bar_widths_px": [
+        65,
+        65
+      ],
       "svg_text_clipped_count": 0,
-      "svg_value_label_overlaps": 0
+      "svg_value_label_overlaps": 0,
+      "finding_frame": {
+        "scroll_y_px": 885,
+        "finding_top_px": -112.5,
+        "finding_bottom_px": -48.5,
+        "next_action_top_px": -40.5,
+        "next_action_bottom_px": 3.5,
+        "both_visible": false
+      }
     },
     {
       "state": "Q2-count",
@@ -275,8 +508,21 @@
       "overflow_px": 0,
       "smallest_control_px": 44,
       "japanese_text_width_px": 54,
+      "plot_width_px": 202,
+      "bar_widths_px": [
+        65,
+        65
+      ],
       "svg_text_clipped_count": 0,
-      "svg_value_label_overlaps": 0
+      "svg_value_label_overlaps": 0,
+      "finding_frame": {
+        "scroll_y_px": 0,
+        "finding_top_px": 777.3125,
+        "finding_bottom_px": 817.3125,
+        "next_action_top_px": 825.3125,
+        "next_action_bottom_px": 869.3125,
+        "both_visible": true
+      }
     },
     {
       "state": "07-q2-share",
@@ -287,8 +533,21 @@
       "overflow_px": 0,
       "smallest_control_px": 44,
       "japanese_text_width_px": 54,
+      "plot_width_px": 202,
+      "bar_widths_px": [
+        65,
+        65
+      ],
       "svg_text_clipped_count": 0,
-      "svg_value_label_overlaps": 0
+      "svg_value_label_overlaps": 0,
+      "finding_frame": {
+        "scroll_y_px": 56,
+        "finding_top_px": 759.6875,
+        "finding_bottom_px": 847.6875,
+        "next_action_top_px": 855.6875,
+        "next_action_bottom_px": 899.6875,
+        "both_visible": true
+      }
     },
     {
       "state": "Q3-zero",
@@ -299,8 +558,21 @@
       "overflow_px": 0,
       "smallest_control_px": 44,
       "japanese_text_width_px": 54,
+      "plot_width_px": 202,
+      "bar_widths_px": [
+        65,
+        65
+      ],
       "svg_text_clipped_count": 0,
-      "svg_value_label_overlaps": 0
+      "svg_value_label_overlaps": 0,
+      "finding_frame": {
+        "scroll_y_px": 2,
+        "finding_top_px": 783.734375,
+        "finding_bottom_px": 847.734375,
+        "next_action_top_px": 855.734375,
+        "next_action_bottom_px": 899.734375,
+        "both_visible": true
+      }
     },
     {
       "state": "04-axis",
@@ -311,8 +583,21 @@
       "overflow_px": 0,
       "smallest_control_px": 44,
       "japanese_text_width_px": 54,
+      "plot_width_px": 202,
+      "bar_widths_px": [
+        65,
+        65
+      ],
       "svg_text_clipped_count": 0,
-      "svg_value_label_overlaps": 0
+      "svg_value_label_overlaps": 0,
+      "finding_frame": {
+        "scroll_y_px": 2,
+        "finding_top_px": 783.734375,
+        "finding_bottom_px": 847.734375,
+        "next_action_top_px": 855.734375,
+        "next_action_bottom_px": 899.734375,
+        "both_visible": true
+      }
     },
     {
       "state": "Q4-zero",
@@ -323,8 +608,21 @@
       "overflow_px": 0,
       "smallest_control_px": 44,
       "japanese_text_width_px": 54,
+      "plot_width_px": 202,
+      "bar_widths_px": [
+        65,
+        65
+      ],
       "svg_text_clipped_count": 0,
-      "svg_value_label_overlaps": 0
+      "svg_value_label_overlaps": 0,
+      "finding_frame": {
+        "scroll_y_px": 2,
+        "finding_top_px": 783.734375,
+        "finding_bottom_px": 847.734375,
+        "next_action_top_px": 855.734375,
+        "next_action_bottom_px": 899.734375,
+        "both_visible": true
+      }
     },
     {
       "state": "08-q4-cropped",
@@ -335,8 +633,21 @@
       "overflow_px": 0,
       "smallest_control_px": 44,
       "japanese_text_width_px": 54,
+      "plot_width_px": 202,
+      "bar_widths_px": [
+        65,
+        65
+      ],
       "svg_text_clipped_count": 0,
-      "svg_value_label_overlaps": 0
+      "svg_value_label_overlaps": 0,
+      "finding_frame": {
+        "scroll_y_px": 2,
+        "finding_top_px": 783.734375,
+        "finding_bottom_px": 847.734375,
+        "next_action_top_px": 855.734375,
+        "next_action_bottom_px": 899.734375,
+        "both_visible": true
+      }
     },
     {
       "state": "05-year-original",
@@ -347,8 +658,21 @@
       "overflow_px": 0,
       "smallest_control_px": 44,
       "japanese_text_width_px": 54,
+      "plot_width_px": 202,
+      "bar_widths_px": [
+        65,
+        65
+      ],
       "svg_text_clipped_count": 0,
-      "svg_value_label_overlaps": 0
+      "svg_value_label_overlaps": 0,
+      "finding_frame": {
+        "scroll_y_px": 102,
+        "finding_top_px": 687.515625,
+        "finding_bottom_px": 847.515625,
+        "next_action_top_px": 855.515625,
+        "next_action_bottom_px": 899.515625,
+        "both_visible": true
+      }
     },
     {
       "state": "06-year-aligned",
@@ -359,8 +683,21 @@
       "overflow_px": 0,
       "smallest_control_px": 44,
       "japanese_text_width_px": 54,
+      "plot_width_px": 202,
+      "bar_widths_px": [
+        65,
+        65
+      ],
       "svg_text_clipped_count": 0,
-      "svg_value_label_overlaps": 0
+      "svg_value_label_overlaps": 0,
+      "finding_frame": {
+        "scroll_y_px": 0,
+        "finding_top_px": 767.125,
+        "finding_bottom_px": 831.125,
+        "next_action_top_px": 839.125,
+        "next_action_bottom_px": 883.125,
+        "both_visible": true
+      }
     },
     {
       "state": "09-q6-original",
@@ -371,8 +708,22 @@
       "overflow_px": 0,
       "smallest_control_px": 44,
       "japanese_text_width_px": 54,
+      "plot_width_px": 202,
+      "bar_widths_px": [
+        34,
+        34,
+        34
+      ],
       "svg_text_clipped_count": 0,
-      "svg_value_label_overlaps": 0
+      "svg_value_label_overlaps": 0,
+      "finding_frame": {
+        "scroll_y_px": 228,
+        "finding_top_px": 591.46875,
+        "finding_bottom_px": 847.46875,
+        "next_action_top_px": 855.46875,
+        "next_action_bottom_px": 899.46875,
+        "both_visible": true
+      }
     },
     {
       "state": "10-q6-aligned",
@@ -383,8 +734,288 @@
       "overflow_px": 0,
       "smallest_control_px": 44,
       "japanese_text_width_px": 54,
+      "plot_width_px": 202,
+      "bar_widths_px": [
+        26,
+        26,
+        26,
+        26
+      ],
       "svg_text_clipped_count": 0,
-      "svg_value_label_overlaps": 0
+      "svg_value_label_overlaps": 0,
+      "finding_frame": {
+        "scroll_y_px": 108,
+        "finding_top_px": 711.46875,
+        "finding_bottom_px": 847.46875,
+        "next_action_top_px": 855.46875,
+        "next_action_bottom_px": 899.46875,
+        "both_visible": true
+      }
+    },
+    {
+      "state": "Q6-original-520",
+      "viewport_width": 520,
+      "viewport_height": 900,
+      "document_width": 520,
+      "body_width": 520,
+      "overflow_px": 0,
+      "smallest_control_px": 44,
+      "japanese_text_width_px": 54,
+      "plot_width_px": 297,
+      "bar_widths_px": [
+        56.980926513671875,
+        56.98091125488281,
+        56.98091125488281
+      ],
+      "svg_text_clipped_count": 0,
+      "svg_value_label_overlaps": 0,
+      "finding_frame": {
+        "scroll_y_px": 62,
+        "finding_top_px": 687.234375,
+        "finding_bottom_px": 847.234375,
+        "next_action_top_px": 855.234375,
+        "next_action_bottom_px": 899.234375,
+        "both_visible": true
+      }
+    },
+    {
+      "state": "Q6-aligned-520",
+      "viewport_width": 520,
+      "viewport_height": 900,
+      "document_width": 520,
+      "body_width": 520,
+      "overflow_px": 0,
+      "smallest_control_px": 44,
+      "japanese_text_width_px": 54,
+      "plot_width_px": 297,
+      "bar_widths_px": [
+        42.98561096191406,
+        42.98561096191406,
+        42.985595703125,
+        42.985595703125
+      ],
+      "svg_text_clipped_count": 0,
+      "svg_value_label_overlaps": 0,
+      "finding_frame": {
+        "scroll_y_px": 14,
+        "finding_top_px": 735.234375,
+        "finding_bottom_px": 847.234375,
+        "next_action_top_px": 855.234375,
+        "next_action_bottom_px": 899.234375,
+        "both_visible": true
+      }
+    },
+    {
+      "state": "Q6-original-525",
+      "viewport_width": 525,
+      "viewport_height": 900,
+      "document_width": 525,
+      "body_width": 525,
+      "overflow_px": 0,
+      "smallest_control_px": 44,
+      "japanese_text_width_px": 54,
+      "plot_width_px": 300,
+      "bar_widths_px": [
+        49.03943634033203,
+        49.0394287109375,
+        49.0394287109375
+      ],
+      "svg_text_clipped_count": 0,
+      "svg_value_label_overlaps": 0,
+      "finding_frame": {
+        "scroll_y_px": 98,
+        "finding_top_px": 687.53125,
+        "finding_bottom_px": 847.53125,
+        "next_action_top_px": 855.53125,
+        "next_action_bottom_px": 899.53125,
+        "both_visible": true
+      }
+    },
+    {
+      "state": "Q6-aligned-525",
+      "viewport_width": 525,
+      "viewport_height": 900,
+      "document_width": 525,
+      "body_width": 525,
+      "overflow_px": 0,
+      "smallest_control_px": 44,
+      "japanese_text_width_px": 54,
+      "plot_width_px": 300,
+      "bar_widths_px": [
+        37.02979278564453,
+        37.02978515625,
+        37.02978515625,
+        37.02978515625
+      ],
+      "svg_text_clipped_count": 0,
+      "svg_value_label_overlaps": 0,
+      "finding_frame": {
+        "scroll_y_px": 50,
+        "finding_top_px": 735.53125,
+        "finding_bottom_px": 847.53125,
+        "next_action_top_px": 855.53125,
+        "next_action_bottom_px": 899.53125,
+        "both_visible": true
+      }
+    },
+    {
+      "state": "Q6-original-530",
+      "viewport_width": 530,
+      "viewport_height": 900,
+      "document_width": 530,
+      "body_width": 530,
+      "overflow_px": 0,
+      "smallest_control_px": 44,
+      "japanese_text_width_px": 54,
+      "plot_width_px": 304,
+      "bar_widths_px": [
+        49.93370056152344,
+        49.9337158203125,
+        49.9337158203125
+      ],
+      "svg_text_clipped_count": 0,
+      "svg_value_label_overlaps": 0,
+      "finding_frame": {
+        "scroll_y_px": 97,
+        "finding_top_px": 687.828125,
+        "finding_bottom_px": 847.828125,
+        "next_action_top_px": 855.828125,
+        "next_action_bottom_px": 899.828125,
+        "both_visible": true
+      }
+    },
+    {
+      "state": "Q6-aligned-530",
+      "viewport_width": 530,
+      "viewport_height": 900,
+      "document_width": 530,
+      "body_width": 530,
+      "overflow_px": 0,
+      "smallest_control_px": 44,
+      "japanese_text_width_px": 54,
+      "plot_width_px": 304,
+      "bar_widths_px": [
+        36.950950622558594,
+        36.95094299316406,
+        36.95094299316406,
+        36.950927734375
+      ],
+      "svg_text_clipped_count": 0,
+      "svg_value_label_overlaps": 0,
+      "finding_frame": {
+        "scroll_y_px": 49,
+        "finding_top_px": 735.828125,
+        "finding_bottom_px": 847.828125,
+        "next_action_top_px": 855.828125,
+        "next_action_bottom_px": 899.828125,
+        "both_visible": true
+      }
+    },
+    {
+      "state": "Q6-original-600",
+      "viewport_width": 600,
+      "viewport_height": 900,
+      "document_width": 600,
+      "body_width": 600,
+      "overflow_px": 0,
+      "smallest_control_px": 44,
+      "japanese_text_width_px": 54,
+      "plot_width_px": 351,
+      "bar_widths_px": [
+        60.91046142578125,
+        60.91046142578125,
+        60.91046142578125
+      ],
+      "svg_text_clipped_count": 0,
+      "svg_value_label_overlaps": 0,
+      "finding_frame": {
+        "scroll_y_px": 97,
+        "finding_top_px": 687.78125,
+        "finding_bottom_px": 847.78125,
+        "next_action_top_px": 855.78125,
+        "next_action_bottom_px": 899.78125,
+        "both_visible": true
+      }
+    },
+    {
+      "state": "Q6-aligned-600",
+      "viewport_width": 600,
+      "viewport_height": 900,
+      "document_width": 600,
+      "body_width": 600,
+      "overflow_px": 0,
+      "smallest_control_px": 44,
+      "japanese_text_width_px": 54,
+      "plot_width_px": 351,
+      "bar_widths_px": [
+        45.93248748779297,
+        45.93247985839844,
+        45.93247985839844,
+        45.9324951171875
+      ],
+      "svg_text_clipped_count": 0,
+      "svg_value_label_overlaps": 0,
+      "finding_frame": {
+        "scroll_y_px": 49,
+        "finding_top_px": 735.78125,
+        "finding_bottom_px": 847.78125,
+        "next_action_top_px": 855.78125,
+        "next_action_bottom_px": 899.78125,
+        "both_visible": true
+      }
+    },
+    {
+      "state": "Q6-original-601",
+      "viewport_width": 601,
+      "viewport_height": 900,
+      "document_width": 601,
+      "body_width": 601,
+      "overflow_px": 0,
+      "smallest_control_px": 44,
+      "japanese_text_width_px": 54,
+      "plot_width_px": 285,
+      "bar_widths_px": [
+        54,
+        54,
+        54
+      ],
+      "svg_text_clipped_count": 0,
+      "svg_value_label_overlaps": 0,
+      "finding_frame": {
+        "scroll_y_px": 69,
+        "finding_top_px": 687.96875,
+        "finding_bottom_px": 847.96875,
+        "next_action_top_px": 855.96875,
+        "next_action_bottom_px": 899.96875,
+        "both_visible": true
+      }
+    },
+    {
+      "state": "Q6-aligned-601",
+      "viewport_width": 601,
+      "viewport_height": 900,
+      "document_width": 601,
+      "body_width": 601,
+      "overflow_px": 0,
+      "smallest_control_px": 44,
+      "japanese_text_width_px": 54,
+      "plot_width_px": 285,
+      "bar_widths_px": [
+        41,
+        41,
+        41,
+        41
+      ],
+      "svg_text_clipped_count": 0,
+      "svg_value_label_overlaps": 0,
+      "finding_frame": {
+        "scroll_y_px": 21,
+        "finding_top_px": 735.96875,
+        "finding_bottom_px": 847.96875,
+        "next_action_top_px": 855.96875,
+        "next_action_bottom_px": 899.96875,
+        "both_visible": true
+      }
     }
   ],
   "downloads": [
@@ -406,5 +1037,15 @@
     "GET /local-data-detective/assets/lesson.json"
   ],
   "cookie_count": 0,
-  "checked_at": "2026-12-13T03:39:47.553Z"
+  "checked_at": "2026-12-13T04:14:42.281Z",
+  "cross_browser": {
+    "webkit": {
+      "status": "起動できず",
+      "reason": "ブラウザを実行できない"
+    },
+    "firefox": {
+      "status": "起動できず",
+      "reason": "起動が時間切れ"
+    }
+  }
 }

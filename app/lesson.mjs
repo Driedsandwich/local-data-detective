@@ -9,7 +9,7 @@ export const topics = [
 
 export const questions = {
   Q1: {
-    kind: 'A', title: '札幌市と千歳市の子ども', hypothesis: '子どもが多いまちは、子どもの割合も高い？',
+    kind: 'A', title: '札幌市と千歳市の子ども', hypothesis: '子どもが多いまちは、割合も高い？',
     context: '北海道 札幌市・千歳市 / 2020年 / 15歳未満人口',
     control: '見方', options: ['人数', '割合'], key: 'view', labels: ['札幌市', '千歳市'],
     hint: '「割合」に切り替えて、棒の高さと割り算に使った総人口を見てみよう。',
@@ -33,7 +33,7 @@ export const questions = {
     hint: '元の人数と、目盛りを途中から始めたときの棒の長さを見比べよう。',
   },
   Q5: {
-    kind: 'A', title: '札幌市の児童数と総人口', tabLabel: '札幌の児童数と人口', hypothesis: '児童数を総人口で割れば、まちの子どもの割合が分かる？',
+    kind: 'A', title: '札幌市の児童数と総人口', tabLabel: '札幌の児童数と人口', hypothesis: '小学校の児童数を住民全員の数で割ると、子どもの割合が分かる？',
     context: '北海道 札幌市 / 小学校児童数・総人口・15歳未満人口',
     control: '年と項目', options: ['児童数を使う', '同じ年の15歳未満'], key: 'year',
     hint: '元表で年と集計の対象を確かめよう。そろえるときに、どの項目を選び直したかな？',
@@ -47,8 +47,8 @@ export const questions = {
 };
 
 export const answers = {
-  correct: '仮説は正しい',
-  revise: '言い直す',
+  correct: '問いのとおりだった',
+  revise: '最初の考えを言い直す',
   incomparable: 'この比べ方はできない',
 };
 
@@ -157,6 +157,7 @@ export function listChallenges(snapshot) {
   const ids = Object.keys(questions);
   const evidence = ids.flatMap(id => variants(snapshot, id).flatMap(run => run.result.evidence));
   return envelope(snapshot, ids, { assumptions }, evidence, {
+    answers,
     topics: topics.map(topic => ({
       ...topic,
       questions: topic.questions.map(id => {

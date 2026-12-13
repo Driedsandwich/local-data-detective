@@ -13,6 +13,7 @@
     "test": "vitest run",
     "test:raw": "npm run verify:data && vitest run --config vitest.raw.config.mjs",
     "screens": "node scripts/screens.mjs",
+    "check:pages": "node scripts/check-pages.mjs",
     "figures": "node scripts/figures.mjs",
     "facts": "node scripts/facts.mjs"
   },
@@ -24,6 +25,8 @@
     "@fontsource-variable/noto-sans-jp": "5.2.10",
     "@types/node": "^22.0.0",
     "@types/papaparse": "^5.3.16",
+    "ajv": "8.20.0",
+    "ajv-formats": "3.0.1",
     "esbuild": "0.27.7",
     "papaparse": "5.5.3",
     "playwright-core": "1.57.0",

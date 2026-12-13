@@ -921,7 +921,7 @@ var questions = {
   Q1: {
     kind: "A",
     title: "\u672D\u5E4C\u5E02\u3068\u5343\u6B73\u5E02\u306E\u5B50\u3069\u3082",
-    hypothesis: "\u5B50\u3069\u3082\u304C\u591A\u3044\u307E\u3061\u306F\u3001\u5B50\u3069\u3082\u306E\u5272\u5408\u3082\u9AD8\u3044\uFF1F",
+    hypothesis: "\u5B50\u3069\u3082\u304C\u591A\u3044\u307E\u3061\u306F\u3001\u5272\u5408\u3082\u9AD8\u3044\uFF1F",
     context: "\u5317\u6D77\u9053 \u672D\u5E4C\u5E02\u30FB\u5343\u6B73\u5E02 / 2020\u5E74 / 15\u6B73\u672A\u6E80\u4EBA\u53E3",
     control: "\u898B\u65B9",
     options: ["\u4EBA\u6570", "\u5272\u5408"],
@@ -966,7 +966,7 @@ var questions = {
     kind: "A",
     title: "\u672D\u5E4C\u5E02\u306E\u5150\u7AE5\u6570\u3068\u7DCF\u4EBA\u53E3",
     tabLabel: "\u672D\u5E4C\u306E\u5150\u7AE5\u6570\u3068\u4EBA\u53E3",
-    hypothesis: "\u5150\u7AE5\u6570\u3092\u7DCF\u4EBA\u53E3\u3067\u5272\u308C\u3070\u3001\u307E\u3061\u306E\u5B50\u3069\u3082\u306E\u5272\u5408\u304C\u5206\u304B\u308B\uFF1F",
+    hypothesis: "\u5C0F\u5B66\u6821\u306E\u5150\u7AE5\u6570\u3092\u4F4F\u6C11\u5168\u54E1\u306E\u6570\u3067\u5272\u308B\u3068\u3001\u5B50\u3069\u3082\u306E\u5272\u5408\u304C\u5206\u304B\u308B\uFF1F",
     context: "\u5317\u6D77\u9053 \u672D\u5E4C\u5E02 / \u5C0F\u5B66\u6821\u5150\u7AE5\u6570\u30FB\u7DCF\u4EBA\u53E3\u30FB15\u6B73\u672A\u6E80\u4EBA\u53E3",
     control: "\u5E74\u3068\u9805\u76EE",
     options: ["\u5150\u7AE5\u6570\u3092\u4F7F\u3046", "\u540C\u3058\u5E74\u306E15\u6B73\u672A\u6E80"],
@@ -986,8 +986,8 @@ var questions = {
   }
 };
 var answers = {
-  correct: "\u4EEE\u8AAC\u306F\u6B63\u3057\u3044",
-  revise: "\u8A00\u3044\u76F4\u3059",
+  correct: "\u554F\u3044\u306E\u3068\u304A\u308A\u3060\u3063\u305F",
+  revise: "\u6700\u521D\u306E\u8003\u3048\u3092\u8A00\u3044\u76F4\u3059",
   incomparable: "\u3053\u306E\u6BD4\u3079\u65B9\u306F\u3067\u304D\u306A\u3044"
 };
 var selectionsByControl = {
@@ -1091,6 +1091,7 @@ function listChallenges(snapshot) {
   const ids = Object.keys(questions);
   const evidence = ids.flatMap((id) => variants(snapshot, id).flatMap((run) => run.result.evidence));
   return envelope(snapshot, ids, { assumptions }, evidence, {
+    answers,
     topics: topics.map((topic) => ({
       ...topic,
       questions: topic.questions.map((id) => {

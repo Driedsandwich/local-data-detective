@@ -12,15 +12,23 @@ function compact(value) {
   return Math.abs(value) >= 10_000 ? `${number(value / 10_000)}万` : number(value);
 }
 
-export function barChart({ bars, lower = 0, upper, unit, title }, width, height, { id = 'plot', small = width < 300 } = {}) {
-  const stagger = small && (bars.length > 2 || bars.every(bar => bar.value >= 1_000_000));
-  const left = small ? 57 : 76;
-  const right = width - (small ? 16 : 20);
+export function barChart({ bars, lower = 0, upper, unit, title }, width, height, {
+  id = 'plot', small = width < 300, measureValue,
+} = {}) {
+  const left = small ? 52 : 76;
+  const right = width - (small ? 8 : 20);
   const bottom = height - (small ? 30 : 36);
-  const top = stagger ? 60 : 40;
-  const scaleY = value => bottom - (value - lower) / (upper - lower) * (bottom - top);
   const stepX = (right - left) / bars.length;
-  const barWidth = Math.min(148, Math.round(stepX * .72));
+  const valueSize = small ? 14 : 17;
+  const labels = bars.map(({ value }) => unit === '%' ? withUnit(value, unit)
+    : small && bars.length > 2 ? compact(value) : number(value));
+  const widths = measureValue ? labels.map(label => measureValue(label, valueSize)) : [];
+  const stagger = widths.some((width, i) => i > 0 && (widths[i - 1] + width) / 2 + 4 > stepX);
+  const firstLabel = 20;
+  const labelGap = valueSize + 14;
+  const top = stagger ? firstLabel + labelGap + 16 : 40;
+  const scaleY = value => bottom - (value - lower) / (upper - lower) * (bottom - top);
+  const barWidth = Math.min(148, Math.round(stepX * (small && bars.length === 2 ? .92 : .72)));
   const textSize = small ? 12 : 15;
   const ticks = Array.from({ length: 5 }, (_, i) => {
     const value = lower + (upper - lower) * i / 4;
@@ -29,19 +37,17 @@ export function barChart({ bars, lower = 0, upper, unit, title }, width, height,
     return `<path d="M${left} ${y}H${right}" stroke="${i === 0 ? '#526a63' : '#c9d8d2'}"/>
       <text class="tick" x="${left - 7}" y="${y + 4}" text-anchor="end" font-size="${textSize}">${xml(label)}</text>`;
   }).join('');
-  const shapes = bars.map(({ label, value, length }, index) => {
+  const shapes = bars.map(({ label, length }, index) => {
     const x = left + stepX * (index + .5);
     const shortLabel = small ? label.replace(/^(\d{4})年(度)?$/, '$1') : label;
     const y = length == null ? bottom : scaleY(lower + length);
-    const labelValue = unit === '%' ? withUnit(value, unit)
-      : small && bars.length > 2 ? compact(value) : number(value);
-    const labelY = stagger ? 19 + (index % 2) * 25 : y - 7;
+    const labelY = stagger ? firstLabel + (index % 2) * labelGap : y - 7;
     const leader = stagger && length != null
       ? `<path d="M${x} ${labelY + 3}V${y}" stroke="#66877d" stroke-dasharray="2 3"/>`
       : '';
     return `${length == null ? '' : `<rect x="${x - barWidth / 2}" y="${y}" width="${barWidth}" height="${bottom - y}" rx="2"
       fill="#176b5b"/>`}${leader}
-      <text class="value" x="${x}" y="${labelY}" text-anchor="middle" font-size="${small ? 14 : 17}">${xml(labelValue)}</text>
+      <text class="value" x="${x}" y="${labelY}" text-anchor="middle" font-size="${valueSize}">${xml(labels[index])}</text>
       <text x="${x}" y="${bottom + 20}" text-anchor="middle" font-size="${textSize}">${xml(shortLabel)}</text>`;
   }).join('');
   const breakMark = lower > 0

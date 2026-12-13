@@ -91,6 +91,7 @@ button:disabled { cursor: default; }
 #hint { grid-column: 2; color: var(--muted); font-size: 15px; }
 .finding { margin-top: 12px; padding: 8px 12px; border-left: 4px solid var(--teal); background: var(--white); border-radius: var(--radius); }
 .finding p { font-size: 15px; }
+.finding-unit { display: inline-block; white-space: nowrap; }
 .card-next { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; margin: 8px 0 12px; padding: 0 4px; }
 .card-next p { font-size: 14px; font-weight: 650; }
 .card-desk { padding: 16px; scroll-margin-top: 16px; }
@@ -98,30 +99,30 @@ button:disabled { cursor: default; }
 .card-instruction { margin-block: 4px 12px; }
 fieldset { padding: 0; border: 0; min-inline-size: 0; }
 legend, .conclusion-label { font-size: 15px; font-weight: 700; }
-.answers { display: flex; gap: 8px; margin-block: 8px 13px; flex-wrap: wrap; }
+.answers { display: flex; gap: 8px; margin-block: 8px 12px; flex-wrap: wrap; }
 .answers label {
-  display: flex; align-items: center; gap: 8px; padding: 5px 12px; min-height: 44px; cursor: pointer;
+  display: flex; align-items: center; gap: 8px; padding: 4px 12px; min-height: 44px; cursor: pointer;
   border: 1px solid var(--line-strong); border-radius: var(--radius); font-size: 15px; font-weight: 650;
 }
 .answers label:has(:checked) { background: var(--mint); border-color: var(--teal); }
 .answers input { accent-color: var(--teal); margin: 0; width: 16px; height: 16px; }
 .conclusion { display: block; width: 100%; min-height: 48px; color: var(--ink); background: var(--white); border: 1px solid var(--line-strong); border-radius: var(--radius); padding: 8px 12px; margin-top: 8px; }
 .conclusion::placeholder { color: var(--muted); opacity: 1; }
-.form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 12px; }
+.form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 12px; }
 .form-status { font-size: 14px; color: var(--teal-dark); }
 .draft-note { margin-top: 8px; font-size: 14px; color: var(--muted); }
 .card-preview { background: var(--mint); border: 1px solid var(--line); border-radius: var(--radius); margin-top: 16px; padding: 16px; }
-.card-preview .button { margin-top: 10px; }
+.card-preview .button { margin-top: 12px; }
 .card-preview p { margin-top: 4px; overflow-wrap: anywhere; }
-.card-preview ul { margin-block: 4px 8px; padding-left: 1.35em; font-size: 14px; }
+.card-preview ul { margin-block: 4px 8px; padding-left: 20px; font-size: 14px; }
 .card-preview details { margin-top: 8px; }
-.teacher { padding: 0 14px 0; margin-top: 14px; }
+.teacher { padding-inline: 16px; margin-top: 16px; }
 summary { min-height: 44px; align-content: center; font-weight: 700; cursor: pointer; }
-.teacher p { padding-bottom: 10px; font-size: 14px; }
+.teacher p { padding-bottom: 12px; font-size: 14px; }
 .footer { margin-block: 24px; color: var(--muted); font-size: 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 12px; }
 .footer a { display: inline-flex; align-items: center; min-height: 44px; }
 dialog {
-  width: min(720px, calc(100% - 24px)); max-height: calc(100% - 32px); padding: 15px;
+  width: min(720px, calc(100% - 24px)); max-height: calc(100% - 32px); padding: 16px;
   border: 1px solid var(--line-strong); border-radius: var(--radius); color: var(--ink); background: var(--white);
 }
 dialog::backdrop { background: rgb(14 45 37 / 56%); }
@@ -129,12 +130,12 @@ dialog::backdrop { background: rgb(14 45 37 / 56%); }
 .dialog-head h2 { font-size: 20px; }
 .source-detail { margin-top: 8px; color: var(--muted); font-size: 14px; overflow-wrap: anywhere; }
 .source-table { border-collapse: collapse; width: 100%; text-align: left; font-size: 14px; table-layout: fixed; }
-.source-table th, .source-table td { border-bottom: 1px solid var(--line); padding: 6px 4px; overflow-wrap: anywhere; }
+.source-table th, .source-table td { border-bottom: 1px solid var(--line); padding: 8px 4px; overflow-wrap: anywhere; }
 .source-table th { background: var(--mint); }
 .source-table th:nth-child(2) { width: 24%; }
 .source-table th:nth-child(3) { width: 24%; }
 .source-table th:nth-child(4) { width: 13%; }
-.status-error { margin-block: 10px; color: #71313c; }
+.status-error { margin-block: 12px; color: #71313c; }
 @media (max-width: 840px) {
   .selectors { grid-template-columns: 1fr; row-gap: 8px; }
   .selector-row { grid-template-columns: 48px 1fr; }
@@ -154,12 +155,10 @@ dialog::backdrop { background: rgb(14 45 37 / 56%); }
   #plot { margin-inline: 4px; }
   .chart-note { padding-inline: 8px; }
   #rail-rows { padding-inline: 8px; }
-  .rail-entry { padding-block: 4px; line-height: 1.25; }
-  .rail-name { font-size: 14px; }
+  .rail-entry { padding-block: 4px; line-height: 1.2; }
   .rail-value { font-size: 17px; }
-  .rail-denominator, .rail-share { font-size: 14px; }
-  .rail-denominator.total strong { display: block; font-size: 16px; }
-  .rail-source { margin-inline: 8px; line-height: 1.35; }
+  .rail-denominator.total strong { display: block; }
+  .rail-source { margin: auto 8px 4px; padding-top: 4px; line-height: 1.35; }
   .evidence-panel .button { font-size: 14px; margin-inline: 8px; }
   .controls { grid-template-columns: 1fr; row-gap: 4px; }
   .controls h3 { font-size: 17px; }

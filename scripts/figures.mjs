@@ -8,9 +8,11 @@ const figureWidth = 1024;
 const figureHeight = 492;
 const paneWidth = 466;
 const graphHeight = 230;
+const signedPercent = value => signed(value, '%').replace(/^-/, '−');
 
-function figure(id, filename, title, subtitle, caption, panelLabel, detail) {
+function figure(id, filename, title, subtitle, describe, panelLabel, detail) {
   const runs = variants(snapshot, id);
+  const caption = describe(runs);
   const dataset = runs[0].data_version[0];
   const panes = runs.map((run, index) => {
     const model = chartOptions(id, run, questions[id]);
@@ -48,7 +50,7 @@ function figure(id, filename, title, subtitle, caption, panelLabel, detail) {
 
 figure('Q1', 'counts-and-shares.svg', '人数と割合で、順位が逆になる',
   '札幌市・千歳市　2020年の15歳未満人口',
-  '分母は同じ地域・年の総人口。元統計は総務省統計局「国勢調査報告」。',
+  () => '分母は同じ地域・年の総人口。元統計は総務省統計局「国勢調査報告」。',
   (run, index) => index === 0 ? '人数で見る' : '総人口に占める割合で見る',
   ({ result }) => {
     const [a, b] = result.values;
@@ -59,6 +61,10 @@ figure('Q1', 'counts-and-shares.svg', '人数と割合で、順位が逆にな�
 
 figure('Q3', 'axis-start.svg', '目盛りの始まりで、棒の長さが変わる',
   '北海道の総人口　2022年から2023年',
-  '両方とも同じ人口推計の公表値。目盛りの下限は教材の設定。見える棒の長さ＝人数 − 下限。',
+  runs => `実際の人口変化は両図とも${signedPercent(runs[0].result.percent_change)}。見える棒の長さ＝人数 − 目盛りの下限。`,
   ({ result }) => `目盛りを${withUnit(result.axis.lower, '人')}から始める`,
-  ({ result }) => `見える棒の長さの増減率 ${signed(result.axis.percent_change, '%')}`);
+  ({ result }) => {
+    const { lower, percent_change } = result.axis;
+    const start = lower >= 10_000 && lower % 10_000 === 0 ? withUnit(lower / 10_000, '万人') : withUnit(lower, '人');
+    return `${start}からの棒 ${signedPercent(percent_change)}`;
+  });

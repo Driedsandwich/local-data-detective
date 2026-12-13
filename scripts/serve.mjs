@@ -1,6 +1,6 @@
 import { createServer } from 'node:http';
 import { createReadStream } from 'node:fs';
-import { stat } from 'node:fs/promises';
+import { readFile, stat } from 'node:fs/promises';
 import { extname, resolve, sep } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { pathFromRoot } from './files.mjs';
@@ -12,6 +12,7 @@ const content = {
 };
 export async function serve({ port = 0, mount = '/local-data-detective/' } = {}) {
   const root = pathFromRoot('site');
+  const notFound = await readFile(pathFromRoot('site/404.html'));
   const server = createServer(async (request, response) => {
     try {
       if (!['GET', 'HEAD'].includes(request.method)) {
@@ -38,7 +39,11 @@ export async function serve({ port = 0, mount = '/local-data-detective/' } = {})
       if (request.method === 'HEAD') response.end();
       else createReadStream(file).pipe(response);
     } catch {
-      response.writeHead(404).end();
+      response.writeHead(404, {
+        'Content-Type': content['.html'],
+        'Content-Length': notFound.length,
+        'X-Content-Type-Options': 'nosniff',
+      }).end(request.method === 'HEAD' ? undefined : notFound);
     }
   });
   await new Promise((ready, fail) => {

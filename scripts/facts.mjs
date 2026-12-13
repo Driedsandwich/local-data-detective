@@ -74,7 +74,7 @@ const facts = {
     used_series_unique: new Set(questions.flatMap(question => question.series)).size,
     used_series_by_dataset_total: Object.values(snapshot.metrics).reduce((sum, data) => sum + data.used_series.length, 0),
     used_areas_unique: new Set(questions.flatMap(question => question.regions.map(region => region.code))).size,
-    screenshots: screens.screenshots.length,
+    screenshots: filesIn('submission/screens').filter(file => file.endsWith('.png')).length,
     submission_figures: filesIn('submission/figures').filter(file => file.endsWith('.svg')).length,
   },
   scope: {
@@ -88,14 +88,16 @@ const facts = {
     raw_source_tests: raw,
     browser: {
       engine: screens.browser,
+      checked_at: screens.checked_at,
+      capture_mode: screens.capture_mode,
       checked_states: screens.states.length,
       screenshots: screens.screenshots,
       min_control_height_px: screens.minimum_measured_control_height_px,
       external_requests: screens.external_requests.length,
       download_checks: screens.downloads.length,
-      cross_browser_390: screens.cross_browser && Object.fromEntries(
-        Object.entries(screens.cross_browser).map(([engine, { status, version, overflow_390_px, states }]) => [
-          engine, { status, version, overflow_390_px, checked_states: states?.length },
+      cross_browser_390: Object.fromEntries(
+        Object.entries(screens.cross_browser ?? {}).map(([engine, { states, ...summary }]) => [
+          engine, { ...summary, checked_states: states?.length },
         ]),
       ),
     },
@@ -104,7 +106,7 @@ const facts = {
     site_and_processed_bytes: siteBytes + processedBytes,
     reproducible_with: [
       'npm run fetch:data', 'npm run verify:data', 'npm run build -- --from-raw',
-      'npm test', 'npm run test:raw', 'npx tsc --noEmit', 'npm run screens', 'npm run figures', 'npm run facts',
+      'npm test', 'npm run test:raw', 'npx tsc --noEmit', 'npm run screens -- --cross-browser', 'npm run figures', 'npm run facts',
     ],
   },
 };

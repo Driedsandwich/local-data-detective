@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1024" height="492" viewBox="0 0 1024 492" role="img" aria-labelledby="title description">
   <title id="title">目盛りの始まりで、棒の長さが変わる</title>
-  <desc id="description">北海道の総人口　2022年から2023年。見える棒の長さの増減率 -0.93%　／　見える棒の長さの増減率 -34.29%。両方とも同じ人口推計の公表値。目盛りの下限は教材の設定。見える棒の長さ＝人数 − 下限。</desc>
+  <desc id="description">北海道の総人口　2022年から2023年。0人からの棒 −0.93%　／　500万人からの棒 −34.29%。実際の人口変化は両図とも−0.93%。見える棒の長さ＝人数 − 目盛りの下限。</desc>
   <style>
     text { fill: #17352f; font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif; }
     .title { font-size: 29px; font-weight: 700; }
@@ -54,7 +54,7 @@
       <text class="value" x="332.5" y="116.16" text-anchor="middle" font-size="17">5,092,000</text>
       <text x="332.5" y="214" text-anchor="middle" font-size="15">2023年</text>
   </svg>
-  <text x="36" y="433" class="facts">見える棒の長さの増減率 -0.93%　／　見える棒の長さの増減率 -34.29%</text>
-  <text x="36" y="457" class="source secondary">両方とも同じ人口推計の公表値。目盛りの下限は教材の設定。見える棒の長さ＝人数 − 下限。</text>
+  <text x="36" y="433" class="facts">0人からの棒 −0.93%　／　500万人からの棒 −34.29%</text>
+  <text x="36" y="457" class="source secondary">実際の人口変化は両図とも−0.93%。見える棒の長さ＝人数 − 目盛りの下限。</text>
   <text x="36" y="477" class="source secondary">出典　独立行政法人統計センター SSDSE-B-2026 をもとに「まちのデータ探偵」が加工（SHA-256 0fdbe5f603bb…）</text>
 </svg>

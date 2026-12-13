@@ -2,7 +2,8 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import { compareValues, observe } from '../packages/stat-core/src/index.ts';
 import * as engine from '../site/assets/engine.js';
-import { chartOptions } from '../site/assets/chart.js';
+import { barChart, chartOptions, signed } from '../site/assets/chart.js';
+import { serve } from '../scripts/serve.mjs';
 
 const readText = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
 const read = path => JSON.parse(readText(path));
@@ -97,6 +98,15 @@ it('目盛りを変えても実数と上限は同じで、棒の見える長さ�
   }
 });
 
+it('目盛りの説明図は各下限の棒の変化と共通の人口変化を示す', () => {
+  const [zero, cropped] = engine.variants(snapshot, 'Q3').map(run => run.result);
+  const percent = value => signed(value, '%').replace(/^-/, '−');
+  const figure = readText('submission/figures/axis-start.svg');
+  expect(figure).toContain(`0人からの棒 ${percent(zero.axis.percent_change)}`);
+  expect(figure).toContain(`500万人からの棒 ${percent(cropped.axis.percent_change)}`);
+  expect(figure).toContain(`実際の人口変化は両図とも${percent(zero.percent_change)}`);
+});
+
 it('Q5の元の条件は年と集団が違い、同年の住民の項目に替えると比較できる', () => {
   const [before, after] = engine.variants(snapshot, 'Q5');
   expect(before.result.comparable).toBe(false);
@@ -112,6 +122,54 @@ it('Q6は1年間にそろえると、実際に異なる2期間を比較する', 
   expect(after.result.comparable).toBe(true);
   expect(after.result.periods.map(p => p.duration_years)).toEqual([1, 1]);
   expect(after.result.periods.map(p => p.query.left.year)).toEqual([2012, 2022]);
+});
+
+it('Q6の作図幅が300px前後でも値の幅に応じて上下にずらす', () => {
+  const run = engine.compare(snapshot, 'Q6', { year: 'aligned' });
+  const model = chartOptions('Q6', run, engine.questions.Q6);
+  const yCoordinates = svg => [...svg.matchAll(/class="value" x="[^"]+" y="([^"]+)"/g)].map(match => match[1]);
+  const measureValue = (_label, size) => size * 4;
+  for (const width of [299, 304]) {
+    const y = yCoordinates(barChart(model, width, 330, { measureValue }));
+    expect(y[0]).toBe(y[2]);
+    expect(y[1]).toBe(y[3]);
+    expect(y[0]).not.toBe(y[1]);
+  }
+  expect(barChart(model, 600, 330, { measureValue })).not.toContain('stroke-dasharray');
+});
+
+it('共通の問いと選択肢をAPIと調査カードのJSON・Markdownに出す', () => {
+  const catalog = read(`${path}/challenges.json`);
+  const q5 = catalog.topics.flatMap(topic => topic.questions).find(question => question.id === 'Q5');
+  expect(q5.hypothesis).toBe('小学校の児童数を住民全員の数で割ると、子どもの割合が分かる？');
+  expect(catalog.answers).toEqual({
+    correct: '問いのとおりだった', revise: '最初の考えを言い直す', incomparable: 'この比べ方はできない',
+  });
+  for (const [answer, explanation] of Object.entries(catalog.answers)) {
+    const { card, markdown } = engine.makeCard(snapshot, 'Q5', answer, '年と対象を見直した。');
+    expect(card.challenge.prompt).toBe(q5.hypothesis);
+    expect(card.choices).toMatchObject({ answer, explanation });
+    expect(markdown).toContain(q5.hypothesis);
+    expect(markdown).toContain(explanation);
+  }
+});
+
+it('手元の配信は深い誤URLと未定義APIに独自404を返し、HEADの本文は空', async () => {
+  const { server, url } = await serve();
+  try {
+    for (const route of ['lesson/deep/missing', 'api/v1/results/missing.json']) {
+      const response = await fetch(new URL(route, url));
+      expect(response.status).toBe(404);
+      expect(response.headers.get('content-type')).toBe('text/html; charset=utf-8');
+      expect(await response.text()).toBe(readText('site/404.html'));
+      const head = await fetch(new URL(route, url), { method: 'HEAD' });
+      expect(head.status).toBe(404);
+      expect(head.headers.get('content-length')).toBe(response.headers.get('content-length'));
+      expect(await head.text()).toBe('');
+    }
+  } finally {
+    server.close();
+  }
 });
 
 it('カードは実際に試した条件と自由記述を保持し、未選択や空白の結論を拒む', () => {

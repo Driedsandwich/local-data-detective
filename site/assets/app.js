@@ -1,4 +1,4 @@
-import { areaName, getObservations, makeCard, questions, topics, variants } from './engine.js';
+import { answers, areaName, getObservations, makeCard, questions, topics, variants } from './engine.js';
 import { barChart, chartOptions, number, signed, withUnit, yearLabel } from './chart.js';
 
 const find = selector => document.querySelector(selector);
@@ -26,6 +26,7 @@ const form = find('#card-form');
 const conclusion = find('#conclusion');
 const chart = find('#plot');
 const dialog = find('#source-dialog');
+const textMetrics = document.createElement('canvas').getContext('2d');
 let snapshot;
 let topic = topics[0];
 let id = topic.questions[0];
@@ -36,17 +37,36 @@ let checked;
 let card = null;
 let plotModel;
 
+find('.answers').replaceChildren(...Object.entries(answers).map(([value, text]) => {
+  const label = node('label');
+  const input = node('input');
+  input.type = 'radio';
+  input.name = 'answer';
+  input.value = value;
+  input.required = true;
+  label.append(input, text);
+  return label;
+}));
+
 function plot() {
   if (!plotModel || !chart.clientWidth) return;
   const width = chart.clientWidth;
   const height = width < 300 ? 280 : 330;
-  chart.innerHTML = barChart(plotModel, width, height);
+  const family = getComputedStyle(chart).fontFamily;
+  chart.innerHTML = barChart(plotModel, width, height, {
+    measureValue: (label, size) => {
+      textMetrics.font = `760 ${size}px ${family}`;
+      return textMetrics.measureText(label).width;
+    },
+  });
 }
 new ResizeObserver(plot).observe(chart);
+document.fonts.addEventListener('loadingdone', plot);
 
 function renderNavigation() {
   find('#topics').replaceChildren(...topics.map(group => {
     return button(group.label, 'button topic', () => {
+      if (group.id === topic.id) return;
       activate(group, group.questions[0]);
       find('#topics [aria-pressed="true"]').focus();
     }, group.id === topic.id);
@@ -98,9 +118,10 @@ function renderControls(question) {
 function displayFinding(run) {
   const { result } = run;
   const contents = [];
-  const add = (label, detail) => {
+  const add = (label, ...detail) => {
     const row = node('p');
-    row.append(node('strong', label), document.createTextNode(`　${detail}`));
+    row.append(node('strong', label));
+    if (detail.length) row.append('　', ...detail);
     contents.push(row);
   };
   if (id === 'Q5') {
@@ -115,9 +136,19 @@ function displayFinding(run) {
       add('数えた人がちがう', '学校に通う児童と、まちに住む人の数です。');
     }
   } else if (id === 'Q6') {
-    const [a, b] = result.periods;
-    add(result.verdict, `${a.duration_years}年間は${signed(a.difference, '人')}、${b.duration_years}年間は${signed(b.difference, '人')}。`);
-    add('期間全体で何％変わった？', `${signed(a.percent_change, '%')} と ${signed(b.percent_change, '%')}`);
+    const [a] = result.periods;
+    add(result.verdict);
+    for (const period of result.periods) {
+      const [first, last] = period.values.map(value => value.numerator.evidence);
+      const change = period.difference === null ? 'データなし' : period.difference === 0 ? '増減なし'
+        : `${withUnit(Math.abs(period.difference), '人')}${period.difference < 0 ? '減' : '増'}`;
+      const duration = result.comparable ? '' : `（${period.duration_years}年間）`;
+      add(`${first.year}→${yearLabel(last)}${duration}`, `${change}（${signed(period.percent_change, '%')}）`);
+    }
+    if (result.comparable) {
+      const original = runs[0].result.periods[0];
+      contents.push(node('p', `最初の${original.duration_years}年間から、最初の${a.duration_years}年間を取り出しました。`));
+    }
   } else if (result.axis) {
     add('人数と棒は同じくらい変わった？',
       `人数 ${signed(result.percent_change, '%')} ／ 棒の見える長さ ${signed(result.axis.percent_change, '%')}`);
@@ -131,7 +162,8 @@ function displayFinding(run) {
       add(share ? '割合が高いのは？' : '人数が多いのは？', detail);
     } else {
       add(share ? '割合の差は？' : '人数の差は？',
-        `${left} → ${right}で ${signed(result.difference, result.difference_unit)}。`);
+        node('span', `${left} → ${right}で`, 'finding-unit'), ' ',
+        node('span', `${signed(result.difference, result.difference_unit)}。`, 'finding-unit'));
     }
     if (share) contents.push(node('p', 'ポイントは、％どうしを引いた差です。'));
   }
@@ -191,10 +223,7 @@ function renderRail(run) {
 function renderExperiment() {
   const question = questions[id];
   const run = runs[selected];
-  find('#hypothesis').textContent = {
-    Q1: '子どもが多いまちは、割合も高い？',
-    Q5: '小学校の児童数を住民全員の数で割ると、子どもの割合が分かる？',
-  }[id] ?? question.hypothesis;
+  find('#hypothesis').textContent = question.hypothesis;
   find('#context').textContent = {
     Q1: '札幌市・千歳市｜2020年', Q2: '東京都｜2012年と2023年',
     Q3: '北海道｜2022年と2023年', Q4: '北海道｜2022年度と2023年度',
@@ -281,7 +310,6 @@ form.addEventListener('submit', event => {
 
 function renderCard(payload) {
   const { card: made } = payload;
-  const answerLabel = form.querySelector('input[name="answer"]:checked').labels[0].textContent;
   const heading = find('#preview-heading');
   heading.textContent = `${made.challenge.id}　${made.challenge.title}`;
   const evidence = node('ul');
@@ -294,7 +322,7 @@ function renderCard(payload) {
   const examined = payload.conditions.checked.map(conditions =>
     runs.findIndex(run => JSON.stringify(run.conditions) === JSON.stringify(conditions)));
   find('#preview-content').replaceChildren(
-    node('p', `選んだ答え　${answerLabel}`),
+    node('p', `選んだ答え　${made.choices.explanation}`),
     node('p', made.choices.conclusion),
     node('p', `確かめた条件　${examined.map(index => questions[id].options[index]).join('・')}`),
     detail,

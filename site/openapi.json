@@ -430,6 +430,25 @@
           {
             "type": "object",
             "properties": {
+              "answers": {
+                "type": "object",
+                "properties": {
+                  "correct": {
+                    "type": "string"
+                  },
+                  "revise": {
+                    "type": "string"
+                  },
+                  "incomparable": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "correct",
+                  "revise",
+                  "incomparable"
+                ]
+              },
               "topics": {
                 "type": "array",
                 "items": {
@@ -529,6 +548,7 @@
               }
             },
             "required": [
+              "answers",
               "topics"
             ]
           }
