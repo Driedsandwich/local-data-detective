@@ -2,24 +2,27 @@
 
 > An interactive classroom lesson on counts versus shares, bar chart scales, and matching observation years, using Japan’s SSDSE 2026 data.
 
+- 作品 / Website: https://driedsandwich.github.io/local-data-detective/
+- ローカル MCP / Local stdio MCP: https://github.com/DriedSandwich/local-data-detective#mcp
+
 ## 日本語
 
-1. GET ./api/v1/index.json で一覧を取得。リンクは応答の置き場所を基準に解決する。
-2. GET ./api/v1/challenges.json から課題と題（Q1〜Q6）を選ぶ。使う項目・地域・観測年・操作条件がある。
-3. GET ./api/v1/observations/Q1.json などで元の値、分子・分母の対応、単位、CSV行を読む。
-4. GET ./api/v1/results/Q1.json などで操作条件ごとの比較を読む。conditions と result を合わせて扱う。GETに引数は付けない。
+1. GET https://driedsandwich.github.io/local-data-detective/api/v1/index.json で一覧を取得。リンクは応答の置き場所を基準に解決する。
+2. GET https://driedsandwich.github.io/local-data-detective/api/v1/challenges.json から課題と題（Q1〜Q6）を選ぶ。使う項目・地域・観測年・操作条件がある。
+3. GET https://driedsandwich.github.io/local-data-detective/api/v1/observations/Q1.json などで元の値、分子・分母の対応、単位、CSV行を読む。
+4. GET https://driedsandwich.github.io/local-data-detective/api/v1/results/Q1.json などで操作条件ごとの比較を読む。conditions と result を合わせて扱う。GETに引数は付けない。
 5. 返答には data_version（取得日、SHA-256先頭）、sources と evidence_ids を添える。result.comparable が false なら reasons を説明する。values に残る算術値で順位や変化を断定しない。年は版の2026と区別する。
 6. 通信の代わりにローカルMCPも利用できる。道具は list_challenges、get_observations、compare_values、make_evidence_card。調査カードの答えと結論は利用者が選ぶ。
 
 ## English
 
-1. GET ./api/v1/index.json and resolve relative links against that response's URL.
-2. Read ./api/v1/challenges.json for topics and questions Q1–Q6, with series, areas, observation years and inputs.
-3. Read ./api/v1/observations/Q1.json (substitute the question ID) for raw values, links between numerators and denominators, units, and one-based CSV line numbers.
-4. Read ./api/v1/results/Q1.json for precomputed variants. Match the conditions and result fields. These static GET routes take no query parameters.
+1. GET https://driedsandwich.github.io/local-data-detective/api/v1/index.json and resolve relative links against that response's URL.
+2. Read https://driedsandwich.github.io/local-data-detective/api/v1/challenges.json for topics and questions Q1–Q6, with series, areas, observation years and inputs.
+3. Read https://driedsandwich.github.io/local-data-detective/api/v1/observations/Q1.json (substitute the question ID) for raw values, links between numerators and denominators, units, and one-based CSV line numbers.
+4. Read https://driedsandwich.github.io/local-data-detective/api/v1/results/Q1.json for precomputed variants. Match the conditions and result fields. These static GET routes take no query parameters.
 5. Cite data_version (retrieval date and SHA-256 prefix), sources and evidence_ids. When result.comparable is false, report reasons. Arithmetic values alone do not establish a valid comparison. Observation years are distinct from the 2026 edition.
 6. For local stdio MCP, the tools are list_challenges, get_observations, compare_values, and make_evidence_card. Ask the learner to supply their answer and conclusion.
 
-- OpenAPI 3.1: ./openapi.json
+- OpenAPI 3.1: https://driedsandwich.github.io/local-data-detective/openapi.json
 - Data: National Statistics Center (Japan), SSDSE-A/B-2026, adapted by Local Data Detective.
 - Usage and attribution: https://www.nstac.go.jp/use/literacy/ssdse/

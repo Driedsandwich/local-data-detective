@@ -586,7 +586,10 @@ function measure(ds, ref2) {
   if (denominator) {
     const n = numerator.evidence;
     const d = denominator.evidence;
-    if (n.year !== d.year) reasons.push(reason("year_mismatch", `\u5206\u5B50${n.year}\u5E74\u3068\u5206\u6BCD${d.year}\u5E74\u304C\u9055\u3044\u307E\u3059\u3002`));
+    if (n.year !== d.year) {
+      const observationYear = ({ year, year_label }) => year === null ? "\u5E74\u4E0D\u660E" : `${year}${year_label}`;
+      reasons.push(reason("year_mismatch", `\u5206\u5B50\uFF08${observationYear(n)}\uFF09\u3068\u5206\u6BCD\uFF08${observationYear(d)}\uFF09\u3067\u3001\u8ABF\u3079\u305F\u5E74\u304C\u9055\u3044\u307E\u3059\u3002`));
+    }
     if (n.area_code !== d.area_code) reasons.push(reason("area_mismatch", "\u5206\u5B50\u3068\u5206\u6BCD\u306E\u5730\u57DF\u304C\u9055\u3044\u307E\u3059\u3002"));
     if (n.unit !== d.unit) reasons.push(reason("unit_mismatch", "\u5206\u5B50\u3068\u5206\u6BCD\u306E\u5358\u4F4D\u304C\u9055\u3044\u3001\u5272\u5408(%)\u306B\u3067\u304D\u307E\u305B\u3093\u3002"));
     if (!["A1101", "A1301", "A1302", "A1303"].includes(ref2.item_code) || den.item_code !== "A1101") {
@@ -966,7 +969,7 @@ var questions = {
     hypothesis: "\u5150\u7AE5\u6570\u3092\u7DCF\u4EBA\u53E3\u3067\u5272\u308C\u3070\u3001\u307E\u3061\u306E\u5B50\u3069\u3082\u306E\u5272\u5408\u304C\u5206\u304B\u308B\uFF1F",
     context: "\u5317\u6D77\u9053 \u672D\u5E4C\u5E02 / \u5C0F\u5B66\u6821\u5150\u7AE5\u6570\u30FB\u7DCF\u4EBA\u53E3\u30FB15\u6B73\u672A\u6E80\u4EBA\u53E3",
     control: "\u5E74\u3068\u9805\u76EE",
-    options: ["\u5150\u7AE5\u6570\u3092\u4F7F\u3046", "\u540C\u5E74\u306E15\u6B73\u672A\u6E80\u4EBA\u53E3\u3092\u4F7F\u3046"],
+    options: ["\u5150\u7AE5\u6570\u3092\u4F7F\u3046", "\u540C\u3058\u5E74\u306E15\u6B73\u672A\u6E80"],
     key: "year",
     hint: "\u5143\u8868\u3067\u5E74\u3068\u96C6\u8A08\u306E\u5BFE\u8C61\u3092\u78BA\u304B\u3081\u3088\u3046\u3002\u305D\u308D\u3048\u308B\u3068\u304D\u306B\u3001\u3069\u306E\u9805\u76EE\u3092\u9078\u3073\u76F4\u3057\u305F\u304B\u306A\uFF1F"
   },

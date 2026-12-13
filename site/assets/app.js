@@ -1,4 +1,4 @@
-import { answers, areaName, getObservations, makeCard, questions, topics, variants } from './engine.js';
+import { areaName, getObservations, makeCard, questions, topics, variants } from './engine.js';
 import { barChart, chartOptions, number, signed, withUnit, yearLabel } from './chart.js';
 
 const find = selector => document.querySelector(selector);
@@ -16,6 +16,11 @@ const button = (label, className, run, pressed) => {
   return control;
 };
 const optionValue = (question, run) => run.conditions[question.key];
+const questionLabels = {
+  Q1: '札幌と千歳の子ども', Q2: '東京の子どもの変化',
+  Q3: '北海道の人口', Q4: '北海道の小学生',
+  Q5: '札幌の児童数と人口', Q6: '北海道の児童数の期間',
+};
 
 const form = find('#card-form');
 const conclusion = find('#conclusion');
@@ -32,24 +37,22 @@ let card = null;
 let plotModel;
 
 function plot() {
-  if (!plotModel || chart.clientWidth < 100) return;
+  if (!plotModel || !chart.clientWidth) return;
   const width = chart.clientWidth;
-  const height = width < 300 ? 200 : 260;
+  const height = width < 300 ? 280 : 330;
   chart.innerHTML = barChart(plotModel, width, height);
 }
 new ResizeObserver(plot).observe(chart);
 
 function renderNavigation() {
   find('#topics').replaceChildren(...topics.map(group => {
-    const tab = button(undefined, 'button topic', () => {
+    return button(group.label, 'button topic', () => {
       activate(group, group.questions[0]);
       find('#topics [aria-pressed="true"]').focus();
     }, group.id === topic.id);
-    tab.append(node('span', group.number, 'number'), node('span', group.label));
-    return tab;
   }));
   find('#questions').replaceChildren(...topic.questions.map(questionId => button(
-    `${questionId}　${questions[questionId].tabLabel ?? questions[questionId].title}`, 'button question', () => {
+    questionLabels[questionId], 'button question', () => {
       activate(topic, questionId);
       find('#questions [aria-pressed="true"]').focus();
     }, questionId === id,
@@ -72,9 +75,15 @@ function activate(group, questionId) {
 
 function renderControls(question) {
   const container = find('#control-options');
+  const title = {
+    view: '人数と割合を切り替えよう',
+    axis: '目盛りの始まりを変えよう',
+    year: id === 'Q5' ? '割り算に使う人数を選ぼう' : '比べる期間を変えよう',
+  }[question.key];
+  find('#control-heading').textContent = title;
   container.setAttribute('role', 'group');
-  container.setAttribute('aria-label', question.control);
-  container.replaceChildren(node('span', question.control, 'control-label'), ...question.options.map((label, index) =>
+  container.setAttribute('aria-labelledby', 'control-heading');
+  container.replaceChildren(...question.options.map((label, index) =>
     button(label, 'button outline', () => {
       if (index === selected) return;
       selected = index;
@@ -96,23 +105,39 @@ function displayFinding(run) {
   };
   if (id === 'Q5') {
     const value = result.values[0];
-    add(result.verdict, result.comparable
-      ? `15歳未満人口 ÷ 同じ年の総人口 × 100 ＝ ${withUnit(value.value, '%')}`
-      : `割り算の答えは ${withUnit(value.value, '%')}。同年の住民の構成割合としては読み取れません。`);
+    if (result.comparable) {
+      add(result.verdict, `15歳未満の住民 ÷ 同じ年の住民全員 × 100 ＝ ${withUnit(value.value, '%')}`);
+    } else {
+      const schoolYear = yearLabel(value.numerator.evidence);
+      const residentYear = yearLabel(value.denominator.evidence);
+      add(result.verdict, `割り算の答えは ${withUnit(value.value, '%')}。住民のうち何％が子どもかは分かりません。`);
+      add('調べた年がちがう', `学校は${schoolYear}、住民は${residentYear}です。`);
+      add('数えた人がちがう', '学校に通う児童と、まちに住む人の数です。');
+    }
   } else if (id === 'Q6') {
     const [a, b] = result.periods;
     add(result.verdict, `${a.duration_years}年間は${signed(a.difference, '人')}、${b.duration_years}年間は${signed(b.difference, '人')}。`);
-    add('それぞれの期間全体の増減率', `${signed(a.percent_change, '%')} と ${signed(b.percent_change, '%')}`);
+    add('期間全体で何％変わった？', `${signed(a.percent_change, '%')} と ${signed(b.percent_change, '%')}`);
   } else if (result.axis) {
-    add('人数の増減率', signed(result.percent_change, '%'));
-    add('見える棒の長さの増減率', signed(result.axis.percent_change, '%'));
+    add('人数と棒は同じくらい変わった？',
+      `人数 ${signed(result.percent_change, '%')} ／ 棒の見える長さ ${signed(result.axis.percent_change, '%')}`);
   } else if (result.difference !== null) {
-    const left = plotModel.bars[0].label;
-    const right = plotModel.bars[1].label;
-    add(`${right} − ${left}`, signed(result.difference, result.difference_unit));
+    const share = result.difference_unit === 'ポイント';
+    const [left, right] = plotModel.bars.map(bar => bar.label);
+    if (id === 'Q1') {
+      const larger = result.difference < 0 ? left : right;
+      const detail = result.difference === 0 ? 'どちらも同じ。'
+        : `${larger}が${withUnit(Math.abs(result.difference), result.difference_unit)}${share ? '高い' : '多い'}。`;
+      add(share ? '割合が高いのは？' : '人数が多いのは？', detail);
+    } else {
+      add(share ? '割合の差は？' : '人数の差は？',
+        `${left} → ${right}で ${signed(result.difference, result.difference_unit)}。`);
+    }
+    if (share) contents.push(node('p', 'ポイントは、％どうしを引いた差です。'));
   }
-  if (result.reasons.length || result.warnings.length) {
-    contents.push(...[...result.reasons, ...result.warnings].map(reason => node('p', reason.message)));
+  for (const { code, message } of [...result.reasons, ...result.warnings]) {
+    if (id === 'Q5' && ['year_mismatch', 'population_mismatch'].includes(code)) continue;
+    contents.push(node('p', code === 'duration_mismatch' ? '長さがちがう期間は、同じ年数の変化として比べられません。' : message));
   }
   find('#finding').replaceChildren(...contents);
 }
@@ -127,13 +152,16 @@ function renderRail(run) {
   let rows;
   if (id === 'Q5') {
     const value = result.values[0];
-    rows = [value.numerator, value.denominator].map(obs =>
-      entry(yearLabel(obs.evidence), obs, [node('span', obs.name, 'rail-denominator')]));
+    const peopleCounted = selected === 0 ? '小学校の児童' : '15歳未満の住民';
+    rows = [value.numerator, value.denominator].map((obs, index) =>
+      entry(yearLabel(obs.evidence), obs, [node('span', index === 0 ? peopleCounted : '住民全員', 'rail-denominator')]));
   } else if (id === 'Q6') {
     rows = result.periods.map(period => {
       const [first, last] = period.values;
       const text = `${first.numerator.evidence.year}–${last.numerator.evidence.year}年度`;
-      const range = node('span', `${number(first.value)} → ${withUnit(last.value, last.unit)}`, 'rail-denominator');
+      const range = node('span', undefined, 'rail-denominator');
+      range.append(node('span', withUnit(first.value, first.unit)), document.createTextNode(' → '),
+        node('span', withUnit(last.value, last.unit)));
       const box = node('div', undefined, 'rail-entry');
       box.append(node('span', text, 'rail-name'), node('span', `${period.duration_years}年間`, 'rail-value'), range);
       return box;
@@ -144,8 +172,8 @@ function renderRail(run) {
       const details = [];
       if (ratio?.denominator) {
         const population = node('span', undefined, 'rail-denominator total');
-        population.append(node('span', '総人口'), document.createTextNode(' '),
-          node('span', withUnit(ratio.denominator.value, '人')));
+        population.append(node('span', '住民全員'), document.createTextNode(' '),
+          node('strong', withUnit(ratio.denominator.value, '人')));
         details.push(population);
         if (selected === 1) details.push(node('span', `割合 ${withUnit(ratio.value, '%')}`, 'rail-share'));
       }
@@ -155,27 +183,40 @@ function renderRail(run) {
   find('#rail-rows').replaceChildren(...rows);
   const publisher = node('span', undefined, 'rail-publisher');
   publisher.append(node('span', '独立行政法人'), document.createTextNode(' '), node('span', '統計センター'));
-  find('#rail-source').replaceChildren(publisher, node('span', run.data_version[0].id, 'rail-version'));
+  const { id: version, kind } = run.data_version[0];
+  const series = kind === 'A' ? '市区町村の表' : '都道府県の年ごとの表';
+  find('#rail-source').replaceChildren(publisher, node('span', version, 'rail-version'), node('span', series));
 }
 
 function renderExperiment() {
   const question = questions[id];
   const run = runs[selected];
-  const pause = question.hypothesis.indexOf('、');
-  const phrases = pause < 0 ? [question.hypothesis] : [question.hypothesis.slice(0, pause + 1), question.hypothesis.slice(pause + 1)];
-  find('#hypothesis').replaceChildren(...phrases.map(phrase => node('span', phrase)));
-  find('#context').textContent = question.context;
-  find('#hint').textContent = question.hint;
+  find('#hypothesis').textContent = {
+    Q1: '子どもが多いまちは、割合も高い？',
+    Q5: '小学校の児童数を住民全員の数で割ると、子どもの割合が分かる？',
+  }[id] ?? question.hypothesis;
+  find('#context').textContent = {
+    Q1: '札幌市・千歳市｜2020年', Q2: '東京都｜2012年と2023年',
+    Q3: '北海道｜2022年と2023年', Q4: '北海道｜2022年度と2023年度',
+    Q5: '札幌市｜元の表で年を確認', Q6: '北海道｜各年度の小学校児童数',
+  }[id];
+  find('#hint').textContent = {
+    Q1: selected === 0 ? 'まず「割合」を押してみよう。' : '棒の高さは逆？ 住民全員の数も見よう。',
+    Q2: selected === 0 ? '「割合」を押すと、増え方はどう見える？' : '人数と割合は同じ向きに変わった？',
+    Q3: '始まりを変えると、棒の長さはどう見える？',
+    Q4: '見える棒と、元の人数を見比べよう。',
+    Q5: selected === 0 ? '元の表で、いつのだれを数えたか見よう。' : '同じ年の住民どうしになったか見よう。',
+    Q6: '終わりの年度から始まりの年度を引こう。',
+  }[id];
   plotModel = chartOptions(id, run, question);
   find('#chart-heading').textContent = plotModel.title;
   const notes = [];
   if (run.result.axis) notes.push(`目盛りの始まり ${withUnit(run.result.axis.lower, '人')}（教材の設定）`);
-  if (run.result.evidence.some(e => e.original_source.includes('人口推計'))) {
-    notes.push('人口推計の公表値（国勢調査をもとに出生・死亡・移動などを反映）');
+  if (id === 'Q1' || id === 'Q2') {
+    notes.push(selected === 1 ? '子どもの人数 ÷ 同じ年・地域の住民全員 × 100' : '子ども＝15歳未満の住民');
   }
-  if (id === 'Q1' || id === 'Q2') notes.push(selected === 1 ? '分母は同じ地域・年の総人口' : '分母を使うときは「割合」に切り替え');
-  if (id === 'Q5') notes.push(selected === 1 ? '2020年の住民どうしの集計' : '分子と分母で年と集計対象が異なる');
-  if (id === 'Q6') notes.push('横軸は年度。期間の長さは終了年度 − 開始年度。');
+  if (id === 'Q5') notes.push(selected === 1 ? '同じ年の住民どうし' : '学校に通う児童数と住民全員の数');
+  if (id === 'Q6') notes.push('横の数字は年度。比べる期間は右の表に。');
   find('#chart-note').textContent = notes.join('　');
   renderRail(run);
   renderControls(question);
@@ -205,8 +246,9 @@ find('#open-source').addEventListener('click', () => {
   const originals = [...new Set(observations.observations.map(o => o.evidence.original_source))];
   const definitions = [...new Set(observations.observations.map(o => o.evidence.definition_source))];
   if (originals.some(source => source.includes('人口推計'))) {
-    definitions.push('総務省統計局「人口推計」算出方法 https://www.stat.go.jp/data/jinsui/1.htm');
+    definitions.push('総務省統計局「人口推計」は、国勢調査をもとに出生・死亡・移動などを反映。算出方法 https://www.stat.go.jp/data/jinsui/1.htm');
   }
+  if (runs[0].conditions.view) definitions.push('割合は、15歳未満の住民の人数を、同じ年・同じ地域に住む人全員の数で割って求めます。');
   find('#source-content').replaceChildren(
     table, ...sources.map(source => node('p', source, 'source-detail')),
     node('p', `元統計　${originals.join('、')}`, 'source-detail'),
@@ -239,6 +281,7 @@ form.addEventListener('submit', event => {
 
 function renderCard(payload) {
   const { card: made } = payload;
+  const answerLabel = form.querySelector('input[name="answer"]:checked').labels[0].textContent;
   const heading = find('#preview-heading');
   heading.textContent = `${made.challenge.id}　${made.challenge.title}`;
   const evidence = node('ul');
@@ -251,7 +294,7 @@ function renderCard(payload) {
   const examined = payload.conditions.checked.map(conditions =>
     runs.findIndex(run => JSON.stringify(run.conditions) === JSON.stringify(conditions)));
   find('#preview-content').replaceChildren(
-    node('p', `選んだ答え　${answers[made.choices.answer]}`),
+    node('p', `選んだ答え　${answerLabel}`),
     node('p', made.choices.conclusion),
     node('p', `確かめた条件　${examined.map(index => questions[id].options[index]).join('・')}`),
     detail,

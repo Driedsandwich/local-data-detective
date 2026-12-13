@@ -13,29 +13,35 @@ function compact(value) {
 }
 
 export function barChart({ bars, lower = 0, upper, unit, title }, width, height, { id = 'plot', small = width < 300 } = {}) {
-  const left = small ? 44 : 72;
-  const right = width - (small ? 7 : 14);
-  const bottom = height - (small ? 30 : 37);
-  const top = 27;
+  const stagger = small && (bars.length > 2 || bars.every(bar => bar.value >= 1_000_000));
+  const left = small ? 57 : 76;
+  const right = width - (small ? 16 : 20);
+  const bottom = height - (small ? 30 : 36);
+  const top = stagger ? 60 : 40;
   const scaleY = value => bottom - (value - lower) / (upper - lower) * (bottom - top);
   const stepX = (right - left) / bars.length;
-  const barWidth = Math.min(small ? 47 : 112, Math.round(stepX * .55));
-  const textSize = small ? 11 : 14;
+  const barWidth = Math.min(148, Math.round(stepX * .72));
+  const textSize = small ? 12 : 15;
   const ticks = Array.from({ length: 5 }, (_, i) => {
     const value = lower + (upper - lower) * i / 4;
     const y = scaleY(value);
     const label = compact(value);
     return `<path d="M${left} ${y}H${right}" stroke="${i === 0 ? '#526a63' : '#c9d8d2'}"/>
-      <text class="tick" x="${left - 6}" y="${y + 4}" text-anchor="end" font-size="${textSize}">${xml(label)}</text>`;
+      <text class="tick" x="${left - 7}" y="${y + 4}" text-anchor="end" font-size="${textSize}">${xml(label)}</text>`;
   }).join('');
   const shapes = bars.map(({ label, value, length }, index) => {
     const x = left + stepX * (index + .5);
     const shortLabel = small ? label.replace(/^(\d{4})年(度)?$/, '$1') : label;
     const y = length == null ? bottom : scaleY(lower + length);
-    const labelValue = small && bars.length > 2 ? compact(value) : number(value);
+    const labelValue = unit === '%' ? withUnit(value, unit)
+      : small && bars.length > 2 ? compact(value) : number(value);
+    const labelY = stagger ? 19 + (index % 2) * 25 : y - 7;
+    const leader = stagger && length != null
+      ? `<path d="M${x} ${labelY + 3}V${y}" stroke="#66877d" stroke-dasharray="2 3"/>`
+      : '';
     return `${length == null ? '' : `<rect x="${x - barWidth / 2}" y="${y}" width="${barWidth}" height="${bottom - y}" rx="2"
-      fill="${index % 2 ? '#258474' : '#176b5b'}"/>`}
-      <text class="value" x="${x}" y="${y - 6}" text-anchor="middle" font-size="${small ? 12 : 16}">${xml(labelValue)}</text>
+      fill="#176b5b"/>`}${leader}
+      <text class="value" x="${x}" y="${labelY}" text-anchor="middle" font-size="${small ? 14 : 17}">${xml(labelValue)}</text>
       <text x="${x}" y="${bottom + 20}" text-anchor="middle" font-size="${textSize}">${xml(shortLabel)}</text>`;
   }).join('');
   const breakMark = lower > 0
@@ -45,8 +51,8 @@ export function barChart({ bars, lower = 0, upper, unit, title }, width, height,
     role="img" aria-labelledby="${id}-title ${id}-description">
     <title id="${id}-title">${xml(title)}</title>
     <desc id="${id}-description">${xml(`目盛りは${withUnit(lower, unit)}から。` + bars.map(b => `${b.label} ${withUnit(b.value, unit)}`).join('、'))}</desc>
-    <text class="tick" x="${left}" y="13" font-size="${textSize}">${xml(unit)}</text>
-    ${ticks}<path d="M${left} ${top}V${bottom}" stroke="#526a63"/>${breakMark}${shapes}
+    <text class="tick" x="${stagger ? 12 : left}" y="16" font-size="${textSize}">${xml(unit)}</text>
+    ${ticks}<path class="vertical-axis" d="M${left} ${top}V${bottom}" stroke="#526a63"/>${breakMark}${shapes}
   </svg>`;
 }
 
@@ -58,14 +64,14 @@ export function chartOptions(id, run, question) {
   if (id === 'Q5') {
     const value = result.values[0];
     bars = [value.numerator, value.denominator].map((observation, index) => ({
-      label: index === 1 ? '総人口' : run.conditions.year === 'aligned' ? '15歳未満' : '児童数',
+      label: index === 1 ? '住民全員' : run.conditions.year === 'aligned' ? '15歳未満' : '児童数',
       value: observation.value, length: observation.value,
     }));
     unit = '人';
-    title = '分子と分母の人数';
+    title = '割り算に使う人数';
   } else if (id === 'Q6') {
     const distinct = new Map(result.values.map(v => [v.numerator.evidence.year, v]));
-    bars = [...distinct.values()].map(v => ({
+    bars = [...distinct.entries()].sort(([left], [right]) => left - right).map(([, v]) => ({
       label: yearLabel(v.numerator.evidence), value: v.value, length: v.value,
     }));
     title = '各年度の小学校児童数';
@@ -75,7 +81,7 @@ export function chartOptions(id, run, question) {
     }));
     title = id === 'Q3' ? '総人口'
       : id === 'Q4' ? '小学校児童数'
-      : unit === '%' ? '15歳未満人口の割合' : '15歳未満人口の人数';
+      : unit === '%' ? '15歳未満の割合' : '15歳未満の人数';
   }
   const lower = result.axis?.lower ?? 0;
   const highest = Math.max(1, ...bars.map(bar => bar.value ?? 0));

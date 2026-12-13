@@ -14,24 +14,26 @@
   <a class="skip" href="#main">実験机へ移動</a>
   <header class="top">
     <div class="wrap brand">
-      <div class="wordmark"><span class="brand-icon" aria-hidden="true"></span>まちのデータ探偵</div>
-      <a class="button plain top-card" href="#card-desk">調査カードへ<span aria-hidden="true">↓</span></a>
+      <h1 class="wordmark"><span class="brand-icon" aria-hidden="true"></span>まちのデータ探偵</h1>
+      <p class="brand-note">小中学生の統計教材</p>
     </div>
   </header>
   <main class="wrap" id="main">
-    <div class="introduction">
-      <h1>実験机</h1>
-      <p class="start">まず、調べたい課題の札を押そう。</p>
-      <p class="attribution">出典　独立行政法人統計センター SSDSE-A・B 2026年版を加工</p>
-    </div>
     <noscript><p class="status-error">実験机を使うには、ブラウザで JavaScript を有効にしてください。</p></noscript>
     <p id="loading" role="status">統計データを読み込んでいます。</p>
     <div id="desk" hidden>
-      <nav id="topics" class="topics" aria-label="課題の札"></nav>
-      <div class="questions" id="questions" role="group" aria-label="この課題の題を選ぶ"></div>
+      <div class="selectors">
+        <div class="selector-row">
+          <span id="topics-label" class="selector-label">テーマ</span>
+          <nav id="topics" class="topics" aria-labelledby="topics-label"></nav>
+        </div>
+        <div class="selector-row">
+          <span id="questions-label" class="selector-label">問題</span>
+          <div class="questions" id="questions" role="group" aria-labelledby="questions-label"></div>
+        </div>
+      </div>
       <section class="panel investigation" aria-labelledby="hypothesis">
-        <div class="hypothesis-band"><span class="hypothesis-label">本当かな？</span><h2 id="hypothesis"></h2></div>
-        <div class="context" id="context"></div>
+        <div class="experiment-heading"><h2 id="hypothesis"></h2><p class="context" id="context"></p></div>
         <div class="evidence-layout">
           <figure class="chart-panel">
             <figcaption id="chart-heading"></figcaption>
@@ -39,27 +41,32 @@
             <p id="chart-note" class="chart-note"></p>
           </figure>
           <aside class="evidence-panel" aria-labelledby="rail-heading">
-            <h3 id="rail-heading">元表・出典</h3>
+            <h3 id="rail-heading">元表と出典</h3>
             <div id="rail-rows"></div>
             <p id="rail-source" class="rail-source"></p>
-            <button type="button" id="open-source" class="button outline">元表を開く</button>
+            <button type="button" id="open-source" class="button outline">元の表を見る</button>
           </aside>
         </div>
         <div class="controls">
-          <h3>動かして確かめる</h3>
+          <h3 id="control-heading"></h3>
           <div id="control-options" class="control-options"></div>
           <p id="hint"></p>
         </div>
       </section>
       <section class="finding" aria-label="計算結果" id="finding" aria-live="polite"></section>
-      <section class="panel card-desk" id="card-desk" aria-labelledby="card-heading">
+      <div class="card-next">
+        <p>気づいたことを記録しよう。</p>
+        <a class="button primary" href="#card-desk">調査カードへ<span aria-hidden="true">↓</span></a>
+      </div>
+      <section class="panel card-desk" id="card-desk" aria-labelledby="card-heading" tabindex="-1">
         <h2 id="card-heading">調査カードを作る</h2>
+        <p class="card-instruction">答えを一つ選んで、わかったことを一行で書こう。試した見方と数字の出どころがカードにまとまります。</p>
         <form id="card-form">
           <fieldset>
-            <legend>仮説について、どれを選ぶ？</legend>
+            <legend>最初の問いへの答え</legend>
             <div class="answers">
-              <label><input type="radio" name="answer" value="correct" required>仮説は正しい</label>
-              <label><input type="radio" name="answer" value="revise">言い直す</label>
+              <label><input type="radio" name="answer" value="correct" required>問いのとおりだった</label>
+              <label><input type="radio" name="answer" value="revise">最初の考えを言い直す</label>
               <label><input type="radio" name="answer" value="incomparable">この比べ方はできない</label>
             </div>
           </fieldset>
@@ -70,10 +77,12 @@
             <button type="submit" id="create-card" class="button primary" disabled>調査カードを作る</button>
             <span id="card-status" class="form-status" role="status"></span>
           </div>
+          <p class="draft-note">問題を変えると、ここに書いた答えが消えます。</p>
         </form>
         <article class="card-preview" id="card-preview" hidden>
           <h3 id="preview-heading" tabindex="-1"></h3>
           <div id="preview-content"></div>
+          <p>次の問題に進む前に保存しよう。</p>
           <button type="button" class="button primary" id="save-card">端末に保存（JSON）</button>
         </article>
       </section>
@@ -83,7 +92,7 @@
         <p>学校の児童数は学校基本調査の集計です。住民の年齢別人口とは集計する人の範囲が異なります。棒の下限は実験の設定です。</p>
       </details>
       <dialog id="source-dialog" aria-labelledby="source-heading">
-        <div class="dialog-head"><h2 id="source-heading">元表・出典</h2><button type="button" id="close-source" class="button outline">閉じる</button></div>
+        <div class="dialog-head"><h2 id="source-heading">元の表と出典</h2><button type="button" id="close-source" class="button outline">閉じる</button></div>
         <div id="source-content"></div>
       </dialog>
     </div>

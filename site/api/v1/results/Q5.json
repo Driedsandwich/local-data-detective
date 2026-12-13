@@ -161,7 +161,7 @@
             "reasons": [
               {
                 "code": "year_mismatch",
-                "message": "分子2024年と分母2020年が違います。"
+                "message": "分子（2024年度）と分母（2020年）で、調べた年が違います。"
               },
               {
                 "code": "population_mismatch",
@@ -181,7 +181,7 @@
         "reasons": [
           {
             "code": "year_mismatch",
-            "message": "分子2024年と分母2020年が違います。"
+            "message": "分子（2024年度）と分母（2020年）で、調べた年が違います。"
           },
           {
             "code": "population_mismatch",

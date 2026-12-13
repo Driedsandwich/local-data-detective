@@ -35,7 +35,7 @@ export const questions = {
   Q5: {
     kind: 'A', title: '札幌市の児童数と総人口', tabLabel: '札幌の児童数と人口', hypothesis: '児童数を総人口で割れば、まちの子どもの割合が分かる？',
     context: '北海道 札幌市 / 小学校児童数・総人口・15歳未満人口',
-    control: '年と項目', options: ['児童数を使う', '同年の15歳未満人口を使う'], key: 'year',
+    control: '年と項目', options: ['児童数を使う', '同じ年の15歳未満'], key: 'year',
     hint: '元表で年と集計の対象を確かめよう。そろえるときに、どの項目を選び直したかな？',
   },
   Q6: {

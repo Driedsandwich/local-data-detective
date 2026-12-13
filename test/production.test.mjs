@@ -75,6 +75,9 @@ it('課題の一覧と現物とOpenAPI GETが同じ14ファイルを指す', () 
     .filter(path => path.endsWith('.json')).sort();
   expect(paths).toHaveLength(14);
   expect(Object.keys(openapi.paths).sort()).toEqual(paths.map(path => '/api/v1/' + path));
+  expect(openapi.servers[0].url + '/api/v1/index.json').toBe(
+    'https://driedsandwich.github.io/local-data-detective/api/v1/index.json',
+  );
   expect(openapi.openapi).toMatch(/^3\.1\./);
   for (const operations of Object.values(openapi.paths)) expect(Object.keys(operations)).toEqual(['get']);
   for (const relativePath of paths) {
@@ -98,6 +101,7 @@ it('Q5の元の条件は年と集団が違い、同年の住民の項目に替�
   const [before, after] = engine.variants(snapshot, 'Q5');
   expect(before.result.comparable).toBe(false);
   expect(before.result.reasons.map(r => r.code)).toEqual(expect.arrayContaining(['year_mismatch', 'population_mismatch']));
+  expect(before.result.reasons.find(r => r.code === 'year_mismatch').message).toMatch(/2024年度.*2020年/);
   expect(before.result.values[0].numerator.evidence.item_code).toBe('E2501');
   expect(after.result).toMatchObject({ comparable: true, values: [{ numerator: { evidence: { year: 2020, item_code: 'A1301' } } }] });
 });

@@ -29,7 +29,7 @@ export function documentOpenAPI(index) {
       description: '読み取り専用の静的API。入力条件は各結果の conditions に収録。クエリパラメーターは使用しません。',
       license: { name: 'SSDSEの利用条件（データ）', url: 'https://www.nstac.go.jp/info/site-policy/' },
     },
-    servers: [{ url: '.', description: 'この文書が置かれているディレクトリ' }],
+    servers: [{ url: 'https://driedsandwich.github.io/local-data-detective', description: 'GitHub Pages の公開 API' }],
     paths,
     components: {
       schemas: {

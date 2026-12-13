@@ -4,10 +4,10 @@
 
 ## 授業で使う
 
-公開用ファイルは [site/](site/) にそろっています。静的ホストの公開ルートにこのディレクトリの中身を置くと、利用者はブラウザで URL を開くだけで始められます。GitHub Pages のリポジトリ下の URL でも動くように相対パスを使っています。このリポジトリでの動作確認には Node.js 20 以上と `npm run dev` を使い、表示されたローカル URL を開きます。
+授業で開く公開予定のページは [まちのデータ探偵](https://driedsandwich.github.io/local-data-detective/) です。GitHub の Settings → Pages → Source で GitHub Actions を選ぶと、main への push または Actions 画面からの手動実行で [site/](site/) の中身を配信できます。ローカルで開くには Node.js 20 以上で `npm run dev` を実行し、表示された URL を開きます。[GitHub Pages のカスタムワークフロー](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)
 
-1. 課題の札を押し、その下から題を選ぶ。
-2. 大きなグラフのすぐ下で見方を切り替える。「元表を開く」で実際の人数や分母、観測年、CSV の行を確認する。
+1. 「テーマ」を選び、そのテーマの「問題」を選ぶ。
+2. 大きなグラフのすぐ下で見方を切り替える。「元の表を見る」で、何をいつ数えたか、元の値と CSV の行を確認する。
 3. 仮説への答えを選び、自分の結論を一行で書く。
 4. 「調査カードを作る」で、試した条件、計算式、元表の行、出典を読む。
 5. 「端末に保存（JSON）」でカードをダウンロードする。
@@ -20,23 +20,23 @@
 
 | GET | 内容 |
 | --- | --- |
-| [site/api/v1/index.json](site/api/v1/index.json) | 一覧。各相対パスはこの応答に対して解決する |
-| [site/api/v1/challenges.json](site/api/v1/challenges.json) | 課題・題・項目・地域・年・操作条件 |
-| [site/api/v1/observations/Q1.json](site/api/v1/observations/Q1.json) | 元の値、分子と分母の ID、単位、出典の CSV 物理行。Q1〜Q6 |
-| [site/api/v1/results/Q1.json](site/api/v1/results/Q1.json) | 操作条件ごとの比較結果。Q1〜Q6 |
+| [site/api/v1/index.json](https://driedsandwich.github.io/local-data-detective/api/v1/index.json) | 一覧。各相対パスはこの応答に対して解決する |
+| [site/api/v1/challenges.json](https://driedsandwich.github.io/local-data-detective/api/v1/challenges.json) | 課題・題・項目・地域・年・操作条件 |
+| [site/api/v1/observations/Q1.json](https://driedsandwich.github.io/local-data-detective/api/v1/observations/Q1.json) | 元の値、分子と分母の ID、単位、出典の CSV 物理行。Q1〜Q6 |
+| [site/api/v1/results/Q1.json](https://driedsandwich.github.io/local-data-detective/api/v1/results/Q1.json) | 操作条件ごとの比較結果。Q1〜Q6 |
 
-応答には `data_version`（取得日時、SHA-256 の先頭 12 文字）、`sources`、`conditions`、`evidence_ids` が入ります。ID は「版:地域コード:項目コード:観測年:CSV行」です。CSV 行は見出しを含む 1 始まり。比較結果は `comparable` と `reasons` も確認します。観測値があっても年や対象集団が異なれば比較不可です。公開ファイルの仕様は [OpenAPI 3.1](site/openapi.json)、読み方の日本語・英語版は [llms.txt](site/llms.txt) にあります。
+応答には `data_version`（取得日時、SHA-256 の先頭 12 文字）、`sources`、`conditions`、`evidence_ids` が入ります。ID は「版:地域コード:項目コード:観測年:CSV行」です。CSV 行は見出しを含む 1 始まり。比較結果は `comparable` と `reasons` も確認します。観測値があっても年や対象集団が異なれば比較不可です。OpenAPI のサーバー URL は、先頭が / の経路を連結できるよう末尾の / を省いています。公開ファイルの仕様は [OpenAPI 3.1](https://driedsandwich.github.io/local-data-detective/openapi.json)、読み方の日本語・英語版は [llms.txt](https://driedsandwich.github.io/local-data-detective/llms.txt) にあります。
 
 ## MCP
 
-ローカルの stdio サーバーです。リポジトリで依存を導入後、`node mcp/server.mjs` で起動できます。Claude Desktop などの対応クライアントでは設定に次のように登録します。 `command` は Node.js の実パス、`args` はこのリポジトリに合わせた絶対パスに置き換えます。[MCP公式のローカル接続手順](https://modelcontextprotocol.io/docs/develop/connect-local-servers)
+ブラウザや HTTP クライアントでは [公開 API](https://driedsandwich.github.io/local-data-detective/api/v1/index.json) を利用できます。MCP クライアントでは、手元に置いたリポジトリで `npm ci` を実行し、stdio の起動設定を登録します。`<clone-directory>` はリポジトリを置いた親フォルダの絶対パスに置き換えます。`node` がクライアントの PATH にない場合は、`command` に Node.js の実行ファイルを指定します。[MCP 公式のローカル接続手順](https://modelcontextprotocol.io/docs/develop/connect-local-servers)
 
 ```json
 {
   "mcpServers": {
     "local-data-detective": {
-      "command": "/usr/bin/node",
-      "args": ["/absolute/path/local-data-detective/mcp/server.mjs"]
+      "command": "node",
+      "args": ["<clone-directory>/local-data-detective/mcp/server.mjs"]
     }
   }
 }
@@ -79,6 +79,8 @@ npm run build -- --from-raw
 [画面の写しと測定結果](submission/screens/) に 1440px と 390px での操作を収録しました。[図](submission/figures/) の SVG は文字を編集できます。[実測値](submission/facts.json) には原本の行列数、使用した系列、試験件数が入っています。
 
 `npm run screens` は Playwright 対応の Chromium と OS のブラウザ実行ライブラリを使います。Chromium をこの作業フォルダに導入する場合は `PLAYWRIGHT_BROWSERS_PATH=.playwright npm exec -- playwright-core install chromium` を実行し、撮影時にも同じ `PLAYWRIGHT_BROWSERS_PATH` を指定します。既存の実行ファイルを使う場合は `DETECTIVE_CHROMIUM` で指定します。`npm run figures` は SVG を作り、原本のある状態で `npm run facts` を実行すると、試験と型検査を再実行して実測値を更新します。
+
+Playwright の WebKit と Firefox も導入した環境では `npm run screens -- --cross-browser` で幅390pxの各問題・各操作のはみ出しを `check.json` に追記できます。
 
 ## 出典と加工
 

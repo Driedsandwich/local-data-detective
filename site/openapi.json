@@ -11,8 +11,8 @@
   },
   "servers": [
     {
-      "url": ".",
-      "description": "この文書が置かれているディレクトリ"
+      "url": "https://driedsandwich.github.io/local-data-detective",
+      "description": "GitHub Pages の公開 API"
     }
   ],
   "paths": {

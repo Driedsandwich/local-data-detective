@@ -20,7 +20,10 @@ function measure(ds: Dataset, ref: MeasureRef): ComputedValue {
   if (denominator) {
     const n = numerator.evidence;
     const d = denominator.evidence;
-    if (n.year !== d.year) reasons.push(reason('year_mismatch', `分子${n.year}年と分母${d.year}年が違います。`));
+    if (n.year !== d.year) {
+      const observationYear = ({ year, year_label }: Evidence) => year === null ? '年不明' : `${year}${year_label}`;
+      reasons.push(reason('year_mismatch', `分子（${observationYear(n)}）と分母（${observationYear(d)}）で、調べた年が違います。`));
+    }
     if (n.area_code !== d.area_code) reasons.push(reason('area_mismatch', '分子と分母の地域が違います。'));
     if (n.unit !== d.unit) reasons.push(reason('unit_mismatch', '分子と分母の単位が違い、割合(%)にできません。'));
     // This core supports the requested resident age shares only; school-location

@@ -3,7 +3,7 @@
     "tests_total": 92,
     "tests_passed": 92,
     "tsc_errors": 0,
-    "site_bytes": 5632960,
+    "site_bytes": 5637015,
     "api_files": 14,
     "mcp_tools": 4,
     "overflow_390_px": 0
@@ -23,6 +23,11 @@
       "retrieved_at": "2026-12-13T00:23:31.184Z",
       "sha256_prefix": "0fdbe5f603bb"
     }
+  ],
+  "headline_candidates": [
+    "2020年の15歳未満の住民は札幌市215,366人、千歳市13,012人。住民全員のうち15歳未満の割合は札幌市10.91%、千歳市13.28%。",
+    "北海道の総人口は2022年から2023年に-0.93%。目盛りを5,000,000人から始めると、棒の見える長さは-34.29%。",
+    "人数と割合、目盛り、年・期間を調べる教材の問題は全部で6問。"
   ],
   "datasets": {
     "A": {
@@ -87,7 +92,7 @@
     "used_series_unique": 3,
     "used_series_by_dataset_total": 6,
     "used_areas_unique": 4,
-    "screenshots": 12,
+    "screenshots": 20,
     "submission_figures": 2
   },
   "scope": {
@@ -165,19 +170,38 @@
         "1440-01-initial.png",
         "1440-02-share.png",
         "1440-03-card.png",
+        "1440-07-q2-share.png",
         "1440-04-axis.png",
+        "1440-08-q4-cropped.png",
         "1440-05-year-original.png",
         "1440-06-year-aligned.png",
+        "1440-09-q6-original.png",
+        "1440-10-q6-aligned.png",
         "390-01-initial.png",
         "390-02-share.png",
         "390-03-card.png",
+        "390-07-q2-share.png",
         "390-04-axis.png",
+        "390-08-q4-cropped.png",
         "390-05-year-original.png",
-        "390-06-year-aligned.png"
+        "390-06-year-aligned.png",
+        "390-09-q6-original.png",
+        "390-10-q6-aligned.png"
       ],
       "min_control_height_px": 44,
       "external_requests": 0,
-      "download_checks": 2
+      "download_checks": 2,
+      "cross_browser_390": {
+        "webkit": {
+          "status": "測定済み",
+          "version": "26.0",
+          "overflow_390_px": 0,
+          "checked_states": 12
+        },
+        "firefox": {
+          "status": "起動できず"
+        }
+      }
     },
     "mcp_tools": [
       "list_challenges",
@@ -186,7 +210,7 @@
       "make_evidence_card"
     ],
     "processed_bytes": 6787,
-    "site_and_processed_bytes": 5639747,
+    "site_and_processed_bytes": 5643802,
     "reproducible_with": [
       "npm run fetch:data",
       "npm run verify:data",

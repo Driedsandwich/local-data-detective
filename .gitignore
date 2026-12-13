@@ -9,3 +9,5 @@ packages/stat-core/data/*.incoming
 
 .npmrc
 packages/stat-core/test-results.json
+/test-results/
+/playwright-report/

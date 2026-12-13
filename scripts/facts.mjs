@@ -3,7 +3,8 @@ import { execFileSync, spawnSync } from 'node:child_process';
 import { mkdirSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';
-import { assumptions, listChallenges } from '../site/assets/engine.js';
+import { assumptions, listChallenges, variants } from '../site/assets/engine.js';
+import { signed, withUnit, yearLabel } from '../site/assets/chart.js';
 import { pathFromRoot, writeJSON } from './files.mjs';
 
 const read = name => JSON.parse(readFileSync(pathFromRoot(name), 'utf8'));
@@ -12,6 +13,14 @@ const catalog = listChallenges(snapshot);
 const screens = read('submission/screens/check.json');
 const questions = catalog.topics.flatMap(topic => topic.questions);
 const site = 'site';
+const [q1Counts, q1Shares] = variants(snapshot, 'Q1').map(run => run.result.values);
+const [, q3] = variants(snapshot, 'Q3').map(run => run.result);
+const [q3Start, q3End] = q3.values.map(value => yearLabel(value.numerator.evidence));
+const headlineCandidates = [
+  `${yearLabel(q1Counts[0].numerator.evidence)}の15歳未満の住民は札幌市${withUnit(q1Counts[0].value, '人')}、千歳市${withUnit(q1Counts[1].value, '人')}。住民全員のうち15歳未満の割合は札幌市${withUnit(q1Shares[0].value, '%')}、千歳市${withUnit(q1Shares[1].value, '%')}。`,
+  `北海道の総人口は${q3Start}から${q3End}に${signed(q3.percent_change, '%')}。目盛りを${withUnit(q3.axis.lower, '人')}から始めると、棒の見える長さは${signed(q3.axis.percent_change, '%')}。`,
+  `人数と割合、目盛り、年・期間を調べる教材の問題は全部で${questions.length}問。`,
+];
 
 const filesIn = dir => readdirSync(pathFromRoot(dir), { recursive: true, withFileTypes: true })
   .filter(entry => entry.isFile()).map(entry => `${entry.parentPath ?? entry.path}/${entry.name}`);
@@ -57,6 +66,7 @@ const claims = {
 };
 const facts = {
   data_version: snapshot.data_version,
+  headline_candidates: headlineCandidates,
   datasets: snapshot.metrics,
   counts: {
     topics: catalog.topics.length, questions: questions.length,
@@ -83,6 +93,11 @@ const facts = {
       min_control_height_px: screens.minimum_measured_control_height_px,
       external_requests: screens.external_requests.length,
       download_checks: screens.downloads.length,
+      cross_browser_390: screens.cross_browser && Object.fromEntries(
+        Object.entries(screens.cross_browser).map(([engine, { status, version, overflow_390_px, states }]) => [
+          engine, { status, version, overflow_390_px, checked_states: states?.length },
+        ]),
+      ),
     },
     mcp_tools: mcpTools,
     processed_bytes: processedBytes,

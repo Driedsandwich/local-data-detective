@@ -1,19 +1,27 @@
 {
-  "browser": "Chromium 159.0.8154.6",
+  "browser": "Chromium 143.0.7499.4",
   "mount_path": "/local-data-detective/",
   "screenshots": [
     "1440-01-initial.png",
     "1440-02-share.png",
     "1440-03-card.png",
+    "1440-07-q2-share.png",
     "1440-04-axis.png",
+    "1440-08-q4-cropped.png",
     "1440-05-year-original.png",
     "1440-06-year-aligned.png",
+    "1440-09-q6-original.png",
+    "1440-10-q6-aligned.png",
     "390-01-initial.png",
     "390-02-share.png",
     "390-03-card.png",
+    "390-07-q2-share.png",
     "390-04-axis.png",
+    "390-08-q4-cropped.png",
     "390-05-year-original.png",
-    "390-06-year-aligned.png"
+    "390-06-year-aligned.png",
+    "390-09-q6-original.png",
+    "390-10-q6-aligned.png"
   ],
   "overflow_390_px": 0,
   "minimum_measured_control_height_px": 44,
@@ -26,7 +34,15 @@
       "body_width": 1440,
       "overflow_px": 0,
       "smallest_control_px": 44,
-      "japanese_text_width_px": 54
+      "japanese_text_width_px": 54,
+      "svg_text_clipped_count": 0,
+      "svg_value_label_overlaps": 0,
+      "first_view": {
+        "chart_top_px": 186,
+        "chart_height_px": 411,
+        "plot_axis_height_px": 254,
+        "card_link_bottom_px": 828
+      }
     },
     {
       "state": "02-share",
@@ -36,7 +52,15 @@
       "body_width": 1440,
       "overflow_px": 0,
       "smallest_control_px": 44,
-      "japanese_text_width_px": 54
+      "japanese_text_width_px": 54,
+      "svg_text_clipped_count": 0,
+      "svg_value_label_overlaps": 0,
+      "first_view": {
+        "chart_top_px": 186,
+        "chart_height_px": 411,
+        "plot_axis_height_px": 254,
+        "card_link_bottom_px": 852
+      }
     },
     {
       "state": "observations",
@@ -46,7 +70,9 @@
       "body_width": 1440,
       "overflow_px": 0,
       "smallest_control_px": 44,
-      "japanese_text_width_px": 54
+      "japanese_text_width_px": 54,
+      "svg_text_clipped_count": 0,
+      "svg_value_label_overlaps": 0
     },
     {
       "state": "03-card",
@@ -56,7 +82,9 @@
       "body_width": 1440,
       "overflow_px": 0,
       "smallest_control_px": 44,
-      "japanese_text_width_px": 54
+      "japanese_text_width_px": 54,
+      "svg_text_clipped_count": 0,
+      "svg_value_label_overlaps": 0
     },
     {
       "state": "Q2-count",
@@ -66,17 +94,21 @@
       "body_width": 1440,
       "overflow_px": 0,
       "smallest_control_px": 44,
-      "japanese_text_width_px": 54
+      "japanese_text_width_px": 54,
+      "svg_text_clipped_count": 0,
+      "svg_value_label_overlaps": 0
     },
     {
-      "state": "Q2-share",
+      "state": "07-q2-share",
       "viewport_width": 1440,
       "viewport_height": 1050,
       "document_width": 1440,
       "body_width": 1440,
       "overflow_px": 0,
       "smallest_control_px": 44,
-      "japanese_text_width_px": 54
+      "japanese_text_width_px": 54,
+      "svg_text_clipped_count": 0,
+      "svg_value_label_overlaps": 0
     },
     {
       "state": "Q3-zero",
@@ -86,7 +118,9 @@
       "body_width": 1440,
       "overflow_px": 0,
       "smallest_control_px": 44,
-      "japanese_text_width_px": 54
+      "japanese_text_width_px": 54,
+      "svg_text_clipped_count": 0,
+      "svg_value_label_overlaps": 0
     },
     {
       "state": "04-axis",
@@ -96,7 +130,9 @@
       "body_width": 1440,
       "overflow_px": 0,
       "smallest_control_px": 44,
-      "japanese_text_width_px": 54
+      "japanese_text_width_px": 54,
+      "svg_text_clipped_count": 0,
+      "svg_value_label_overlaps": 0
     },
     {
       "state": "Q4-zero",
@@ -106,17 +142,21 @@
       "body_width": 1440,
       "overflow_px": 0,
       "smallest_control_px": 44,
-      "japanese_text_width_px": 54
+      "japanese_text_width_px": 54,
+      "svg_text_clipped_count": 0,
+      "svg_value_label_overlaps": 0
     },
     {
-      "state": "Q4-cropped",
+      "state": "08-q4-cropped",
       "viewport_width": 1440,
       "viewport_height": 1050,
       "document_width": 1440,
       "body_width": 1440,
       "overflow_px": 0,
       "smallest_control_px": 44,
-      "japanese_text_width_px": 54
+      "japanese_text_width_px": 54,
+      "svg_text_clipped_count": 0,
+      "svg_value_label_overlaps": 0
     },
     {
       "state": "05-year-original",
@@ -126,7 +166,9 @@
       "body_width": 1440,
       "overflow_px": 0,
       "smallest_control_px": 44,
-      "japanese_text_width_px": 54
+      "japanese_text_width_px": 54,
+      "svg_text_clipped_count": 0,
+      "svg_value_label_overlaps": 0
     },
     {
       "state": "06-year-aligned",
@@ -136,167 +178,213 @@
       "body_width": 1440,
       "overflow_px": 0,
       "smallest_control_px": 44,
-      "japanese_text_width_px": 54
+      "japanese_text_width_px": 54,
+      "svg_text_clipped_count": 0,
+      "svg_value_label_overlaps": 0
     },
     {
-      "state": "Q6-original",
+      "state": "09-q6-original",
       "viewport_width": 1440,
       "viewport_height": 1050,
       "document_width": 1440,
       "body_width": 1440,
       "overflow_px": 0,
       "smallest_control_px": 44,
-      "japanese_text_width_px": 54
+      "japanese_text_width_px": 54,
+      "svg_text_clipped_count": 0,
+      "svg_value_label_overlaps": 0
     },
     {
-      "state": "Q6-aligned",
+      "state": "10-q6-aligned",
       "viewport_width": 1440,
       "viewport_height": 1050,
       "document_width": 1440,
       "body_width": 1440,
       "overflow_px": 0,
       "smallest_control_px": 44,
-      "japanese_text_width_px": 54
+      "japanese_text_width_px": 54,
+      "svg_text_clipped_count": 0,
+      "svg_value_label_overlaps": 0
     },
     {
       "state": "01-initial",
       "viewport_width": 390,
-      "viewport_height": 920,
+      "viewport_height": 900,
       "document_width": 390,
       "body_width": 390,
       "overflow_px": 0,
       "smallest_control_px": 44,
-      "japanese_text_width_px": 54
+      "japanese_text_width_px": 54,
+      "svg_text_clipped_count": 0,
+      "svg_value_label_overlaps": 0,
+      "first_view": {
+        "chart_top_px": 228,
+        "chart_height_px": 357,
+        "plot_axis_height_px": 210,
+        "card_link_bottom_px": 831
+      }
     },
     {
       "state": "02-share",
       "viewport_width": 390,
-      "viewport_height": 920,
+      "viewport_height": 900,
       "document_width": 390,
       "body_width": 390,
       "overflow_px": 0,
       "smallest_control_px": 44,
-      "japanese_text_width_px": 54
+      "japanese_text_width_px": 54,
+      "svg_text_clipped_count": 0,
+      "svg_value_label_overlaps": 0,
+      "first_view": {
+        "chart_top_px": 228,
+        "chart_height_px": 391,
+        "plot_axis_height_px": 210,
+        "card_link_bottom_px": 890
+      }
     },
     {
       "state": "observations",
       "viewport_width": 390,
-      "viewport_height": 920,
+      "viewport_height": 900,
       "document_width": 390,
       "body_width": 390,
       "overflow_px": 0,
       "smallest_control_px": 44,
-      "japanese_text_width_px": 54
+      "japanese_text_width_px": 54,
+      "svg_text_clipped_count": 0,
+      "svg_value_label_overlaps": 0
     },
     {
       "state": "03-card",
       "viewport_width": 390,
-      "viewport_height": 920,
+      "viewport_height": 900,
       "document_width": 390,
       "body_width": 390,
       "overflow_px": 0,
       "smallest_control_px": 44,
-      "japanese_text_width_px": 54
+      "japanese_text_width_px": 54,
+      "svg_text_clipped_count": 0,
+      "svg_value_label_overlaps": 0
     },
     {
       "state": "Q2-count",
       "viewport_width": 390,
-      "viewport_height": 920,
+      "viewport_height": 900,
       "document_width": 390,
       "body_width": 390,
       "overflow_px": 0,
       "smallest_control_px": 44,
-      "japanese_text_width_px": 54
+      "japanese_text_width_px": 54,
+      "svg_text_clipped_count": 0,
+      "svg_value_label_overlaps": 0
     },
     {
-      "state": "Q2-share",
+      "state": "07-q2-share",
       "viewport_width": 390,
-      "viewport_height": 920,
+      "viewport_height": 900,
       "document_width": 390,
       "body_width": 390,
       "overflow_px": 0,
       "smallest_control_px": 44,
-      "japanese_text_width_px": 54
+      "japanese_text_width_px": 54,
+      "svg_text_clipped_count": 0,
+      "svg_value_label_overlaps": 0
     },
     {
       "state": "Q3-zero",
       "viewport_width": 390,
-      "viewport_height": 920,
+      "viewport_height": 900,
       "document_width": 390,
       "body_width": 390,
       "overflow_px": 0,
       "smallest_control_px": 44,
-      "japanese_text_width_px": 54
+      "japanese_text_width_px": 54,
+      "svg_text_clipped_count": 0,
+      "svg_value_label_overlaps": 0
     },
     {
       "state": "04-axis",
       "viewport_width": 390,
-      "viewport_height": 920,
+      "viewport_height": 900,
       "document_width": 390,
       "body_width": 390,
       "overflow_px": 0,
       "smallest_control_px": 44,
-      "japanese_text_width_px": 54
+      "japanese_text_width_px": 54,
+      "svg_text_clipped_count": 0,
+      "svg_value_label_overlaps": 0
     },
     {
       "state": "Q4-zero",
       "viewport_width": 390,
-      "viewport_height": 920,
+      "viewport_height": 900,
       "document_width": 390,
       "body_width": 390,
       "overflow_px": 0,
       "smallest_control_px": 44,
-      "japanese_text_width_px": 54
+      "japanese_text_width_px": 54,
+      "svg_text_clipped_count": 0,
+      "svg_value_label_overlaps": 0
     },
     {
-      "state": "Q4-cropped",
+      "state": "08-q4-cropped",
       "viewport_width": 390,
-      "viewport_height": 920,
+      "viewport_height": 900,
       "document_width": 390,
       "body_width": 390,
       "overflow_px": 0,
       "smallest_control_px": 44,
-      "japanese_text_width_px": 54
+      "japanese_text_width_px": 54,
+      "svg_text_clipped_count": 0,
+      "svg_value_label_overlaps": 0
     },
     {
       "state": "05-year-original",
       "viewport_width": 390,
-      "viewport_height": 920,
+      "viewport_height": 900,
       "document_width": 390,
       "body_width": 390,
       "overflow_px": 0,
       "smallest_control_px": 44,
-      "japanese_text_width_px": 54
+      "japanese_text_width_px": 54,
+      "svg_text_clipped_count": 0,
+      "svg_value_label_overlaps": 0
     },
     {
       "state": "06-year-aligned",
       "viewport_width": 390,
-      "viewport_height": 920,
+      "viewport_height": 900,
       "document_width": 390,
       "body_width": 390,
       "overflow_px": 0,
       "smallest_control_px": 44,
-      "japanese_text_width_px": 54
+      "japanese_text_width_px": 54,
+      "svg_text_clipped_count": 0,
+      "svg_value_label_overlaps": 0
     },
     {
-      "state": "Q6-original",
+      "state": "09-q6-original",
       "viewport_width": 390,
-      "viewport_height": 920,
+      "viewport_height": 900,
       "document_width": 390,
       "body_width": 390,
       "overflow_px": 0,
       "smallest_control_px": 44,
-      "japanese_text_width_px": 54
+      "japanese_text_width_px": 54,
+      "svg_text_clipped_count": 0,
+      "svg_value_label_overlaps": 0
     },
     {
-      "state": "Q6-aligned",
+      "state": "10-q6-aligned",
       "viewport_width": 390,
-      "viewport_height": 920,
+      "viewport_height": 900,
       "document_width": 390,
       "body_width": 390,
       "overflow_px": 0,
       "smallest_control_px": 44,
-      "japanese_text_width_px": 54
+      "japanese_text_width_px": 54,
+      "svg_text_clipped_count": 0,
+      "svg_value_label_overlaps": 0
     }
   ],
   "downloads": [
@@ -318,5 +406,5 @@
     "GET /local-data-detective/assets/lesson.json"
   ],
   "cookie_count": 0,
-  "checked_at": "2026-12-13T00:40:14.532Z"
+  "checked_at": "2026-12-13T03:39:47.553Z"
 }
