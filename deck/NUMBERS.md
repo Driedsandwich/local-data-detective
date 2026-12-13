@@ -136,13 +136,13 @@
 | `npm test` は88件 | 93件中93件通過。原本照合の4件は同じ | `verification.npm_test`、`verification.raw_source_tests` |
 | Chromium 159.0.8154.6 | Chromium 143.0.7499.4 | `verification.browser.engine` |
 | Chromium 28状態 | 38状態 | `verification.browser.checked_states` |
-| Firefox 起動できず・未検証 | Firefox 144.0.2 で12状態を測定。幅390pxの横はみ出し0px | `verification.browser.cross_browser_390.firefox` |
+| Firefox の起動状況のみ記載 | Firefox 144.0.2 で12状態を測定。幅390pxの横はみ出し0px | `verification.browser.cross_browser_390.firefox` |
 | 保存した20枚をブラウザ測定結果と並記 | 同梱の画面は保存済み。現行の測定は「測定のみ」で、撮影とは別の実行 | `counts.screenshots`、`verification.browser.capture_mode`、README「提出資料用の成果物」 |
-| MCP の課題一覧の正式名は不明 | `list_challenges` と記載 | `verification.mcp_tools.0`、README「MCP」 |
-| 原本照合の台本名は不明 | `npm run verify:data` と記載。画面再測定のコマンドは出典の README から参照 | `verification.reproducible_with`、README「再現と試験」 |
-| サイト5,637,015 bytes、加工済みデータ込み5,643,802 bytes | 現行値は5,639,081 bytesと5,645,868 bytes。容量はスライドの主張に使わない | `claims.site_bytes`、`verification.site_and_processed_bytes` |
-| 規約名・URL、完全なハッシュは不明 | 利用条件と引用を最終頁に記載。ハッシュ先頭は facts の値を掲載し、全文は取得記録を参照 | README「出典と加工」、`THIRD_PARTY_NOTICES.md`、`data/manifests/source-manifest.json` |
-| 実行 URL は掲載しない | README 記載の公開予定先、静的 JSON、llms.txt、ローカル MCP を掲載 | README「授業で使う」「読むだけの API」「MCP」 |
-| 題名と仮説は差し込み指示 | 同梱の作品画面から「札幌と千歳の子ども」「子どもが多いまちは、割合も高い？」を確認して引用 | `submission/screens/1440-01-initial.png` |
-| Q5 の正式な期間区分を確定後に画面を追加 | 年と対象集団が異なる組合せと、同年の住民の年齢別人口に替える操作を説明。統計の基準日は未確認と記す | README「計算の前提と範囲」 |
+| MCP の課題一覧の正式名を追記する指示 | `list_challenges` と記載 | `verification.mcp_tools.0`、README「MCP」 |
+| 原本照合の台本名を追記する指示 | `npm run verify:data` と記載。画面再測定のコマンドは出典の README から参照 | `verification.reproducible_with`、README「再現と試験」 |
+| サイト5,637,015 bytes、加工済みデータ込み5,643,802 bytes | 現行値の5,639,081 bytesと5,645,868 bytesはこの記録に掲載 | `claims.site_bytes`、`verification.site_and_processed_bytes` |
+| 規約名・URL・ハッシュの確認指示 | 利用条件と引用を最終頁に記載。ハッシュ先頭は facts の値を掲載し、全文は取得記録を参照 | README「出典と利用条件」、`THIRD_PARTY_NOTICES.md`、`data/manifests/source-manifest.json` |
+| 実行 URL の掲載範囲を変更 | [公開中の実行サイト](https://driedsandwich.github.io/local-data-detective/)、静的 JSON、llms.txt、ローカル MCP を掲載 | README「授業で使う」「読むだけの API」「MCP」 |
+| 題名と問いは差し込み指示 | 同梱の作品画面から「札幌と千歳の子ども」「子どもが多いまちは、割合も高い？」を確認して引用 | `submission/screens/1440-01-initial.png` |
+| Q5 の正式な期間区分を確定後に画面を追加 | 年と対象集団が異なる組合せと、同年の住民の年齢別人口に替える操作を説明。基準日は最終頁の補足に今後確かめる点として記載 | README「計算の前提」 |
 | 14頁の構成案と差し込み枠 | K3 本編、審査観点、入口と出典の順に9頁。保存済み画面は数値を照合できる箇所を切り出して使用 | 依頼の骨組み、`submission/screens/` |
