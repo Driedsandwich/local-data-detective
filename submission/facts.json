@@ -3,7 +3,7 @@
     "tests_total": 97,
     "tests_passed": 97,
     "tsc_errors": 0,
-    "site_bytes": 5639081,
+    "site_bytes": 5640752,
     "api_files": 14,
     "mcp_tools": 4,
     "overflow_390_px": 0
@@ -24,9 +24,9 @@
       "sha256_prefix": "0fdbe5f603bb"
     }
   ],
-  "headline_candidates": [
+  "highlights": [
     "2020年の15歳未満の住民は札幌市215,366人、千歳市13,012人。住民全員のうち15歳未満の割合は札幌市10.91%、千歳市13.28%。",
-    "北海道の総人口は2022年から2023年に-0.93%。目盛りを5,000,000人から始めると、棒の見える長さは-34.29%。",
+    "北海道の総人口は2022年から2023年に0.93%減りました。目盛りを5,000,000人から始めた場合、同じ期間に棒の見える長さは34.29%短くなりました。",
     "人数と割合、目盛り、年・期間を調べる教材の問題は全部で6問。"
   ],
   "datasets": {
@@ -165,10 +165,31 @@
     },
     "browser": {
       "engine": "Chromium 143.0.7499.4",
-      "checked_at": "2026-12-13T04:31:30.873Z",
-      "capture_mode": "測定のみ",
+      "checked_at": "2026-12-13T04:48:52.754Z",
+      "capture_mode": "撮影と測定",
       "checked_states": 38,
-      "screenshots": [],
+      "screenshots": [
+        "1440-01-initial.png",
+        "1440-02-share.png",
+        "1440-03-card.png",
+        "1440-07-q2-share.png",
+        "1440-04-axis.png",
+        "1440-08-q4-cropped.png",
+        "1440-05-year-original.png",
+        "1440-06-year-aligned.png",
+        "1440-09-q6-original.png",
+        "1440-10-q6-aligned.png",
+        "390-01-initial.png",
+        "390-02-share.png",
+        "390-03-card.png",
+        "390-07-q2-share.png",
+        "390-04-axis.png",
+        "390-08-q4-cropped.png",
+        "390-05-year-original.png",
+        "390-06-year-aligned.png",
+        "390-09-q6-original.png",
+        "390-10-q6-aligned.png"
+      ],
       "min_control_height_px": 44,
       "external_requests": 0,
       "download_checks": 2,
@@ -194,7 +215,7 @@
       "make_evidence_card"
     ],
     "processed_bytes": 6787,
-    "site_and_processed_bytes": 5645868,
+    "site_and_processed_bytes": 5647539,
     "reproducible_with": [
       "npm run fetch:data",
       "npm run verify:data",

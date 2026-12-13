@@ -29,11 +29,13 @@ function waitForLayout(page) {
 
 async function layout(page) {
   await waitForLayout(page);
-  return page.evaluate(() => {
+  return page.evaluate(async () => {
     const doc = document.documentElement;
     const controls = [...document.querySelectorAll('button, input[type="text"], .answers label, summary, .card-next a')];
     const canvas = document.createElement('canvas').getContext('2d');
     canvas.font = '18px "Noto Sans JP Variable"';
+    const fontSample = '調べる画面';
+    await document.fonts.load(canvas.font, fontSample);
     const rects = controls.filter(element => element.getClientRects().length).map(element => element.getBoundingClientRect());
     const svg = document.querySelector('.chart-svg');
     const labels = [...svg.querySelectorAll('text')].map(text => text.getBBox());
@@ -51,7 +53,7 @@ async function layout(page) {
       body_width: document.body.scrollWidth,
       overflow_px: Math.max(0, doc.scrollWidth - window.innerWidth, document.body.scrollWidth - window.innerWidth),
       smallest_control_px: Math.min(...rects.map(rect => rect.height)),
-      japanese_text_width_px: canvas.measureText('実験机').width,
+      japanese_text_width_px: canvas.measureText(fontSample).width,
       plot_width_px: svg.viewBox.baseVal.width,
       bar_widths_px: [...svg.querySelectorAll('rect')].map(bar => bar.getBoundingClientRect().width),
       svg_text_clipped_count: clipped.length,
@@ -191,11 +193,11 @@ async function visit(viewport) {
     assert.ok(await page.locator('#create-card').isDisabled());
     await page.locator('#conclusion').fill('札幌市は人数が多く、千歳市は割合が高い。');
     await page.locator('#create-card').click();
-    assert.match(await page.locator('#preview-content').textContent(), /確かめた条件.*割合・人数/);
+    assert.match(await page.locator('#preview-content').textContent(), /試した見方.*割合・人数/);
     await page.locator('#card-desk').evaluate(element => element.scrollIntoView({ block: 'start' }));
     await capture(page, '03-card');
     const downloadEvent = page.waitForEvent('download');
-    await page.getByRole('button', { name: '端末に保存（JSON）' }).click();
+    await page.getByRole('button', { name: '端末に保存' }).click();
     const download = await downloadEvent;
     const saved = JSON.parse(readFileSync(await download.path(), 'utf8'));
     const api = await (await fetch(new URL('api/v1/results/Q1.json', url))).json();
@@ -236,7 +238,7 @@ async function visit(viewport) {
     await frameResult(page);
     await capture(page, '04-axis');
 
-    await page.getByRole('button', { name: '北海道の小学生' }).click();
+    await page.getByRole('button', { name: '北海道の小学生', exact: true }).click();
     await frameResult(page);
     await measure(page, 'Q4-zero');
     await page.getByRole('button', { name: '20万人から' }).click();
@@ -258,7 +260,7 @@ async function visit(viewport) {
     await frameResult(page);
     await capture(page, '06-year-aligned');
 
-    await page.getByRole('button', { name: '北海道の児童数の期間' }).click();
+    await page.getByRole('button', { name: '北海道の小学生を比べる期間' }).click();
     assert.match(await page.locator('#finding').textContent(), /比べられない.*11年間.*1年間/);
     assert.match(await page.locator('.chart-svg desc').textContent(), /2012年度.*2022年度.*2023年度/);
     await frameResult(page);
@@ -285,7 +287,7 @@ async function measureIntermediateWidths() {
     await page.goto(url);
     await page.locator('.chart-svg').waitFor();
     await page.getByRole('button', { name: '年をそろえる' }).click();
-    await page.getByRole('button', { name: '北海道の児童数の期間' }).click();
+    await page.getByRole('button', { name: '北海道の小学生を比べる期間' }).click();
     for (const width of [520, 525, 530, 600, 601]) {
       await page.setViewportSize({ ...mobile, width });
       for (const [option, label] of [['11年間と1年間', 'original'], ['1年間どうし', 'aligned']]) {

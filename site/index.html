@@ -11,7 +11,7 @@
   <script type="module" src="./assets/app.js"></script>
 </head>
 <body>
-  <a class="skip" href="#main">実験机へ移動</a>
+  <a class="skip" href="#main">調べる画面へ進む</a>
   <header class="top">
     <div class="wrap brand">
       <h1 class="wordmark"><span class="brand-icon" aria-hidden="true"></span>まちのデータ探偵</h1>
@@ -19,8 +19,8 @@
     </div>
   </header>
   <main class="wrap" id="main">
-    <noscript><p class="status-error">実験机を使うには、ブラウザで JavaScript を有効にしてください。</p></noscript>
-    <p id="loading" role="status">統計データを読み込んでいます。</p>
+    <noscript><p class="status-error">調べる画面が開けません。先生に伝えてください。</p></noscript>
+    <p id="loading" role="status" hidden></p>
     <div id="desk" hidden>
       <div class="selectors">
         <div class="selector-row">
@@ -41,7 +41,7 @@
             <p id="chart-note" class="chart-note"></p>
           </figure>
           <aside class="evidence-panel" aria-labelledby="rail-heading">
-            <h3 id="rail-heading">元表と出典</h3>
+            <h3 id="rail-heading">元の表と出典</h3>
             <div id="rail-rows"></div>
             <p id="rail-source" class="rail-source"></p>
             <button type="button" id="open-source" class="button outline">元の表を見る</button>
@@ -79,13 +79,13 @@
           <h3 id="preview-heading" tabindex="-1"></h3>
           <div id="preview-content"></div>
           <p>次の問題に進む前に保存しよう。</p>
-          <button type="button" class="button primary" id="save-card">端末に保存（JSON）</button>
+          <button type="button" class="button primary" id="save-card">端末に保存</button>
         </article>
       </section>
       <details class="teacher panel">
         <summary>先生へ　授業での使い方</summary>
-        <p>導入で仮説を読み、まず各課題の最初の題を調べます。ペアで元表を確認し、残りの題に進みます。最後に保存したカードを見せ合い、どの根拠を使ったか伝え合います。</p>
-        <p>学校の児童数は学校基本調査の集計です。住民の年齢別人口とは集計する人の範囲が異なります。棒の下限は実験の設定です。</p>
+        <p>まず、それぞれのテーマの最初の問題を調べます。二人で元の表を見てから、残りの問題に進みます。最後にカードを見せ合い、どの数字に注目したかを伝え合います。</p>
+        <p>学校の児童数は、学校基本調査で学校に通う人を数えたものです。住民の数は、そのまちに住む人を数えたものです。棒グラフの目盛りの始まりは、教材の中で変えられます。</p>
       </details>
       <dialog id="source-dialog" aria-labelledby="source-heading">
         <div class="dialog-head"><h2 id="source-heading">元の表と出典</h2><button type="button" id="close-source" class="button outline">閉じる</button></div>
@@ -94,8 +94,9 @@
     </div>
   </main>
   <footer class="wrap footer">
-    <p>独立行政法人統計センターの教育用標準データセット（SSDSE）をもとに「まちのデータ探偵」が加工。</p>
-    <a href="./api/v1/index.json">データ API（JSON）</a>
+    <p>独立行政法人統計センターの SSDSE-A-2026・SSDSE-B-2026 をもとに「まちのデータ探偵」が加工しました。</p>
+    <p>元の統計は、総務省統計局「<a href="https://www.stat.go.jp/data/ssds/" rel="noreferrer">統計でみる都道府県・市区町村のすがた</a>」です。</p>
+    <a href="https://www.nstac.go.jp/use/literacy/ssdse/" rel="noreferrer">SSDSE の出典と利用条件</a>
   </footer>
 </body>
 </html>

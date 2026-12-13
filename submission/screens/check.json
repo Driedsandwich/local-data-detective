@@ -1,8 +1,29 @@
 {
   "browser": "Chromium 143.0.7499.4",
   "mount_path": "/local-data-detective/",
-  "capture_mode": "測定のみ",
-  "screenshots": [],
+  "capture_mode": "撮影と測定",
+  "screenshots": [
+    "1440-01-initial.png",
+    "1440-02-share.png",
+    "1440-03-card.png",
+    "1440-07-q2-share.png",
+    "1440-04-axis.png",
+    "1440-08-q4-cropped.png",
+    "1440-05-year-original.png",
+    "1440-06-year-aligned.png",
+    "1440-09-q6-original.png",
+    "1440-10-q6-aligned.png",
+    "390-01-initial.png",
+    "390-02-share.png",
+    "390-03-card.png",
+    "390-07-q2-share.png",
+    "390-04-axis.png",
+    "390-08-q4-cropped.png",
+    "390-05-year-original.png",
+    "390-06-year-aligned.png",
+    "390-09-q6-original.png",
+    "390-10-q6-aligned.png"
+  ],
   "overflow_390_px": 0,
   "minimum_measured_control_height_px": 44,
   "states": [
@@ -14,7 +35,7 @@
       "body_width": 1440,
       "overflow_px": 0,
       "smallest_control_px": 44,
-      "japanese_text_width_px": 54,
+      "japanese_text_width_px": 90,
       "plot_width_px": 763,
       "bar_widths_px": [
         147.95095825195312,
@@ -46,7 +67,7 @@
       "body_width": 1440,
       "overflow_px": 0,
       "smallest_control_px": 44,
-      "japanese_text_width_px": 54,
+      "japanese_text_width_px": 90,
       "plot_width_px": 763,
       "bar_widths_px": [
         147.95095825195312,
@@ -84,7 +105,7 @@
       "body_width": 1440,
       "overflow_px": 0,
       "smallest_control_px": 44,
-      "japanese_text_width_px": 54,
+      "japanese_text_width_px": 90,
       "plot_width_px": 763,
       "bar_widths_px": [
         147.95095825195312,
@@ -109,7 +130,7 @@
       "body_width": 1440,
       "overflow_px": 0,
       "smallest_control_px": 44,
-      "japanese_text_width_px": 54,
+      "japanese_text_width_px": 90,
       "plot_width_px": 763,
       "bar_widths_px": [
         147.95095825195312,
@@ -118,12 +139,12 @@
       "svg_text_clipped_count": 0,
       "svg_value_label_overlaps": 0,
       "finding_frame": {
-        "scroll_y_px": 667,
-        "finding_top_px": 68.96875,
-        "finding_bottom_px": 132.96875,
-        "next_action_top_px": 140.96875,
-        "next_action_bottom_px": 184.96875,
-        "both_visible": true
+        "scroll_y_px": 780,
+        "finding_top_px": -44.03125,
+        "finding_bottom_px": 19.96875,
+        "next_action_top_px": 27.96875,
+        "next_action_bottom_px": 71.96875,
+        "both_visible": false
       }
     },
     {
@@ -134,7 +155,7 @@
       "body_width": 1440,
       "overflow_px": 0,
       "smallest_control_px": 44,
-      "japanese_text_width_px": 54,
+      "japanese_text_width_px": 90,
       "plot_width_px": 763,
       "bar_widths_px": [
         147.95095825195312,
@@ -159,7 +180,7 @@
       "body_width": 1440,
       "overflow_px": 0,
       "smallest_control_px": 44,
-      "japanese_text_width_px": 54,
+      "japanese_text_width_px": 90,
       "plot_width_px": 763,
       "bar_widths_px": [
         147.95095825195312,
@@ -184,7 +205,7 @@
       "body_width": 1440,
       "overflow_px": 0,
       "smallest_control_px": 44,
-      "japanese_text_width_px": 54,
+      "japanese_text_width_px": 90,
       "plot_width_px": 763,
       "bar_widths_px": [
         147.95095825195312,
@@ -209,7 +230,7 @@
       "body_width": 1440,
       "overflow_px": 0,
       "smallest_control_px": 44,
-      "japanese_text_width_px": 54,
+      "japanese_text_width_px": 90,
       "plot_width_px": 763,
       "bar_widths_px": [
         147.95095825195312,
@@ -234,7 +255,7 @@
       "body_width": 1440,
       "overflow_px": 0,
       "smallest_control_px": 44,
-      "japanese_text_width_px": 54,
+      "japanese_text_width_px": 90,
       "plot_width_px": 763,
       "bar_widths_px": [
         147.95095825195312,
@@ -259,7 +280,7 @@
       "body_width": 1440,
       "overflow_px": 0,
       "smallest_control_px": 44,
-      "japanese_text_width_px": 54,
+      "japanese_text_width_px": 90,
       "plot_width_px": 763,
       "bar_widths_px": [
         147.95095825195312,
@@ -284,7 +305,7 @@
       "body_width": 1440,
       "overflow_px": 0,
       "smallest_control_px": 44,
-      "japanese_text_width_px": 54,
+      "japanese_text_width_px": 90,
       "plot_width_px": 763,
       "bar_widths_px": [
         147.95095825195312,
@@ -309,7 +330,7 @@
       "body_width": 1440,
       "overflow_px": 0,
       "smallest_control_px": 44,
-      "japanese_text_width_px": 54,
+      "japanese_text_width_px": 90,
       "plot_width_px": 763,
       "bar_widths_px": [
         147.95095825195312,
@@ -334,7 +355,7 @@
       "body_width": 1440,
       "overflow_px": 0,
       "smallest_control_px": 44,
-      "japanese_text_width_px": 54,
+      "japanese_text_width_px": 90,
       "plot_width_px": 763,
       "bar_widths_px": [
         147.950927734375,
@@ -360,7 +381,7 @@
       "body_width": 1440,
       "overflow_px": 0,
       "smallest_control_px": 44,
-      "japanese_text_width_px": 54,
+      "japanese_text_width_px": 90,
       "plot_width_px": 763,
       "bar_widths_px": [
         119.96023559570312,
@@ -387,7 +408,7 @@
       "body_width": 390,
       "overflow_px": 0,
       "smallest_control_px": 44,
-      "japanese_text_width_px": 54,
+      "japanese_text_width_px": 90,
       "plot_width_px": 202,
       "bar_widths_px": [
         65,
@@ -419,7 +440,7 @@
       "body_width": 390,
       "overflow_px": 0,
       "smallest_control_px": 44,
-      "japanese_text_width_px": 54,
+      "japanese_text_width_px": 90,
       "plot_width_px": 202,
       "bar_widths_px": [
         65,
@@ -457,7 +478,7 @@
       "body_width": 390,
       "overflow_px": 0,
       "smallest_control_px": 44,
-      "japanese_text_width_px": 54,
+      "japanese_text_width_px": 90,
       "plot_width_px": 202,
       "bar_widths_px": [
         65,
@@ -482,7 +503,7 @@
       "body_width": 390,
       "overflow_px": 0,
       "smallest_control_px": 44,
-      "japanese_text_width_px": 54,
+      "japanese_text_width_px": 90,
       "plot_width_px": 202,
       "bar_widths_px": [
         65,
@@ -507,7 +528,7 @@
       "body_width": 390,
       "overflow_px": 0,
       "smallest_control_px": 44,
-      "japanese_text_width_px": 54,
+      "japanese_text_width_px": 90,
       "plot_width_px": 202,
       "bar_widths_px": [
         65,
@@ -532,7 +553,7 @@
       "body_width": 390,
       "overflow_px": 0,
       "smallest_control_px": 44,
-      "japanese_text_width_px": 54,
+      "japanese_text_width_px": 90,
       "plot_width_px": 202,
       "bar_widths_px": [
         65,
@@ -557,7 +578,7 @@
       "body_width": 390,
       "overflow_px": 0,
       "smallest_control_px": 44,
-      "japanese_text_width_px": 54,
+      "japanese_text_width_px": 90,
       "plot_width_px": 202,
       "bar_widths_px": [
         65,
@@ -582,7 +603,7 @@
       "body_width": 390,
       "overflow_px": 0,
       "smallest_control_px": 44,
-      "japanese_text_width_px": 54,
+      "japanese_text_width_px": 90,
       "plot_width_px": 202,
       "bar_widths_px": [
         65,
@@ -607,7 +628,7 @@
       "body_width": 390,
       "overflow_px": 0,
       "smallest_control_px": 44,
-      "japanese_text_width_px": 54,
+      "japanese_text_width_px": 90,
       "plot_width_px": 202,
       "bar_widths_px": [
         65,
@@ -632,7 +653,7 @@
       "body_width": 390,
       "overflow_px": 0,
       "smallest_control_px": 44,
-      "japanese_text_width_px": 54,
+      "japanese_text_width_px": 90,
       "plot_width_px": 202,
       "bar_widths_px": [
         65,
@@ -657,7 +678,7 @@
       "body_width": 390,
       "overflow_px": 0,
       "smallest_control_px": 44,
-      "japanese_text_width_px": 54,
+      "japanese_text_width_px": 90,
       "plot_width_px": 202,
       "bar_widths_px": [
         65,
@@ -682,7 +703,7 @@
       "body_width": 390,
       "overflow_px": 0,
       "smallest_control_px": 44,
-      "japanese_text_width_px": 54,
+      "japanese_text_width_px": 90,
       "plot_width_px": 202,
       "bar_widths_px": [
         65,
@@ -707,7 +728,7 @@
       "body_width": 390,
       "overflow_px": 0,
       "smallest_control_px": 44,
-      "japanese_text_width_px": 54,
+      "japanese_text_width_px": 90,
       "plot_width_px": 202,
       "bar_widths_px": [
         34,
@@ -733,7 +754,7 @@
       "body_width": 390,
       "overflow_px": 0,
       "smallest_control_px": 44,
-      "japanese_text_width_px": 54,
+      "japanese_text_width_px": 90,
       "plot_width_px": 202,
       "bar_widths_px": [
         26,
@@ -760,7 +781,7 @@
       "body_width": 520,
       "overflow_px": 0,
       "smallest_control_px": 44,
-      "japanese_text_width_px": 54,
+      "japanese_text_width_px": 90,
       "plot_width_px": 297,
       "bar_widths_px": [
         56.980926513671875,
@@ -770,8 +791,8 @@
       "svg_text_clipped_count": 0,
       "svg_value_label_overlaps": 0,
       "finding_frame": {
-        "scroll_y_px": 62,
-        "finding_top_px": 687.234375,
+        "scroll_y_px": 86,
+        "finding_top_px": 663.234375,
         "finding_bottom_px": 847.234375,
         "next_action_top_px": 855.234375,
         "next_action_bottom_px": 899.234375,
@@ -786,7 +807,7 @@
       "body_width": 520,
       "overflow_px": 0,
       "smallest_control_px": 44,
-      "japanese_text_width_px": 54,
+      "japanese_text_width_px": 90,
       "plot_width_px": 297,
       "bar_widths_px": [
         42.98561096191406,
@@ -813,7 +834,7 @@
       "body_width": 525,
       "overflow_px": 0,
       "smallest_control_px": 44,
-      "japanese_text_width_px": 54,
+      "japanese_text_width_px": 90,
       "plot_width_px": 300,
       "bar_widths_px": [
         49.03943634033203,
@@ -823,8 +844,8 @@
       "svg_text_clipped_count": 0,
       "svg_value_label_overlaps": 0,
       "finding_frame": {
-        "scroll_y_px": 98,
-        "finding_top_px": 687.53125,
+        "scroll_y_px": 122,
+        "finding_top_px": 663.53125,
         "finding_bottom_px": 847.53125,
         "next_action_top_px": 855.53125,
         "next_action_bottom_px": 899.53125,
@@ -839,7 +860,7 @@
       "body_width": 525,
       "overflow_px": 0,
       "smallest_control_px": 44,
-      "japanese_text_width_px": 54,
+      "japanese_text_width_px": 90,
       "plot_width_px": 300,
       "bar_widths_px": [
         37.02979278564453,
@@ -866,7 +887,7 @@
       "body_width": 530,
       "overflow_px": 0,
       "smallest_control_px": 44,
-      "japanese_text_width_px": 54,
+      "japanese_text_width_px": 90,
       "plot_width_px": 304,
       "bar_widths_px": [
         49.93370056152344,
@@ -892,7 +913,7 @@
       "body_width": 530,
       "overflow_px": 0,
       "smallest_control_px": 44,
-      "japanese_text_width_px": 54,
+      "japanese_text_width_px": 90,
       "plot_width_px": 304,
       "bar_widths_px": [
         36.950950622558594,
@@ -919,7 +940,7 @@
       "body_width": 600,
       "overflow_px": 0,
       "smallest_control_px": 44,
-      "japanese_text_width_px": 54,
+      "japanese_text_width_px": 90,
       "plot_width_px": 351,
       "bar_widths_px": [
         60.91046142578125,
@@ -945,7 +966,7 @@
       "body_width": 600,
       "overflow_px": 0,
       "smallest_control_px": 44,
-      "japanese_text_width_px": 54,
+      "japanese_text_width_px": 90,
       "plot_width_px": 351,
       "bar_widths_px": [
         45.93248748779297,
@@ -972,7 +993,7 @@
       "body_width": 601,
       "overflow_px": 0,
       "smallest_control_px": 44,
-      "japanese_text_width_px": 54,
+      "japanese_text_width_px": 90,
       "plot_width_px": 285,
       "bar_widths_px": [
         54,
@@ -982,11 +1003,11 @@
       "svg_text_clipped_count": 0,
       "svg_value_label_overlaps": 0,
       "finding_frame": {
-        "scroll_y_px": 69,
-        "finding_top_px": 687.96875,
-        "finding_bottom_px": 847.96875,
-        "next_action_top_px": 855.96875,
-        "next_action_bottom_px": 899.96875,
+        "scroll_y_px": 92,
+        "finding_top_px": 687.359375,
+        "finding_bottom_px": 847.359375,
+        "next_action_top_px": 855.359375,
+        "next_action_bottom_px": 899.359375,
         "both_visible": true
       }
     },
@@ -998,7 +1019,7 @@
       "body_width": 601,
       "overflow_px": 0,
       "smallest_control_px": 44,
-      "japanese_text_width_px": 54,
+      "japanese_text_width_px": 90,
       "plot_width_px": 285,
       "bar_widths_px": [
         41,
@@ -1009,11 +1030,11 @@
       "svg_text_clipped_count": 0,
       "svg_value_label_overlaps": 0,
       "finding_frame": {
-        "scroll_y_px": 21,
-        "finding_top_px": 735.96875,
-        "finding_bottom_px": 847.96875,
-        "next_action_top_px": 855.96875,
-        "next_action_bottom_px": 899.96875,
+        "scroll_y_px": 44,
+        "finding_top_px": 735.359375,
+        "finding_bottom_px": 847.359375,
+        "next_action_top_px": 855.359375,
+        "next_action_bottom_px": 899.359375,
         "both_visible": true
       }
     }
@@ -1037,7 +1058,7 @@
     "GET /local-data-detective/assets/lesson.json"
   ],
   "cookie_count": 0,
-  "checked_at": "2026-12-13T04:31:30.873Z",
+  "checked_at": "2026-12-13T04:48:52.754Z",
   "cross_browser": {
     "webkit": {
       "status": "測定済み",
@@ -1053,7 +1074,7 @@
           "body_width": 390,
           "overflow_px": 0,
           "smallest_control_px": 44,
-          "japanese_text_width_px": 53.99967956542969,
+          "japanese_text_width_px": 90,
           "plot_width_px": 202,
           "bar_widths_px": [
             65,
@@ -1079,7 +1100,7 @@
           "body_width": 390,
           "overflow_px": 0,
           "smallest_control_px": 44,
-          "japanese_text_width_px": 53.99967956542969,
+          "japanese_text_width_px": 90,
           "plot_width_px": 202,
           "bar_widths_px": [
             65,
@@ -1105,7 +1126,7 @@
           "body_width": 390,
           "overflow_px": 0,
           "smallest_control_px": 44,
-          "japanese_text_width_px": 53.99967956542969,
+          "japanese_text_width_px": 90,
           "plot_width_px": 202,
           "bar_widths_px": [
             65,
@@ -1131,7 +1152,7 @@
           "body_width": 390,
           "overflow_px": 0,
           "smallest_control_px": 44,
-          "japanese_text_width_px": 53.99967956542969,
+          "japanese_text_width_px": 90,
           "plot_width_px": 202,
           "bar_widths_px": [
             65,
@@ -1157,7 +1178,7 @@
           "body_width": 390,
           "overflow_px": 0,
           "smallest_control_px": 44,
-          "japanese_text_width_px": 53.99967956542969,
+          "japanese_text_width_px": 90,
           "plot_width_px": 202,
           "bar_widths_px": [
             65,
@@ -1183,7 +1204,7 @@
           "body_width": 390,
           "overflow_px": 0,
           "smallest_control_px": 44,
-          "japanese_text_width_px": 53.99967956542969,
+          "japanese_text_width_px": 90,
           "plot_width_px": 202,
           "bar_widths_px": [
             65,
@@ -1209,7 +1230,7 @@
           "body_width": 390,
           "overflow_px": 0,
           "smallest_control_px": 44,
-          "japanese_text_width_px": 53.99967956542969,
+          "japanese_text_width_px": 90,
           "plot_width_px": 202,
           "bar_widths_px": [
             65,
@@ -1235,7 +1256,7 @@
           "body_width": 390,
           "overflow_px": 0,
           "smallest_control_px": 44,
-          "japanese_text_width_px": 53.99967956542969,
+          "japanese_text_width_px": 90,
           "plot_width_px": 202,
           "bar_widths_px": [
             65,
@@ -1253,7 +1274,7 @@
           }
         },
         {
-          "problem": "札幌の児童数と人口",
+          "problem": "札幌の小学生と住民",
           "option": "児童数を使う",
           "viewport_width": 390,
           "viewport_height": 900,
@@ -1261,7 +1282,7 @@
           "body_width": 390,
           "overflow_px": 0,
           "smallest_control_px": 44,
-          "japanese_text_width_px": 53.99967956542969,
+          "japanese_text_width_px": 90,
           "plot_width_px": 202,
           "bar_widths_px": [
             65,
@@ -1279,7 +1300,7 @@
           }
         },
         {
-          "problem": "札幌の児童数と人口",
+          "problem": "札幌の小学生と住民",
           "option": "同じ年の15歳未満",
           "viewport_width": 390,
           "viewport_height": 900,
@@ -1287,7 +1308,7 @@
           "body_width": 390,
           "overflow_px": 0,
           "smallest_control_px": 44,
-          "japanese_text_width_px": 53.99967956542969,
+          "japanese_text_width_px": 90,
           "plot_width_px": 202,
           "bar_widths_px": [
             65,
@@ -1305,7 +1326,7 @@
           }
         },
         {
-          "problem": "北海道の児童数の期間",
+          "problem": "北海道の小学生を比べる期間",
           "option": "11年間と1年間",
           "viewport_width": 390,
           "viewport_height": 900,
@@ -1313,7 +1334,7 @@
           "body_width": 390,
           "overflow_px": 0,
           "smallest_control_px": 44,
-          "japanese_text_width_px": 53.99967956542969,
+          "japanese_text_width_px": 90,
           "plot_width_px": 202,
           "bar_widths_px": [
             34,
@@ -1332,7 +1353,7 @@
           }
         },
         {
-          "problem": "北海道の児童数の期間",
+          "problem": "北海道の小学生を比べる期間",
           "option": "1年間どうし",
           "viewport_width": 390,
           "viewport_height": 900,
@@ -1340,7 +1361,7 @@
           "body_width": 390,
           "overflow_px": 0,
           "smallest_control_px": 44,
-          "japanese_text_width_px": 53.99967956542969,
+          "japanese_text_width_px": 90,
           "plot_width_px": 202,
           "bar_widths_px": [
             26,
@@ -1375,7 +1396,7 @@
           "body_width": 390,
           "overflow_px": 0,
           "smallest_control_px": 44,
-          "japanese_text_width_px": 54,
+          "japanese_text_width_px": 90,
           "plot_width_px": 202,
           "bar_widths_px": [
             65,
@@ -1401,7 +1422,7 @@
           "body_width": 390,
           "overflow_px": 0,
           "smallest_control_px": 44,
-          "japanese_text_width_px": 54,
+          "japanese_text_width_px": 90,
           "plot_width_px": 202,
           "bar_widths_px": [
             65,
@@ -1427,7 +1448,7 @@
           "body_width": 390,
           "overflow_px": 0,
           "smallest_control_px": 44,
-          "japanese_text_width_px": 54,
+          "japanese_text_width_px": 90,
           "plot_width_px": 202,
           "bar_widths_px": [
             65,
@@ -1453,7 +1474,7 @@
           "body_width": 390,
           "overflow_px": 0,
           "smallest_control_px": 44,
-          "japanese_text_width_px": 54,
+          "japanese_text_width_px": 90,
           "plot_width_px": 202,
           "bar_widths_px": [
             65,
@@ -1479,7 +1500,7 @@
           "body_width": 390,
           "overflow_px": 0,
           "smallest_control_px": 44,
-          "japanese_text_width_px": 54,
+          "japanese_text_width_px": 90,
           "plot_width_px": 202,
           "bar_widths_px": [
             65,
@@ -1505,7 +1526,7 @@
           "body_width": 390,
           "overflow_px": 0,
           "smallest_control_px": 44,
-          "japanese_text_width_px": 54,
+          "japanese_text_width_px": 90,
           "plot_width_px": 202,
           "bar_widths_px": [
             65,
@@ -1531,7 +1552,7 @@
           "body_width": 390,
           "overflow_px": 0,
           "smallest_control_px": 44,
-          "japanese_text_width_px": 54,
+          "japanese_text_width_px": 90,
           "plot_width_px": 202,
           "bar_widths_px": [
             65,
@@ -1557,7 +1578,7 @@
           "body_width": 390,
           "overflow_px": 0,
           "smallest_control_px": 44,
-          "japanese_text_width_px": 54,
+          "japanese_text_width_px": 90,
           "plot_width_px": 202,
           "bar_widths_px": [
             65,
@@ -1575,7 +1596,7 @@
           }
         },
         {
-          "problem": "札幌の児童数と人口",
+          "problem": "札幌の小学生と住民",
           "option": "児童数を使う",
           "viewport_width": 390,
           "viewport_height": 900,
@@ -1583,7 +1604,7 @@
           "body_width": 390,
           "overflow_px": 0,
           "smallest_control_px": 44,
-          "japanese_text_width_px": 54,
+          "japanese_text_width_px": 90,
           "plot_width_px": 202,
           "bar_widths_px": [
             65,
@@ -1601,7 +1622,7 @@
           }
         },
         {
-          "problem": "札幌の児童数と人口",
+          "problem": "札幌の小学生と住民",
           "option": "同じ年の15歳未満",
           "viewport_width": 390,
           "viewport_height": 900,
@@ -1609,7 +1630,7 @@
           "body_width": 390,
           "overflow_px": 0,
           "smallest_control_px": 44,
-          "japanese_text_width_px": 54,
+          "japanese_text_width_px": 90,
           "plot_width_px": 202,
           "bar_widths_px": [
             65,
@@ -1627,7 +1648,7 @@
           }
         },
         {
-          "problem": "北海道の児童数の期間",
+          "problem": "北海道の小学生を比べる期間",
           "option": "11年間と1年間",
           "viewport_width": 390,
           "viewport_height": 900,
@@ -1635,7 +1656,7 @@
           "body_width": 390,
           "overflow_px": 0,
           "smallest_control_px": 44,
-          "japanese_text_width_px": 54,
+          "japanese_text_width_px": 90,
           "plot_width_px": 202,
           "bar_widths_px": [
             34.0333251953125,
@@ -1654,7 +1675,7 @@
           }
         },
         {
-          "problem": "北海道の児童数の期間",
+          "problem": "北海道の小学生を比べる期間",
           "option": "1年間どうし",
           "viewport_width": 390,
           "viewport_height": 900,
@@ -1662,7 +1683,7 @@
           "body_width": 390,
           "overflow_px": 0,
           "smallest_control_px": 44,
-          "japanese_text_width_px": 54,
+          "japanese_text_width_px": 90,
           "plot_width_px": 202,
           "bar_widths_px": [
             26,

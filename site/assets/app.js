@@ -19,7 +19,7 @@ const optionValue = (question, run) => run.conditions[question.key];
 const questionLabels = {
   Q1: '札幌と千歳の子ども', Q2: '東京の子どもの変化',
   Q3: '北海道の人口', Q4: '北海道の小学生',
-  Q5: '札幌の児童数と人口', Q6: '北海道の児童数の期間',
+  Q5: '札幌の小学生と住民', Q6: '北海道の小学生を比べる期間',
 };
 
 const form = find('#card-form');
@@ -108,7 +108,7 @@ function renderControls(question) {
       if (index === selected) return;
       selected = index;
       checked.add(index);
-      invalidateCard('見方を変えました。新しい根拠でカードを作れます。');
+      invalidateCard('見方を変えました。この見方でカードを作れます。');
       renderExperiment();
       find('#control-options [aria-pressed="true"]').focus();
     }, index === selected),
@@ -169,7 +169,11 @@ function displayFinding(run) {
   }
   for (const { code, message } of [...result.reasons, ...result.warnings]) {
     if (id === 'Q5' && ['year_mismatch', 'population_mismatch'].includes(code)) continue;
-    contents.push(node('p', code === 'duration_mismatch' ? '長さがちがう期間は、同じ年数の変化として比べられません。' : message));
+    const explanation = {
+      duration_mismatch: '長さがちがう期間は、同じ年数の変化として比べられません。',
+      school_scope: '2016年度から、義務教育学校は小学校と分けて数えます。小学生の数の差だけでは、まちの子ども全体が減ったかどうかは分かりません。',
+    }[code];
+    contents.push(node('p', explanation ?? message));
   }
   find('#finding').replaceChildren(...contents);
 }
@@ -227,7 +231,7 @@ function renderExperiment() {
   find('#context').textContent = {
     Q1: '札幌市・千歳市｜2020年', Q2: '東京都｜2012年と2023年',
     Q3: '北海道｜2022年と2023年', Q4: '北海道｜2022年度と2023年度',
-    Q5: '札幌市｜元の表で年を確認', Q6: '北海道｜各年度の小学校児童数',
+    Q5: '札幌市｜元の表で年を見よう', Q6: '北海道｜年ごとの小学生の数',
   }[id];
   find('#hint').textContent = {
     Q1: selected === 0 ? 'まず「割合」を押してみよう。' : '棒の高さは逆？ 住民全員の数も見よう。',
@@ -245,7 +249,7 @@ function renderExperiment() {
     notes.push(selected === 1 ? '子どもの人数 ÷ 同じ年・地域の住民全員 × 100' : '子ども＝15歳未満の住民');
   }
   if (id === 'Q5') notes.push(selected === 1 ? '同じ年の住民どうし' : '学校に通う児童数と住民全員の数');
-  if (id === 'Q6') notes.push('横の数字は年度。比べる期間は右の表に。');
+  if (id === 'Q6') notes.push('横の数字は年度。表で比べる期間を見よう。');
   find('#chart-note').textContent = notes.join('　');
   renderRail(run);
   renderControls(question);
@@ -254,10 +258,21 @@ function renderExperiment() {
   plot();
 }
 
+const sourceCitation = version =>
+  `独立行政法人統計センター ${version.id}（${version.retrieved_at.slice(0, 10)} 取得）`;
+
+function sourceAttribution(versions, ...more) {
+  const sources = versions.map(version => node('p', sourceCitation(version), 'source-detail'));
+  const details = node('details');
+  details.append(node('summary', 'くわしい情報'), ...versions.map(version => node('p',
+    `${version.url} ／ SHA-256 ${version.sha256_prefix}…`, 'source-detail')), ...more);
+  return [...sources, details];
+}
+
 find('#open-source').addEventListener('click', () => {
   const table = node('table', undefined, 'source-table');
   const headRow = table.createTHead().insertRow();
-  for (const title of ['地域・項目', '年', '元の値', 'CSV行']) {
+  for (const title of ['地域・数えたもの', '年', '元の数', '表の行']) {
     const heading = node('th', title);
     heading.scope = 'col';
     headRow.append(heading);
@@ -270,8 +285,6 @@ find('#open-source').addEventListener('click', () => {
       withUnit(obs.value, obs.evidence.unit), obs.evidence.source_row ?? 'データなし',
     ]) row.insertCell().textContent = text;
   }
-  const sources = observations.data_version.map(version =>
-    `独立行政法人統計センター ${version.id}（${version.url}）／ ${version.retrieved_at.slice(0, 10)}取得 ／ SHA-256 ${version.sha256_prefix}…`);
   const originals = [...new Set(observations.observations.map(o => o.evidence.original_source))];
   const definitions = [...new Set(observations.observations.map(o => o.evidence.definition_source))];
   if (originals.some(source => source.includes('人口推計'))) {
@@ -279,10 +292,10 @@ find('#open-source').addEventListener('click', () => {
   }
   if (runs[0].conditions.view) definitions.push('割合は、15歳未満の住民の人数を、同じ年・同じ地域に住む人全員の数で割って求めます。');
   find('#source-content').replaceChildren(
-    table, ...sources.map(source => node('p', source, 'source-detail')),
-    node('p', `元統計　${originals.join('、')}`, 'source-detail'),
-    node('p', `項目の解説　${definitions.join('、')}`, 'source-detail'),
-    node('p', observations.sources.processing, 'source-detail'),
+    table, ...sourceAttribution(observations.data_version,
+      node('p', `元の統計　${originals.join('、')}`, 'source-detail'),
+      node('p', `数字の説明　${definitions.join('、')}`, 'source-detail')),
+    node('p', 'まちのデータ探偵が、元の表から数字を取り出して計算しました。', 'source-detail'),
   );
   dialog.showModal();
 });
@@ -304,29 +317,38 @@ form.addEventListener('submit', event => {
       selections(selected), [...checked].map(selections));
     renderCard(card);
   } catch (error) {
-    find('#card-status').textContent = error.message;
+    find('#card-status').textContent = 'カードを作れませんでした。答えを選び、わかったことを160字までで書いてください。';
+    console.error(error);
   }
 });
 
 function renderCard(payload) {
   const { card: made } = payload;
   const heading = find('#preview-heading');
-  heading.textContent = `${made.challenge.id}　${made.challenge.title}`;
+  heading.textContent = questionLabels[made.challenge.id];
   const evidence = node('ul');
-  for (const e of made.evidence) evidence.append(node('li',
-    `${areaName(snapshot, e)} / ${yearLabel(e)} / ${snapshot.datasets[e.kind].items[e.item_code].name} / CSV ${e.source_row ?? '該当なし'}行`));
-  const detail = node('details');
+  for (const e of made.evidence) {
+    const row = e.source_row == null ? '元の表にデータなし' : `元の表の${e.source_row}行目`;
+    evidence.append(node('li',
+      `${areaName(snapshot, e)} / ${yearLabel(e)} / ${snapshot.datasets[e.kind].items[e.item_code].name} / ${row}`));
+  }
   const formulas = node('ul');
-  for (const formula of made.formulas) formulas.append(node('li', formula));
-  detail.append(node('summary', '計算式・CSVの行を見る'), formulas, evidence);
+  const items = snapshot.datasets[questions[id].kind].items;
+  for (const formula of made.formulas) {
+    const text = formula
+      .replace(/^[A-Z]\d+(?= =)/, code => items[code]?.name ?? code)
+      .replace('解釈不可の算術値: ', 'この割り算では住民の割合は分かりません。');
+    formulas.append(node('li', text));
+  }
   const examined = payload.conditions.checked.map(conditions =>
     runs.findIndex(run => JSON.stringify(run.conditions) === JSON.stringify(conditions)));
   find('#preview-content').replaceChildren(
     node('p', `選んだ答え　${made.choices.explanation}`),
     node('p', made.choices.conclusion),
-    node('p', `確かめた条件　${examined.map(index => questions[id].options[index]).join('・')}`),
-    detail,
-    node('p', payload.sources.processing, 'source-detail'),
+    node('p', `試した見方　${examined.map(index => questions[id].options[index]).join('・')}`),
+    node('h4', '出典'),
+    ...sourceAttribution(payload.data_version, node('p', '計算の式'), formulas, node('p', '元の表の行'), evidence),
+    node('p', 'まちのデータ探偵が、元の表から数字を取り出して計算しました。', 'source-detail'),
   );
   find('#card-preview').hidden = false;
   find('#card-status').textContent = '調査カードができました。';
@@ -334,25 +356,31 @@ function renderCard(payload) {
 }
 find('#save-card').addEventListener('click', () => {
   if (!card) return;
-  const blob = new Blob([JSON.stringify(card, null, 2) + '\n'], { type: 'application/json' });
+  const saved = {
+    ...card,
+    card: { ...card.card, sources: card.data_version.map(sourceCitation), source_details: card.card.sources },
+  };
+  const blob = new Blob([JSON.stringify(saved, null, 2) + '\n'], { type: 'application/json' });
   const url = URL.createObjectURL(blob);
   const link = node('a');
   link.href = url;
   link.download = `data-detective-${card.id}-card.json`;
   link.click();
   setTimeout(() => URL.revokeObjectURL(url), 5000);
-  find('#card-status').textContent = '端末のダウンロード先を確認してください。';
+  find('#card-status').textContent = 'カードは端末のダウンロード先にあります。';
 });
 
+const loading = find('#loading');
+loading.textContent = 'データを読み込んでいます。';
+loading.hidden = false;
 try {
   const response = await fetch(new URL('./lesson.json', import.meta.url));
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
   snapshot = await response.json();
   activate(topic, id);
-  find('#loading').hidden = true;
+  loading.hidden = true;
 } catch (error) {
-  const loading = find('#loading');
-  loading.textContent = '統計データを読み込めませんでした。配信先に site のファイルがそろっているか確認してください。';
+  loading.textContent = 'データを読み込めませんでした。ページを開き直してみてください。直らないときは先生に伝えてください。';
   loading.classList.add('status-error');
   console.error(error);
 }

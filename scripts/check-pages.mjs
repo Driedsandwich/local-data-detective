@@ -15,6 +15,10 @@ const mimeTypes = {
 };
 const requested = new Set();
 const missingPaths = ['授業/調査/見つからない.html', 'api/v1/results/missing.json'];
+const sourceLinks = [
+  ['統計でみる都道府県・市区町村のすがた', 'https://www.stat.go.jp/data/ssds/'],
+  ['SSDSE の出典と利用条件', 'https://www.nstac.go.jp/use/literacy/ssdse/'],
+];
 
 async function request(target, type, status = 200) {
   assert.equal(target.origin, mount.origin, target.href);
@@ -27,7 +31,9 @@ async function request(target, type, status = 200) {
 }
 
 async function checkMarkup(html, base) {
-  const urls = [...html.matchAll(/\b(?:href|src)="([^"]+)"/g)].map(([, link]) => link);
+  const urls = [...html.matchAll(/\b(?:href|src)="([^"]+)"/g)]
+    .filter(([attribute, link]) => !attribute.startsWith('href=') || !sourceLinks.some(([, url]) => url === link))
+    .map(([, link]) => link);
   await Promise.all(urls.map(async link => {
     if (link.startsWith('#')) {
       assert.ok(html.includes(`id="${link.slice(1)}"`), link);
@@ -130,6 +136,9 @@ try {
     assert.equal(page.url(), url);
     await page.locator('#desk').waitFor();
   }
+  for (const [name, href] of sourceLinks) {
+    assert.equal(await page.getByRole('link', { name, exact: true }).getAttribute('href'), href);
+  }
   await page.getByRole('button', { name: '割合', exact: true }).click();
   await page.getByRole('button', { name: '元の表を見る' }).click();
   const dialog = page.getByRole('dialog');
@@ -141,17 +150,31 @@ try {
   await page.getByRole('radio', { name: catalog.answers[answer] }).check();
   await page.locator('#conclusion').fill(conclusion);
   await page.getByRole('button', { name: '調査カードを作る' }).click();
+  const preview = page.locator('#card-preview');
+  const citation = preview.getByText(/^独立行政法人統計センター SSDSE-A-2026（\d{4}-\d{2}-\d{2} 取得）$/);
+  const hash = preview.getByText(/SHA-256 [0-9a-f]{12}…/);
+  assert.ok(await citation.isVisible());
+  assert.ok(await hash.isHidden());
+  await preview.getByText('くわしい情報', { exact: true }).click();
+  assert.ok(await hash.isVisible());
   const started = page.waitForEvent('download');
-  await page.getByRole('button', { name: '端末に保存（JSON）' }).click();
+  await page.getByRole('button', { name: '端末に保存' }).click();
   const download = await started;
   const saved = JSON.parse(await readFile(await download.path(), 'utf8'));
   const q1 = api.get(new URL(endpoints.results.Q1, apiBase).href);
   assert.deepEqual(saved.card.results, [q1.variants[1].result, q1.variants[0].result]);
+  assert.deepEqual(saved.card.sources, [await citation.textContent()]);
+  assert.ok(saved.card.source_details.every(text => text.includes(q1.data_version[0].url)));
   assert.equal(saved.card.choices.answer, answer);
   assert.equal(saved.card.choices.explanation, catalog.answers[answer]);
   assert.equal(saved.card.choices.conclusion, conclusion);
   assert.equal(download.suggestedFilename(), 'data-detective-Q1-card.json');
   assert.equal((await context.cookies()).length, 0);
+  await page.route('**/assets/lesson.json', route => route.abort());
+  await page.reload();
+  const loading = page.locator('#loading.status-error');
+  await loading.waitFor();
+  assert.equal(await loading.textContent(), 'データを読み込めませんでした。ページを開き直してみてください。直らないときは先生に伝えてください。');
   assert.deepEqual(unexpected, []);
   console.log(JSON.stringify({
     mount: mount.pathname, health: 'OK', http_paths: requested.size, api_schema_checks: api.size,
