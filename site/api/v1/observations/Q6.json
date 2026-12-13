@@ -1,0 +1,284 @@
+{
+  "schema_version": "1.0",
+  "data_version": [
+    {
+      "id": "SSDSE-B-2026",
+      "kind": "B",
+      "url": "https://www.nstac.go.jp/files/SSDSE-B-2026.csv",
+      "retrieved_at": "2026-12-13T00:23:31.184Z",
+      "sha256_prefix": "0fdbe5f603bb"
+    }
+  ],
+  "sources": {
+    "publisher": "独立行政法人統計センター",
+    "catalog_url": "https://www.nstac.go.jp/use/literacy/ssdse/",
+    "policy_url": "https://www.nstac.go.jp/info/site-policy/",
+    "processing": "SSDSE-A/B-2026を加工して、まちのデータ探偵が作成。",
+    "csv_urls": [
+      "https://www.nstac.go.jp/files/SSDSE-B-2026.csv"
+    ]
+  },
+  "conditions": {
+    "variants": [
+      {
+        "year": "original",
+        "query": {
+          "type": "period",
+          "left": {
+            "start": {
+              "area_code": "R01000",
+              "item_code": "E2501",
+              "year": 2012
+            },
+            "end": {
+              "area_code": "R01000",
+              "item_code": "E2501",
+              "year": 2023
+            }
+          },
+          "right": {
+            "start": {
+              "area_code": "R01000",
+              "item_code": "E2501",
+              "year": 2022
+            },
+            "end": {
+              "area_code": "R01000",
+              "item_code": "E2501",
+              "year": 2023
+            }
+          }
+        }
+      },
+      {
+        "year": "aligned",
+        "query": {
+          "type": "period",
+          "left": {
+            "start": {
+              "area_code": "R01000",
+              "item_code": "E2501",
+              "year": 2012
+            },
+            "end": {
+              "area_code": "R01000",
+              "item_code": "E2501",
+              "year": 2013
+            }
+          },
+          "right": {
+            "start": {
+              "area_code": "R01000",
+              "item_code": "E2501",
+              "year": 2022
+            },
+            "end": {
+              "area_code": "R01000",
+              "item_code": "E2501",
+              "year": 2023
+            }
+          }
+        }
+      }
+    ]
+  },
+  "evidence_ids": [
+    "SSDSE-B-2026:R01000:E2501:2012:14",
+    "SSDSE-B-2026:R01000:E2501:2023:3",
+    "SSDSE-B-2026:R01000:E2501:2022:4",
+    "SSDSE-B-2026:R01000:E2501:2013:13"
+  ],
+  "id": "Q6",
+  "observations": [
+    {
+      "evidence_id": "SSDSE-B-2026:R01000:E2501:2012:14",
+      "value": 265023,
+      "raw": "265023",
+      "name": "小学校児童数",
+      "status": "ok",
+      "reasons": [],
+      "evidence": {
+        "dataset_version": "SSDSE-B-2026",
+        "kind": "B",
+        "area_code": "R01000",
+        "item_code": "E2501",
+        "year": 2012,
+        "year_label": "年度",
+        "unit": "人",
+        "source_row": 14,
+        "source_url": "https://www.nstac.go.jp/files/SSDSE-B-2026.csv",
+        "definition_source": "https://www.nstac.go.jp/files/kaisetsu-B-2026.pdf",
+        "original_source": "文部科学省「学校基本調査報告書」"
+      },
+      "region": "北海道"
+    },
+    {
+      "evidence_id": "SSDSE-B-2026:R01000:E2501:2023:3",
+      "value": 221397,
+      "raw": "221397",
+      "name": "小学校児童数",
+      "status": "ok",
+      "reasons": [],
+      "evidence": {
+        "dataset_version": "SSDSE-B-2026",
+        "kind": "B",
+        "area_code": "R01000",
+        "item_code": "E2501",
+        "year": 2023,
+        "year_label": "年度",
+        "unit": "人",
+        "source_row": 3,
+        "source_url": "https://www.nstac.go.jp/files/SSDSE-B-2026.csv",
+        "definition_source": "https://www.nstac.go.jp/files/kaisetsu-B-2026.pdf",
+        "original_source": "文部科学省「学校基本調査報告書」"
+      },
+      "region": "北海道"
+    },
+    {
+      "evidence_id": "SSDSE-B-2026:R01000:E2501:2022:4",
+      "value": 227372,
+      "raw": "227372",
+      "name": "小学校児童数",
+      "status": "ok",
+      "reasons": [],
+      "evidence": {
+        "dataset_version": "SSDSE-B-2026",
+        "kind": "B",
+        "area_code": "R01000",
+        "item_code": "E2501",
+        "year": 2022,
+        "year_label": "年度",
+        "unit": "人",
+        "source_row": 4,
+        "source_url": "https://www.nstac.go.jp/files/SSDSE-B-2026.csv",
+        "definition_source": "https://www.nstac.go.jp/files/kaisetsu-B-2026.pdf",
+        "original_source": "文部科学省「学校基本調査報告書」"
+      },
+      "region": "北海道"
+    },
+    {
+      "evidence_id": "SSDSE-B-2026:R01000:E2501:2013:13",
+      "value": 261370,
+      "raw": "261370",
+      "name": "小学校児童数",
+      "status": "ok",
+      "reasons": [],
+      "evidence": {
+        "dataset_version": "SSDSE-B-2026",
+        "kind": "B",
+        "area_code": "R01000",
+        "item_code": "E2501",
+        "year": 2013,
+        "year_label": "年度",
+        "unit": "人",
+        "source_row": 13,
+        "source_url": "https://www.nstac.go.jp/files/SSDSE-B-2026.csv",
+        "definition_source": "https://www.nstac.go.jp/files/kaisetsu-B-2026.pdf",
+        "original_source": "文部科学省「学校基本調査報告書」"
+      },
+      "region": "北海道"
+    }
+  ],
+  "uses": [
+    {
+      "conditions": {
+        "year": "original",
+        "query": {
+          "type": "period",
+          "left": {
+            "start": {
+              "area_code": "R01000",
+              "item_code": "E2501",
+              "year": 2012
+            },
+            "end": {
+              "area_code": "R01000",
+              "item_code": "E2501",
+              "year": 2023
+            }
+          },
+          "right": {
+            "start": {
+              "area_code": "R01000",
+              "item_code": "E2501",
+              "year": 2022
+            },
+            "end": {
+              "area_code": "R01000",
+              "item_code": "E2501",
+              "year": 2023
+            }
+          }
+        }
+      },
+      "values": [
+        {
+          "numerator": "SSDSE-B-2026:R01000:E2501:2012:14",
+          "denominator": null
+        },
+        {
+          "numerator": "SSDSE-B-2026:R01000:E2501:2023:3",
+          "denominator": null
+        },
+        {
+          "numerator": "SSDSE-B-2026:R01000:E2501:2022:4",
+          "denominator": null
+        },
+        {
+          "numerator": "SSDSE-B-2026:R01000:E2501:2023:3",
+          "denominator": null
+        }
+      ]
+    },
+    {
+      "conditions": {
+        "year": "aligned",
+        "query": {
+          "type": "period",
+          "left": {
+            "start": {
+              "area_code": "R01000",
+              "item_code": "E2501",
+              "year": 2012
+            },
+            "end": {
+              "area_code": "R01000",
+              "item_code": "E2501",
+              "year": 2013
+            }
+          },
+          "right": {
+            "start": {
+              "area_code": "R01000",
+              "item_code": "E2501",
+              "year": 2022
+            },
+            "end": {
+              "area_code": "R01000",
+              "item_code": "E2501",
+              "year": 2023
+            }
+          }
+        }
+      },
+      "values": [
+        {
+          "numerator": "SSDSE-B-2026:R01000:E2501:2012:14",
+          "denominator": null
+        },
+        {
+          "numerator": "SSDSE-B-2026:R01000:E2501:2013:13",
+          "denominator": null
+        },
+        {
+          "numerator": "SSDSE-B-2026:R01000:E2501:2022:4",
+          "denominator": null
+        },
+        {
+          "numerator": "SSDSE-B-2026:R01000:E2501:2023:3",
+          "denominator": null
+        }
+      ]
+    }
+  ]
+}

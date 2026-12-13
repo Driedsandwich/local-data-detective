@@ -1,0 +1,178 @@
+{
+  "schema_version": "1.0",
+  "challenge": {
+    "id": "Q5",
+    "title": "年①",
+    "prompt": "R01100の2024年度の小学校児童数÷2020年の総人口を、同じ年の住民の構成割合と説明してよい？"
+  },
+  "choices": {
+    "conclusion": "比べられない。年が4年違い、学校の児童数と地域の人口では集団も違う。計算できても同年の構成割合とは言えない。",
+    "explanation": "これは動作確認用の記入例です。実際の子どもの回答ではありません。"
+  },
+  "results": [
+    {
+      "query": {
+        "type": "share",
+        "left": {
+          "area_code": "R01100",
+          "item_code": "E2501",
+          "year": 2024,
+          "denominator": {
+            "item_code": "A1101",
+            "year": 2020
+          }
+        }
+      },
+      "values": [
+        {
+          "value": 4.430486547295398,
+          "unit": "%",
+          "numerator": {
+            "value": 87431,
+            "raw": "87431",
+            "name": "小学校児童数",
+            "status": "ok",
+            "reasons": [],
+            "evidence": {
+              "dataset_version": "SSDSE-A-2026",
+              "kind": "A",
+              "area_code": "R01100",
+              "item_code": "E2501",
+              "year": 2024,
+              "year_label": "年度",
+              "unit": "人",
+              "source_row": 4,
+              "source_url": "https://www.nstac.go.jp/files/SSDSE-A-2026.csv",
+              "definition_source": "https://www.nstac.go.jp/files/kaisetsu-A-2026.pdf",
+              "original_source": "文部科学省「学校基本調査報告書」"
+            }
+          },
+          "denominator": {
+            "value": 1973395,
+            "raw": "1973395",
+            "name": "総人口",
+            "status": "ok",
+            "reasons": [],
+            "evidence": {
+              "dataset_version": "SSDSE-A-2026",
+              "kind": "A",
+              "area_code": "R01100",
+              "item_code": "A1101",
+              "year": 2020,
+              "year_label": "年",
+              "unit": "人",
+              "source_row": 4,
+              "source_url": "https://www.nstac.go.jp/files/SSDSE-A-2026.csv",
+              "definition_source": "https://www.nstac.go.jp/files/kaisetsu-A-2026.pdf",
+              "original_source": "総務省統計局「国勢調査報告」"
+            }
+          },
+          "formula": "87431 ÷ 1973395 × 100 = 4.430486547295398 %",
+          "comparable": false,
+          "reasons": [
+            {
+              "code": "year_mismatch",
+              "message": "分子2024年と分母2020年が違います。"
+            },
+            {
+              "code": "population_mismatch",
+              "message": "分子が分母の集団の一部であると確認できません。学校の児童数と地域の人口は集計対象が違います。"
+            }
+          ]
+        }
+      ],
+      "difference": null,
+      "difference_unit": "ポイント",
+      "percent_change": null,
+      "point_difference": null,
+      "duration_years": null,
+      "periods": [],
+      "comparable": false,
+      "verdict": "比べられない",
+      "reasons": [
+        {
+          "code": "year_mismatch",
+          "message": "分子2024年と分母2020年が違います。"
+        },
+        {
+          "code": "population_mismatch",
+          "message": "分子が分母の集団の一部であると確認できません。学校の児童数と地域の人口は集計対象が違います。"
+        }
+      ],
+      "warnings": [],
+      "formulas": [
+        "解釈不可の算術値: 87431 ÷ 1973395 × 100 = 4.430486547295398 %"
+      ],
+      "axis": null,
+      "evidence": [
+        {
+          "dataset_version": "SSDSE-A-2026",
+          "kind": "A",
+          "area_code": "R01100",
+          "item_code": "E2501",
+          "year": 2024,
+          "year_label": "年度",
+          "unit": "人",
+          "source_row": 4,
+          "source_url": "https://www.nstac.go.jp/files/SSDSE-A-2026.csv",
+          "definition_source": "https://www.nstac.go.jp/files/kaisetsu-A-2026.pdf",
+          "original_source": "文部科学省「学校基本調査報告書」"
+        },
+        {
+          "dataset_version": "SSDSE-A-2026",
+          "kind": "A",
+          "area_code": "R01100",
+          "item_code": "A1101",
+          "year": 2020,
+          "year_label": "年",
+          "unit": "人",
+          "source_row": 4,
+          "source_url": "https://www.nstac.go.jp/files/SSDSE-A-2026.csv",
+          "definition_source": "https://www.nstac.go.jp/files/kaisetsu-A-2026.pdf",
+          "original_source": "総務省統計局「国勢調査報告」"
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "dataset_version": "SSDSE-A-2026",
+      "kind": "A",
+      "area_code": "R01100",
+      "item_code": "E2501",
+      "year": 2024,
+      "year_label": "年度",
+      "unit": "人",
+      "source_row": 4,
+      "source_url": "https://www.nstac.go.jp/files/SSDSE-A-2026.csv",
+      "definition_source": "https://www.nstac.go.jp/files/kaisetsu-A-2026.pdf",
+      "original_source": "文部科学省「学校基本調査報告書」"
+    },
+    {
+      "dataset_version": "SSDSE-A-2026",
+      "kind": "A",
+      "area_code": "R01100",
+      "item_code": "A1101",
+      "year": 2020,
+      "year_label": "年",
+      "unit": "人",
+      "source_row": 4,
+      "source_url": "https://www.nstac.go.jp/files/SSDSE-A-2026.csv",
+      "definition_source": "https://www.nstac.go.jp/files/kaisetsu-A-2026.pdf",
+      "original_source": "総務省統計局「国勢調査報告」"
+    }
+  ],
+  "years": [
+    2020,
+    2024
+  ],
+  "formulas": [
+    "解釈不可の算術値: 87431 ÷ 1973395 × 100 = 4.430486547295398 %"
+  ],
+  "sources": [
+    "出典：独立行政法人統計センター SSDSE-A-2026（https://www.nstac.go.jp/files/SSDSE-A-2026.csv）。元統計：文部科学省「学校基本調査報告書」。解説：https://www.nstac.go.jp/files/kaisetsu-A-2026.pdf",
+    "出典：独立行政法人統計センター SSDSE-A-2026（https://www.nstac.go.jp/files/SSDSE-A-2026.csv）。元統計：総務省統計局「国勢調査報告」。解説：https://www.nstac.go.jp/files/kaisetsu-A-2026.pdf"
+  ],
+  "processing": "SSDSEをもとに「まちのデータ探偵」が割合・差・増減率・軸の見える長さを計算して加工。統計センターの公式教材ではありません。",
+  "official": false
+}

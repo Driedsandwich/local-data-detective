@@ -1,0 +1,243 @@
+{
+  "schema_version": "1.0",
+  "data_version": [
+    {
+      "id": "SSDSE-A-2026",
+      "kind": "A",
+      "url": "https://www.nstac.go.jp/files/SSDSE-A-2026.csv",
+      "retrieved_at": "2026-12-13T00:23:31.001Z",
+      "sha256_prefix": "471ad23bd8f9"
+    },
+    {
+      "id": "SSDSE-B-2026",
+      "kind": "B",
+      "url": "https://www.nstac.go.jp/files/SSDSE-B-2026.csv",
+      "retrieved_at": "2026-12-13T00:23:31.184Z",
+      "sha256_prefix": "0fdbe5f603bb"
+    }
+  ],
+  "sources": {
+    "publisher": "独立行政法人統計センター",
+    "catalog_url": "https://www.nstac.go.jp/use/literacy/ssdse/",
+    "policy_url": "https://www.nstac.go.jp/info/site-policy/",
+    "processing": "SSDSE-A/B-2026を加工して、まちのデータ探偵が作成。",
+    "csv_urls": [
+      "https://www.nstac.go.jp/files/SSDSE-A-2026.csv",
+      "https://www.nstac.go.jp/files/SSDSE-B-2026.csv"
+    ]
+  },
+  "conditions": {
+    "assumptions": [
+      "構成割合は同じ地域・年の15歳未満人口 ÷ 総人口 × 100。",
+      "人数の増減率は開始値に対する変化。割合どうしの差はポイント。",
+      "見える棒の長さは値から目盛りの下限を引く。下限は教材の設定。",
+      "期間の長さは終了年 − 開始年。期間どうしは等しい長さで比較する。",
+      "欠けは0に置き換えず、年や対象集団が異なる場合は比較を止める。"
+    ]
+  },
+  "evidence_ids": [
+    "SSDSE-A-2026:R01100:A1301:2020:4",
+    "SSDSE-A-2026:R01224:A1301:2020:27",
+    "SSDSE-A-2026:R01100:A1101:2020:4",
+    "SSDSE-A-2026:R01224:A1101:2020:27",
+    "SSDSE-B-2026:R13000:A1301:2012:158",
+    "SSDSE-B-2026:R13000:A1301:2023:147",
+    "SSDSE-B-2026:R13000:A1101:2012:158",
+    "SSDSE-B-2026:R13000:A1101:2023:147",
+    "SSDSE-B-2026:R01000:A1101:2022:4",
+    "SSDSE-B-2026:R01000:A1101:2023:3",
+    "SSDSE-B-2026:R01000:E2501:2022:4",
+    "SSDSE-B-2026:R01000:E2501:2023:3",
+    "SSDSE-A-2026:R01100:E2501:2024:4",
+    "SSDSE-B-2026:R01000:E2501:2012:14",
+    "SSDSE-B-2026:R01000:E2501:2013:13"
+  ],
+  "topics": [
+    {
+      "id": "ratio",
+      "label": "人数と割合",
+      "number": 1,
+      "questions": [
+        {
+          "id": "Q1",
+          "title": "札幌市と千歳市の子ども",
+          "hypothesis": "子どもが多いまちは、子どもの割合も高い？",
+          "kind": "A",
+          "series": [
+            "A1301",
+            "A1101"
+          ],
+          "regions": [
+            {
+              "code": "R01100",
+              "name": "札幌市"
+            },
+            {
+              "code": "R01224",
+              "name": "千歳市"
+            }
+          ],
+          "years": [
+            2020
+          ],
+          "options": [
+            "count",
+            "share"
+          ],
+          "control": "view",
+          "observations": "./observations/Q1.json",
+          "results": "./results/Q1.json"
+        },
+        {
+          "id": "Q2",
+          "title": "東京都の子どもの変化",
+          "hypothesis": "子どもの人数が増えたら、割合も上がる？",
+          "kind": "B",
+          "series": [
+            "A1301",
+            "A1101"
+          ],
+          "regions": [
+            {
+              "code": "R13000",
+              "name": "東京都"
+            }
+          ],
+          "years": [
+            2012,
+            2023
+          ],
+          "options": [
+            "count",
+            "share"
+          ],
+          "control": "view",
+          "observations": "./observations/Q2.json",
+          "results": "./results/Q2.json"
+        }
+      ]
+    },
+    {
+      "id": "axis",
+      "label": "グラフの目盛り",
+      "number": 2,
+      "questions": [
+        {
+          "id": "Q3",
+          "title": "北海道の人口と棒の長さ",
+          "hypothesis": "棒がぐっと短く見えたら、人口も大きく減った？",
+          "kind": "B",
+          "series": [
+            "A1101"
+          ],
+          "regions": [
+            {
+              "code": "R01000",
+              "name": "北海道"
+            }
+          ],
+          "years": [
+            2022,
+            2023
+          ],
+          "options": [
+            "zero",
+            "cropped"
+          ],
+          "control": "axis",
+          "observations": "./observations/Q3.json",
+          "results": "./results/Q3.json"
+        },
+        {
+          "id": "Q4",
+          "title": "北海道の小学校児童数",
+          "hypothesis": "短く見える棒から、何人減ったか分かる？",
+          "kind": "B",
+          "series": [
+            "E2501"
+          ],
+          "regions": [
+            {
+              "code": "R01000",
+              "name": "北海道"
+            }
+          ],
+          "years": [
+            2022,
+            2023
+          ],
+          "options": [
+            "zero",
+            "cropped"
+          ],
+          "control": "axis",
+          "observations": "./observations/Q4.json",
+          "results": "./results/Q4.json"
+        }
+      ]
+    },
+    {
+      "id": "years",
+      "label": "年をそろえる",
+      "number": 3,
+      "questions": [
+        {
+          "id": "Q5",
+          "title": "札幌市の児童数と総人口",
+          "hypothesis": "児童数を総人口で割れば、まちの子どもの割合が分かる？",
+          "kind": "A",
+          "series": [
+            "E2501",
+            "A1101",
+            "A1301"
+          ],
+          "regions": [
+            {
+              "code": "R01100",
+              "name": "札幌市"
+            }
+          ],
+          "years": [
+            2020,
+            2024
+          ],
+          "options": [
+            "original",
+            "aligned"
+          ],
+          "control": "year",
+          "observations": "./observations/Q5.json",
+          "results": "./results/Q5.json"
+        },
+        {
+          "id": "Q6",
+          "title": "北海道の児童数を比べる期間",
+          "hypothesis": "減った人数が多いほうが、1年あたりの減り方も大きい？",
+          "kind": "B",
+          "series": [
+            "E2501"
+          ],
+          "regions": [
+            {
+              "code": "R01000",
+              "name": "北海道"
+            }
+          ],
+          "years": [
+            2012,
+            2013,
+            2022,
+            2023
+          ],
+          "options": [
+            "original",
+            "aligned"
+          ],
+          "control": "year",
+          "observations": "./observations/Q6.json",
+          "results": "./results/Q6.json"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "status": "success",
+  "confidence": 0.97,
+  "claims": {
+    "tests_total": 65,
+    "tests_passed": 65,
+    "tsc_errors": 0,
+    "integration_q_matched": 6,
+    "terms_quoted": true
+  },
+  "known_gaps": [
+    "指定資料内では、B人口の基準日10月1日と学校の基準日5月1日を直接確認できず未確認。"
+  ],
+  "used_outside_help": [],
+  "validated_at": "2026-11-11T15:02:19.575537+00:00",
+  "environment": {
+    "node": "26.13.0",
+    "npm": "11.20.0",
+    "typescript": "5.9.3",
+    "vitest": "3.2.7"
+  },
+  "test_breakdown": {
+    "unit": 56,
+    "integration": 9,
+    "questions_matched": [
+      "Q1",
+      "Q2",
+      "Q3",
+      "Q4",
+      "Q5",
+      "Q6"
+    ]
+  },
+  "checks": {
+    "npm_ci": 0,
+    "npm_test": 0,
+    "tsc_noEmit": 0,
+    "examples": 0,
+    "verify_data": 0
+  },
+  "expected_value_differences": [],
+  "commands": [
+    "export npm_config_cache=\"$PWD/.npm-cache\"",
+    "npm ci",
+    "npm test -- --reporter=default --reporter=json --outputFile=test-results.json",
+    "npx tsc --noEmit",
+    "npm run examples",
+    "npm run verify:data"
+  ]
+}

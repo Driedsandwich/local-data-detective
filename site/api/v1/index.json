@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0",
+  "data_version": [
+    {
+      "id": "SSDSE-A-2026",
+      "kind": "A",
+      "url": "https://www.nstac.go.jp/files/SSDSE-A-2026.csv",
+      "retrieved_at": "2026-12-13T00:23:31.001Z",
+      "sha256_prefix": "471ad23bd8f9"
+    },
+    {
+      "id": "SSDSE-B-2026",
+      "kind": "B",
+      "url": "https://www.nstac.go.jp/files/SSDSE-B-2026.csv",
+      "retrieved_at": "2026-12-13T00:23:31.184Z",
+      "sha256_prefix": "0fdbe5f603bb"
+    }
+  ],
+  "sources": {
+    "publisher": "独立行政法人統計センター",
+    "catalog_url": "https://www.nstac.go.jp/use/literacy/ssdse/",
+    "policy_url": "https://www.nstac.go.jp/info/site-policy/",
+    "processing": "SSDSE-A/B-2026を加工して、まちのデータ探偵が作成。",
+    "csv_urls": [
+      "https://www.nstac.go.jp/files/SSDSE-A-2026.csv",
+      "https://www.nstac.go.jp/files/SSDSE-B-2026.csv"
+    ]
+  },
+  "conditions": {
+    "assumptions": [
+      "構成割合は同じ地域・年の15歳未満人口 ÷ 総人口 × 100。",
+      "人数の増減率は開始値に対する変化。割合どうしの差はポイント。",
+      "見える棒の長さは値から目盛りの下限を引く。下限は教材の設定。",
+      "期間の長さは終了年 − 開始年。期間どうしは等しい長さで比較する。",
+      "欠けは0に置き換えず、年や対象集団が異なる場合は比較を止める。"
+    ]
+  },
+  "evidence_ids": [
+    "SSDSE-A-2026:R01100:A1301:2020:4",
+    "SSDSE-A-2026:R01224:A1301:2020:27",
+    "SSDSE-A-2026:R01100:A1101:2020:4",
+    "SSDSE-A-2026:R01224:A1101:2020:27",
+    "SSDSE-B-2026:R13000:A1301:2012:158",
+    "SSDSE-B-2026:R13000:A1301:2023:147",
+    "SSDSE-B-2026:R13000:A1101:2012:158",
+    "SSDSE-B-2026:R13000:A1101:2023:147",
+    "SSDSE-B-2026:R01000:A1101:2022:4",
+    "SSDSE-B-2026:R01000:A1101:2023:3",
+    "SSDSE-B-2026:R01000:E2501:2022:4",
+    "SSDSE-B-2026:R01000:E2501:2023:3",
+    "SSDSE-A-2026:R01100:E2501:2024:4",
+    "SSDSE-B-2026:R01000:E2501:2012:14",
+    "SSDSE-B-2026:R01000:E2501:2013:13"
+  ],
+  "endpoints": {
+    "index": "./index.json",
+    "challenges": "./challenges.json",
+    "observations": {
+      "Q1": "./observations/Q1.json",
+      "Q2": "./observations/Q2.json",
+      "Q3": "./observations/Q3.json",
+      "Q4": "./observations/Q4.json",
+      "Q5": "./observations/Q5.json",
+      "Q6": "./observations/Q6.json"
+    },
+    "results": {
+      "Q1": "./results/Q1.json",
+      "Q2": "./results/Q2.json",
+      "Q3": "./results/Q3.json",
+      "Q4": "./results/Q4.json",
+      "Q5": "./results/Q5.json",
+      "Q6": "./results/Q6.json"
+    },
+    "openapi": "../../openapi.json",
+    "llms": "../../llms.txt"
+  }
+}

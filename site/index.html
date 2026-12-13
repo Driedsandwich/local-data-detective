@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; connect-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>まちのデータ探偵</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./assets/fonts.css">
+  <link rel="stylesheet" href="./assets/app.css">
+  <script type="module" src="./assets/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">実験机へ移動</a>
+  <header class="top">
+    <div class="wrap brand">
+      <div class="wordmark"><span class="brand-icon" aria-hidden="true"></span>まちのデータ探偵</div>
+      <a class="button plain top-card" href="#card-desk">調査カードへ<span aria-hidden="true">↓</span></a>
+    </div>
+  </header>
+  <main class="wrap" id="main">
+    <div class="introduction">
+      <h1>実験机</h1>
+      <p class="start">まず、調べたい課題の札を押そう。</p>
+      <p class="attribution">出典　独立行政法人統計センター SSDSE-A・B 2026年版を加工</p>
+    </div>
+    <noscript><p class="status-error">実験机を使うには、ブラウザで JavaScript を有効にしてください。</p></noscript>
+    <p id="loading" role="status">統計データを読み込んでいます。</p>
+    <div id="desk" hidden>
+      <nav id="topics" class="topics" aria-label="課題の札"></nav>
+      <div class="questions" id="questions" role="group" aria-label="この課題の題を選ぶ"></div>
+      <section class="panel investigation" aria-labelledby="hypothesis">
+        <div class="hypothesis-band"><span class="hypothesis-label">本当かな？</span><h2 id="hypothesis"></h2></div>
+        <div class="context" id="context"></div>
+        <div class="evidence-layout">
+          <figure class="chart-panel">
+            <figcaption id="chart-heading"></figcaption>
+            <div id="plot"></div>
+            <p id="chart-note" class="chart-note"></p>
+          </figure>
+          <aside class="evidence-panel" aria-labelledby="rail-heading">
+            <h3 id="rail-heading">元表・出典</h3>
+            <div id="rail-rows"></div>
+            <p id="rail-source" class="rail-source"></p>
+            <button type="button" id="open-source" class="button outline">元表を開く</button>
+          </aside>
+        </div>
+        <div class="controls">
+          <h3>動かして確かめる</h3>
+          <div id="control-options" class="control-options"></div>
+          <p id="hint"></p>
+        </div>
+      </section>
+      <section class="finding" aria-label="計算結果" id="finding" aria-live="polite"></section>
+      <section class="panel card-desk" id="card-desk" aria-labelledby="card-heading">
+        <h2 id="card-heading">調査カードを作る</h2>
+        <form id="card-form">
+          <fieldset>
+            <legend>仮説について、どれを選ぶ？</legend>
+            <div class="answers">
+              <label><input type="radio" name="answer" value="correct" required>仮説は正しい</label>
+              <label><input type="radio" name="answer" value="revise">言い直す</label>
+              <label><input type="radio" name="answer" value="incomparable">この比べ方はできない</label>
+            </div>
+          </fieldset>
+          <label class="conclusion-label" for="conclusion">わかったことを一行で書こう。</label>
+          <input type="text" id="conclusion" name="conclusion" class="conclusion" maxlength="160" required
+            placeholder="年や人数を入れて、自分の言葉で。" autocomplete="off">
+          <div class="form-actions">
+            <button type="submit" id="create-card" class="button primary" disabled>調査カードを作る</button>
+            <span id="card-status" class="form-status" role="status"></span>
+          </div>
+        </form>
+        <article class="card-preview" id="card-preview" hidden>
+          <h3 id="preview-heading" tabindex="-1"></h3>
+          <div id="preview-content"></div>
+          <button type="button" class="button primary" id="save-card">端末に保存（JSON）</button>
+        </article>
+      </section>
+      <details class="teacher panel">
+        <summary>先生へ　授業での使い方</summary>
+        <p>導入で仮説を読み、まず各課題の最初の題を調べます。ペアで元表を確認し、残りの題に進みます。最後に保存したカードを見せ合い、どの根拠を使ったか伝え合います。</p>
+        <p>学校の児童数は学校基本調査の集計です。住民の年齢別人口とは集計する人の範囲が異なります。棒の下限は実験の設定です。</p>
+      </details>
+      <dialog id="source-dialog" aria-labelledby="source-heading">
+        <div class="dialog-head"><h2 id="source-heading">元表・出典</h2><button type="button" id="close-source" class="button outline">閉じる</button></div>
+        <div id="source-content"></div>
+      </dialog>
+    </div>
+  </main>
+  <footer class="wrap footer">
+    <p>独立行政法人統計センターの教育用標準データセット（SSDSE）をもとに「まちのデータ探偵」が加工。</p>
+    <a href="./api/v1/index.json">データ API（JSON）</a>
+  </footer>
+</body>
+</html>

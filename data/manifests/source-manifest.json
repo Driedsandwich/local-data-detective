@@ -1,0 +1,63 @@
+{
+  "publisher": "独立行政法人統計センター",
+  "files": [
+    {
+      "file": "SSDSE-A-2026.csv",
+      "url": "https://www.nstac.go.jp/files/SSDSE-A-2026.csv",
+      "retrieved_at": "2026-12-13T00:23:31.001Z",
+      "bytes": 940365,
+      "sha256": "471ad23bd8f9a7cc01f0c684b9762934e855d2400e3a77608a12171018fc655a",
+      "original_retrieved_at": "2026-11-11T14:48:33.913694+00:00"
+    },
+    {
+      "file": "SSDSE-B-2026.csv",
+      "url": "https://www.nstac.go.jp/files/SSDSE-B-2026.csv",
+      "retrieved_at": "2026-12-13T00:23:31.184Z",
+      "bytes": 359821,
+      "sha256": "0fdbe5f603bb8e1ee72d83cca77e674cf9b45865d88c8f4fda5eb8046ea6f463",
+      "original_retrieved_at": "2026-11-11T14:48:33.860098+00:00"
+    },
+    {
+      "file": "kaisetsu-A-2026.pdf",
+      "url": "https://www.nstac.go.jp/files/kaisetsu-A-2026.pdf",
+      "retrieved_at": "2026-12-13T00:23:31.392Z",
+      "bytes": 1466470,
+      "sha256": "052f09a0ae927fc33ae286bc29c4e12243c17d50075c63ba93aed43c057ab6a6",
+      "original_retrieved_at": "2026-11-11T14:48:34.136363+00:00"
+    },
+    {
+      "file": "kaisetsu-B-2026.pdf",
+      "url": "https://www.nstac.go.jp/files/kaisetsu-B-2026.pdf",
+      "retrieved_at": "2026-12-13T00:23:31.601Z",
+      "bytes": 1330011,
+      "sha256": "9f562c5d23484f53ed0ca339a732e0499d1ea627a1342bb6508b96c84d95ff3f",
+      "original_retrieved_at": "2026-11-11T14:48:33.933995+00:00"
+    },
+    {
+      "file": "ssdse.html",
+      "url": "https://www.nstac.go.jp/use/literacy/ssdse/",
+      "retrieved_at": "2026-11-11T14:48:34.043239+00:00",
+      "bytes": 97466,
+      "sha256": "f35fe59c3ad4b4037362ad8e788cf077055316be4eaae8b55f985a2b891668dc",
+      "original_retrieved_at": "2026-11-11T14:48:34.043239+00:00"
+    },
+    {
+      "file": "site-policy.html",
+      "url": "https://www.nstac.go.jp/info/site-policy/",
+      "retrieved_at": "2026-11-11T14:48:33.872199+00:00",
+      "bytes": 69370,
+      "sha256": "0461dbc501ea5fa7fab81991b3b774a9121dd3ab3fd89fa73b1565c3ce25f03e",
+      "original_retrieved_at": "2026-11-11T14:48:33.872199+00:00"
+    }
+  ],
+  "licenses": [
+    {
+      "url": "https://www.nstac.go.jp/use/literacy/ssdse/",
+      "quote": "本コンテンツを利用する際は、出典を記載してください。"
+    },
+    {
+      "url": "https://www.nstac.go.jp/info/site-policy/",
+      "quote": "編集・加工等を行ったことを記載してください。"
+    }
+  ]
+}

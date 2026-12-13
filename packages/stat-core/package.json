@@ -1,0 +1,22 @@
+{
+  "name": "machi-data-tantei-stat-core",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "exports": "./src/index.ts",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "examples": "tsx scripts/examples.ts",
+    "verify:data": "node scripts/verify-data.mjs"
+  },
+  "dependencies": { "papaparse": "5.5.3" },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/papaparse": "^5.3.16",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.4"
+  }
+}

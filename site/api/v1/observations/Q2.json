@@ -1,0 +1,224 @@
+{
+  "schema_version": "1.0",
+  "data_version": [
+    {
+      "id": "SSDSE-B-2026",
+      "kind": "B",
+      "url": "https://www.nstac.go.jp/files/SSDSE-B-2026.csv",
+      "retrieved_at": "2026-12-13T00:23:31.184Z",
+      "sha256_prefix": "0fdbe5f603bb"
+    }
+  ],
+  "sources": {
+    "publisher": "独立行政法人統計センター",
+    "catalog_url": "https://www.nstac.go.jp/use/literacy/ssdse/",
+    "policy_url": "https://www.nstac.go.jp/info/site-policy/",
+    "processing": "SSDSE-A/B-2026を加工して、まちのデータ探偵が作成。",
+    "csv_urls": [
+      "https://www.nstac.go.jp/files/SSDSE-B-2026.csv"
+    ]
+  },
+  "conditions": {
+    "variants": [
+      {
+        "view": "count",
+        "query": {
+          "type": "time",
+          "left": {
+            "area_code": "R13000",
+            "item_code": "A1301",
+            "year": 2012
+          },
+          "right": {
+            "area_code": "R13000",
+            "item_code": "A1301",
+            "year": 2023
+          }
+        }
+      },
+      {
+        "view": "share",
+        "query": {
+          "type": "time",
+          "left": {
+            "area_code": "R13000",
+            "item_code": "A1301",
+            "year": 2012,
+            "denominator": {
+              "item_code": "A1101"
+            }
+          },
+          "right": {
+            "area_code": "R13000",
+            "item_code": "A1301",
+            "year": 2023,
+            "denominator": {
+              "item_code": "A1101"
+            }
+          }
+        }
+      }
+    ]
+  },
+  "evidence_ids": [
+    "SSDSE-B-2026:R13000:A1301:2012:158",
+    "SSDSE-B-2026:R13000:A1301:2023:147",
+    "SSDSE-B-2026:R13000:A1101:2012:158",
+    "SSDSE-B-2026:R13000:A1101:2023:147"
+  ],
+  "id": "Q2",
+  "observations": [
+    {
+      "evidence_id": "SSDSE-B-2026:R13000:A1301:2012:158",
+      "value": 1494000,
+      "raw": "1494000",
+      "name": "15歳未満人口",
+      "status": "ok",
+      "reasons": [],
+      "evidence": {
+        "dataset_version": "SSDSE-B-2026",
+        "kind": "B",
+        "area_code": "R13000",
+        "item_code": "A1301",
+        "year": 2012,
+        "year_label": "年",
+        "unit": "人",
+        "source_row": 158,
+        "source_url": "https://www.nstac.go.jp/files/SSDSE-B-2026.csv",
+        "definition_source": "https://www.nstac.go.jp/files/kaisetsu-B-2026.pdf",
+        "original_source": "総務省統計局「人口推計」"
+      },
+      "region": "東京都"
+    },
+    {
+      "evidence_id": "SSDSE-B-2026:R13000:A1301:2023:147",
+      "value": 1513000,
+      "raw": "1513000",
+      "name": "15歳未満人口",
+      "status": "ok",
+      "reasons": [],
+      "evidence": {
+        "dataset_version": "SSDSE-B-2026",
+        "kind": "B",
+        "area_code": "R13000",
+        "item_code": "A1301",
+        "year": 2023,
+        "year_label": "年",
+        "unit": "人",
+        "source_row": 147,
+        "source_url": "https://www.nstac.go.jp/files/SSDSE-B-2026.csv",
+        "definition_source": "https://www.nstac.go.jp/files/kaisetsu-B-2026.pdf",
+        "original_source": "総務省統計局「人口推計」"
+      },
+      "region": "東京都"
+    },
+    {
+      "evidence_id": "SSDSE-B-2026:R13000:A1101:2012:158",
+      "value": 13234000,
+      "raw": "13234000",
+      "name": "総人口",
+      "status": "ok",
+      "reasons": [],
+      "evidence": {
+        "dataset_version": "SSDSE-B-2026",
+        "kind": "B",
+        "area_code": "R13000",
+        "item_code": "A1101",
+        "year": 2012,
+        "year_label": "年",
+        "unit": "人",
+        "source_row": 158,
+        "source_url": "https://www.nstac.go.jp/files/SSDSE-B-2026.csv",
+        "definition_source": "https://www.nstac.go.jp/files/kaisetsu-B-2026.pdf",
+        "original_source": "総務省統計局「人口推計」"
+      },
+      "region": "東京都"
+    },
+    {
+      "evidence_id": "SSDSE-B-2026:R13000:A1101:2023:147",
+      "value": 14086000,
+      "raw": "14086000",
+      "name": "総人口",
+      "status": "ok",
+      "reasons": [],
+      "evidence": {
+        "dataset_version": "SSDSE-B-2026",
+        "kind": "B",
+        "area_code": "R13000",
+        "item_code": "A1101",
+        "year": 2023,
+        "year_label": "年",
+        "unit": "人",
+        "source_row": 147,
+        "source_url": "https://www.nstac.go.jp/files/SSDSE-B-2026.csv",
+        "definition_source": "https://www.nstac.go.jp/files/kaisetsu-B-2026.pdf",
+        "original_source": "総務省統計局「人口推計」"
+      },
+      "region": "東京都"
+    }
+  ],
+  "uses": [
+    {
+      "conditions": {
+        "view": "count",
+        "query": {
+          "type": "time",
+          "left": {
+            "area_code": "R13000",
+            "item_code": "A1301",
+            "year": 2012
+          },
+          "right": {
+            "area_code": "R13000",
+            "item_code": "A1301",
+            "year": 2023
+          }
+        }
+      },
+      "values": [
+        {
+          "numerator": "SSDSE-B-2026:R13000:A1301:2012:158",
+          "denominator": null
+        },
+        {
+          "numerator": "SSDSE-B-2026:R13000:A1301:2023:147",
+          "denominator": null
+        }
+      ]
+    },
+    {
+      "conditions": {
+        "view": "share",
+        "query": {
+          "type": "time",
+          "left": {
+            "area_code": "R13000",
+            "item_code": "A1301",
+            "year": 2012,
+            "denominator": {
+              "item_code": "A1101"
+            }
+          },
+          "right": {
+            "area_code": "R13000",
+            "item_code": "A1301",
+            "year": 2023,
+            "denominator": {
+              "item_code": "A1101"
+            }
+          }
+        }
+      },
+      "values": [
+        {
+          "numerator": "SSDSE-B-2026:R13000:A1301:2012:158",
+          "denominator": "SSDSE-B-2026:R13000:A1101:2012:158"
+        },
+        {
+          "numerator": "SSDSE-B-2026:R13000:A1301:2023:147",
+          "denominator": "SSDSE-B-2026:R13000:A1101:2023:147"
+        }
+      ]
+    }
+  ]
+}

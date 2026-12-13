@@ -1,0 +1,4 @@
+{
+  "extends": "./packages/stat-core/tsconfig.json",
+  "include": ["packages/stat-core/src/**/*.ts", "packages/stat-core/test/**/*.ts", "packages/stat-core/scripts/**/*.ts"]
+}

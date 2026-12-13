@@ -1,0 +1,272 @@
+{
+  "data_version": [
+    {
+      "id": "SSDSE-A-2026",
+      "kind": "A",
+      "url": "https://www.nstac.go.jp/files/SSDSE-A-2026.csv",
+      "retrieved_at": "2026-12-13T00:23:31.001Z",
+      "sha256_prefix": "471ad23bd8f9"
+    },
+    {
+      "id": "SSDSE-B-2026",
+      "kind": "B",
+      "url": "https://www.nstac.go.jp/files/SSDSE-B-2026.csv",
+      "retrieved_at": "2026-12-13T00:23:31.184Z",
+      "sha256_prefix": "0fdbe5f603bb"
+    }
+  ],
+  "metrics": {
+    "A": {
+      "source_data_rows": 1741,
+      "metadata_rows": 3,
+      "source_rows_including_headers": 1744,
+      "source_columns": 128,
+      "source_statistical_items": 125,
+      "core_supported_items": 6,
+      "used_series": [
+        "A1101",
+        "A1301",
+        "E2501"
+      ],
+      "distributed_rows": 2,
+      "distributed_observations": 5,
+      "source_area_count": 1741,
+      "source_years": [
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+      ]
+    },
+    "B": {
+      "source_data_rows": 564,
+      "metadata_rows": 2,
+      "source_rows_including_headers": 566,
+      "source_columns": 112,
+      "source_statistical_items": 109,
+      "core_supported_items": 6,
+      "used_series": [
+        "A1101",
+        "A1301",
+        "E2501"
+      ],
+      "distributed_rows": 6,
+      "distributed_observations": 10,
+      "source_area_count": 47,
+      "source_years": [
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023
+      ]
+    }
+  },
+  "datasets": {
+    "A": {
+      "dataset_version": "SSDSE-A-2026",
+      "kind": "A",
+      "source_url": "https://www.nstac.go.jp/files/SSDSE-A-2026.csv",
+      "items": {
+        "A1101": {
+          "code": "A1101",
+          "name": "総人口",
+          "year": 2020,
+          "definition_source": "https://www.nstac.go.jp/files/kaisetsu-A-2026.pdf",
+          "supported": true,
+          "unit": "人",
+          "population": "residents",
+          "year_label": "年"
+        },
+        "A1301": {
+          "code": "A1301",
+          "name": "15歳未満人口",
+          "year": 2020,
+          "definition_source": "https://www.nstac.go.jp/files/kaisetsu-A-2026.pdf",
+          "supported": true,
+          "unit": "人",
+          "population": "residents",
+          "year_label": "年"
+        },
+        "E2501": {
+          "code": "E2501",
+          "name": "小学校児童数",
+          "year": 2024,
+          "definition_source": "https://www.nstac.go.jp/files/kaisetsu-A-2026.pdf",
+          "supported": true,
+          "unit": "人",
+          "population": "school_pupils",
+          "year_label": "年度"
+        }
+      },
+      "rows": [
+        {
+          "area_code": "R01100",
+          "year": null,
+          "source_row": 4,
+          "values": {
+            "A1101": 1973395,
+            "A1301": 215366,
+            "E2501": 87431
+          },
+          "raw": {
+            "A1101": "1973395",
+            "A1301": "215366",
+            "E2501": "87431"
+          },
+          "prefecture": "北海道",
+          "municipality": "札幌市"
+        },
+        {
+          "area_code": "R01224",
+          "year": null,
+          "source_row": 27,
+          "values": {
+            "A1101": 97950,
+            "A1301": 13012
+          },
+          "raw": {
+            "A1101": "97950",
+            "A1301": "13012"
+          },
+          "prefecture": "北海道",
+          "municipality": "千歳市"
+        }
+      ]
+    },
+    "B": {
+      "dataset_version": "SSDSE-B-2026",
+      "kind": "B",
+      "source_url": "https://www.nstac.go.jp/files/SSDSE-B-2026.csv",
+      "items": {
+        "A1101": {
+          "code": "A1101",
+          "name": "総人口",
+          "year": "row",
+          "definition_source": "https://www.nstac.go.jp/files/kaisetsu-B-2026.pdf",
+          "supported": true,
+          "unit": "人",
+          "population": "residents",
+          "year_label": "年"
+        },
+        "A1301": {
+          "code": "A1301",
+          "name": "15歳未満人口",
+          "year": "row",
+          "definition_source": "https://www.nstac.go.jp/files/kaisetsu-B-2026.pdf",
+          "supported": true,
+          "unit": "人",
+          "population": "residents",
+          "year_label": "年"
+        },
+        "E2501": {
+          "code": "E2501",
+          "name": "小学校児童数",
+          "year": "row",
+          "definition_source": "https://www.nstac.go.jp/files/kaisetsu-B-2026.pdf",
+          "supported": true,
+          "unit": "人",
+          "population": "school_pupils",
+          "year_label": "年度"
+        }
+      },
+      "rows": [
+        {
+          "area_code": "R01000",
+          "year": 2023,
+          "source_row": 3,
+          "values": {
+            "A1101": 5092000,
+            "E2501": 221397
+          },
+          "raw": {
+            "A1101": "5092000",
+            "E2501": "221397"
+          },
+          "prefecture": "北海道",
+          "municipality": null
+        },
+        {
+          "area_code": "R01000",
+          "year": 2022,
+          "source_row": 4,
+          "values": {
+            "A1101": 5140000,
+            "E2501": 227372
+          },
+          "raw": {
+            "A1101": "5140000",
+            "E2501": "227372"
+          },
+          "prefecture": "北海道",
+          "municipality": null
+        },
+        {
+          "area_code": "R01000",
+          "year": 2013,
+          "source_row": 13,
+          "values": {
+            "E2501": 261370
+          },
+          "raw": {
+            "E2501": "261370"
+          },
+          "prefecture": "北海道",
+          "municipality": null
+        },
+        {
+          "area_code": "R01000",
+          "year": 2012,
+          "source_row": 14,
+          "values": {
+            "E2501": 265023
+          },
+          "raw": {
+            "E2501": "265023"
+          },
+          "prefecture": "北海道",
+          "municipality": null
+        },
+        {
+          "area_code": "R13000",
+          "year": 2023,
+          "source_row": 147,
+          "values": {
+            "A1101": 14086000,
+            "A1301": 1513000
+          },
+          "raw": {
+            "A1101": "14086000",
+            "A1301": "1513000"
+          },
+          "prefecture": "東京都",
+          "municipality": null
+        },
+        {
+          "area_code": "R13000",
+          "year": 2012,
+          "source_row": 158,
+          "values": {
+            "A1101": 13234000,
+            "A1301": 1494000
+          },
+          "raw": {
+            "A1101": "13234000",
+            "A1301": "1494000"
+          },
+          "prefecture": "東京都",
+          "municipality": null
+        }
+      ]
+    }
+  }
+}

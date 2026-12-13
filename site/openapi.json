@@ -1,0 +1,933 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "まちのデータ探偵",
+    "version": "1.0.0",
+    "description": "読み取り専用の静的API。入力条件は各結果の conditions に収録。クエリパラメーターは使用しません。",
+    "license": {
+      "name": "SSDSEの利用条件（データ）",
+      "url": "https://www.nstac.go.jp/info/site-policy/"
+    }
+  },
+  "servers": [
+    {
+      "url": ".",
+      "description": "この文書が置かれているディレクトリ"
+    }
+  ],
+  "paths": {
+    "/api/v1/index.json": {
+      "get": {
+        "operationId": "index",
+        "summary": "APIの入口と相対パス一覧",
+        "responses": {
+          "200": {
+            "description": "固定のSSDSE 2026年版から生成したJSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Index"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "配信先の静的ホストにファイルがない場合"
+          }
+        }
+      }
+    },
+    "/api/v1/challenges.json": {
+      "get": {
+        "operationId": "challenges",
+        "summary": "課題・題・使う系列・地域コード・観測年",
+        "responses": {
+          "200": {
+            "description": "固定のSSDSE 2026年版から生成したJSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Challenges"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "配信先の静的ホストにファイルがない場合"
+          }
+        }
+      }
+    },
+    "/api/v1/observations/Q1.json": {
+      "get": {
+        "operationId": "observations_Q1",
+        "summary": "Q1 の観測値・分母・単位・CSVの行",
+        "responses": {
+          "200": {
+            "description": "固定のSSDSE 2026年版から生成したJSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Observations"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "配信先の静的ホストにファイルがない場合"
+          }
+        }
+      }
+    },
+    "/api/v1/observations/Q2.json": {
+      "get": {
+        "operationId": "observations_Q2",
+        "summary": "Q2 の観測値・分母・単位・CSVの行",
+        "responses": {
+          "200": {
+            "description": "固定のSSDSE 2026年版から生成したJSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Observations"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "配信先の静的ホストにファイルがない場合"
+          }
+        }
+      }
+    },
+    "/api/v1/observations/Q3.json": {
+      "get": {
+        "operationId": "observations_Q3",
+        "summary": "Q3 の観測値・分母・単位・CSVの行",
+        "responses": {
+          "200": {
+            "description": "固定のSSDSE 2026年版から生成したJSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Observations"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "配信先の静的ホストにファイルがない場合"
+          }
+        }
+      }
+    },
+    "/api/v1/observations/Q4.json": {
+      "get": {
+        "operationId": "observations_Q4",
+        "summary": "Q4 の観測値・分母・単位・CSVの行",
+        "responses": {
+          "200": {
+            "description": "固定のSSDSE 2026年版から生成したJSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Observations"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "配信先の静的ホストにファイルがない場合"
+          }
+        }
+      }
+    },
+    "/api/v1/observations/Q5.json": {
+      "get": {
+        "operationId": "observations_Q5",
+        "summary": "Q5 の観測値・分母・単位・CSVの行",
+        "responses": {
+          "200": {
+            "description": "固定のSSDSE 2026年版から生成したJSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Observations"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "配信先の静的ホストにファイルがない場合"
+          }
+        }
+      }
+    },
+    "/api/v1/observations/Q6.json": {
+      "get": {
+        "operationId": "observations_Q6",
+        "summary": "Q6 の観測値・分母・単位・CSVの行",
+        "responses": {
+          "200": {
+            "description": "固定のSSDSE 2026年版から生成したJSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Observations"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "配信先の静的ホストにファイルがない場合"
+          }
+        }
+      }
+    },
+    "/api/v1/results/Q1.json": {
+      "get": {
+        "operationId": "results_Q1",
+        "summary": "Q1 の操作条件ごとの比較結果",
+        "responses": {
+          "200": {
+            "description": "固定のSSDSE 2026年版から生成したJSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Results"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "配信先の静的ホストにファイルがない場合"
+          }
+        }
+      }
+    },
+    "/api/v1/results/Q2.json": {
+      "get": {
+        "operationId": "results_Q2",
+        "summary": "Q2 の操作条件ごとの比較結果",
+        "responses": {
+          "200": {
+            "description": "固定のSSDSE 2026年版から生成したJSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Results"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "配信先の静的ホストにファイルがない場合"
+          }
+        }
+      }
+    },
+    "/api/v1/results/Q3.json": {
+      "get": {
+        "operationId": "results_Q3",
+        "summary": "Q3 の操作条件ごとの比較結果",
+        "responses": {
+          "200": {
+            "description": "固定のSSDSE 2026年版から生成したJSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Results"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "配信先の静的ホストにファイルがない場合"
+          }
+        }
+      }
+    },
+    "/api/v1/results/Q4.json": {
+      "get": {
+        "operationId": "results_Q4",
+        "summary": "Q4 の操作条件ごとの比較結果",
+        "responses": {
+          "200": {
+            "description": "固定のSSDSE 2026年版から生成したJSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Results"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "配信先の静的ホストにファイルがない場合"
+          }
+        }
+      }
+    },
+    "/api/v1/results/Q5.json": {
+      "get": {
+        "operationId": "results_Q5",
+        "summary": "Q5 の操作条件ごとの比較結果",
+        "responses": {
+          "200": {
+            "description": "固定のSSDSE 2026年版から生成したJSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Results"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "配信先の静的ホストにファイルがない場合"
+          }
+        }
+      }
+    },
+    "/api/v1/results/Q6.json": {
+      "get": {
+        "operationId": "results_Q6",
+        "summary": "Q6 の操作条件ごとの比較結果",
+        "responses": {
+          "200": {
+            "description": "固定のSSDSE 2026年版から生成したJSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Results"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "配信先の静的ホストにファイルがない場合"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Envelope": {
+        "type": "object",
+        "properties": {
+          "schema_version": {
+            "type": "string"
+          },
+          "data_version": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "kind": {
+                  "enum": [
+                    "A",
+                    "B"
+                  ]
+                },
+                "url": {
+                  "type": "string",
+                  "format": "uri"
+                },
+                "retrieved_at": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "sha256_prefix": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{12}$"
+                }
+              },
+              "required": [
+                "id",
+                "kind",
+                "url",
+                "retrieved_at",
+                "sha256_prefix"
+              ]
+            }
+          },
+          "sources": {
+            "type": "object",
+            "properties": {
+              "publisher": {
+                "type": "string"
+              },
+              "catalog_url": {
+                "type": "string"
+              },
+              "policy_url": {
+                "type": "string"
+              },
+              "processing": {
+                "type": "string"
+              },
+              "csv_urls": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "publisher",
+              "catalog_url",
+              "policy_url",
+              "processing",
+              "csv_urls"
+            ]
+          },
+          "conditions": {
+            "type": "object",
+            "description": "計算の前提、または見方・軸・年の選択肢と計算クエリ。"
+          },
+          "evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "schema_version",
+          "data_version",
+          "sources",
+          "conditions",
+          "evidence_ids"
+        ]
+      },
+      "Index": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Envelope"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "endpoints": {
+                "type": "object"
+              }
+            },
+            "required": [
+              "endpoints"
+            ]
+          }
+        ]
+      },
+      "Challenges": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Envelope"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "topics": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "label": {
+                      "type": "string"
+                    },
+                    "questions": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "$ref": "#/components/schemas/QuestionId"
+                          },
+                          "title": {
+                            "type": "string"
+                          },
+                          "hypothesis": {
+                            "type": "string"
+                          },
+                          "series": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "regions": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "code": {
+                                  "type": "string"
+                                },
+                                "name": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "code",
+                                "name"
+                              ]
+                            }
+                          },
+                          "years": {
+                            "type": "array",
+                            "items": {
+                              "type": "integer"
+                            }
+                          },
+                          "control": {
+                            "enum": [
+                              "view",
+                              "axis",
+                              "year"
+                            ]
+                          },
+                          "options": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "observations": {
+                            "type": "string"
+                          },
+                          "results": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "title",
+                          "hypothesis",
+                          "series",
+                          "regions",
+                          "years",
+                          "control",
+                          "options",
+                          "observations",
+                          "results"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "label",
+                    "questions"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "topics"
+            ]
+          }
+        ]
+      },
+      "QuestionId": {
+        "enum": [
+          "Q1",
+          "Q2",
+          "Q3",
+          "Q4",
+          "Q5",
+          "Q6"
+        ]
+      },
+      "Evidence": {
+        "type": "object",
+        "properties": {
+          "dataset_version": {
+            "type": "string"
+          },
+          "area_code": {
+            "type": "string"
+          },
+          "item_code": {
+            "type": "string"
+          },
+          "year": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "year_label": {
+            "type": "string"
+          },
+          "unit": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "source_row": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "CSVの1起点の行番号（見出しを含む）"
+          },
+          "source_url": {
+            "type": "string"
+          },
+          "definition_source": {
+            "type": "string"
+          },
+          "original_source": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "dataset_version",
+          "area_code",
+          "item_code",
+          "year",
+          "year_label",
+          "unit",
+          "source_row",
+          "source_url",
+          "definition_source",
+          "original_source"
+        ]
+      },
+      "Observation": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "raw": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "enum": [
+              "ok",
+              "missing",
+              "not_found",
+              "ambiguous"
+            ]
+          },
+          "evidence": {
+            "$ref": "#/components/schemas/Evidence"
+          }
+        },
+        "required": [
+          "value",
+          "raw",
+          "name",
+          "status",
+          "evidence"
+        ]
+      },
+      "Observations": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Envelope"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "$ref": "#/components/schemas/QuestionId"
+              },
+              "observations": {
+                "type": "array",
+                "items": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Observation"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "evidence_id": {
+                          "type": "string"
+                        },
+                        "region": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "evidence_id",
+                        "region"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "uses": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "conditions": {
+                      "type": "object"
+                    },
+                    "values": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "numerator": {
+                            "type": "string"
+                          },
+                          "denominator": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "numerator",
+                          "denominator"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "conditions",
+                    "values"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "id",
+              "observations",
+              "uses"
+            ]
+          }
+        ]
+      },
+      "Comparison": {
+        "type": "object",
+        "properties": {
+          "comparable": {
+            "type": "boolean"
+          },
+          "verdict": {
+            "type": "string"
+          },
+          "reasons": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string"
+                },
+                "message": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ]
+            }
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string"
+                },
+                "message": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ]
+            }
+          },
+          "difference": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "difference_unit": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "percent_change": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "point_difference": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "duration_years": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "unit": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "numerator": {
+                  "$ref": "#/components/schemas/Observation"
+                },
+                "denominator": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/Observation"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "formula": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "value",
+                "unit",
+                "numerator",
+                "denominator",
+                "formula"
+              ]
+            }
+          },
+          "formulas": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Evidence"
+            }
+          },
+          "axis": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "description": "棒の下限、見える長さ、見える長さの増減率。教材設定。"
+          },
+          "periods": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Comparison"
+            }
+          }
+        },
+        "required": [
+          "comparable",
+          "verdict",
+          "reasons",
+          "warnings",
+          "difference",
+          "difference_unit",
+          "percent_change",
+          "point_difference",
+          "duration_years",
+          "values",
+          "formulas",
+          "evidence",
+          "axis",
+          "periods"
+        ]
+      },
+      "Results": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Envelope"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "$ref": "#/components/schemas/QuestionId"
+              },
+              "variants": {
+                "type": "array",
+                "items": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Envelope"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "$ref": "#/components/schemas/QuestionId"
+                        },
+                        "result": {
+                          "$ref": "#/components/schemas/Comparison"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "result"
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            "required": [
+              "id",
+              "variants"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

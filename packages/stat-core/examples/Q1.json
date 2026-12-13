@@ -1,0 +1,390 @@
+{
+  "schema_version": "1.0",
+  "challenge": {
+    "id": "Q1",
+    "title": "人数と割合①",
+    "prompt": "R01100とR01224の15歳未満人口を、人数と総人口に占める割合で比べよう。"
+  },
+  "choices": {
+    "conclusion": "人数はR01100、割合はR01224が上。分母の総人口が違う。",
+    "explanation": "これは動作確認用の記入例です。実際の子どもの回答ではありません。"
+  },
+  "results": [
+    {
+      "query": {
+        "type": "count",
+        "left": {
+          "area_code": "R01100",
+          "item_code": "A1301",
+          "year": 2020
+        },
+        "right": {
+          "area_code": "R01224",
+          "item_code": "A1301",
+          "year": 2020
+        }
+      },
+      "values": [
+        {
+          "value": 215366,
+          "unit": "人",
+          "numerator": {
+            "value": 215366,
+            "raw": "215366",
+            "name": "15歳未満人口",
+            "status": "ok",
+            "reasons": [],
+            "evidence": {
+              "dataset_version": "SSDSE-A-2026",
+              "kind": "A",
+              "area_code": "R01100",
+              "item_code": "A1301",
+              "year": 2020,
+              "year_label": "年",
+              "unit": "人",
+              "source_row": 4,
+              "source_url": "https://www.nstac.go.jp/files/SSDSE-A-2026.csv",
+              "definition_source": "https://www.nstac.go.jp/files/kaisetsu-A-2026.pdf",
+              "original_source": "総務省統計局「国勢調査報告」"
+            }
+          },
+          "denominator": null,
+          "formula": "A1301 = 215366 人",
+          "comparable": true,
+          "reasons": []
+        },
+        {
+          "value": 13012,
+          "unit": "人",
+          "numerator": {
+            "value": 13012,
+            "raw": "13012",
+            "name": "15歳未満人口",
+            "status": "ok",
+            "reasons": [],
+            "evidence": {
+              "dataset_version": "SSDSE-A-2026",
+              "kind": "A",
+              "area_code": "R01224",
+              "item_code": "A1301",
+              "year": 2020,
+              "year_label": "年",
+              "unit": "人",
+              "source_row": 27,
+              "source_url": "https://www.nstac.go.jp/files/SSDSE-A-2026.csv",
+              "definition_source": "https://www.nstac.go.jp/files/kaisetsu-A-2026.pdf",
+              "original_source": "総務省統計局「国勢調査報告」"
+            }
+          },
+          "denominator": null,
+          "formula": "A1301 = 13012 人",
+          "comparable": true,
+          "reasons": []
+        }
+      ],
+      "difference": -202354,
+      "difference_unit": "人",
+      "percent_change": -93.95819210088871,
+      "point_difference": null,
+      "duration_years": null,
+      "periods": [],
+      "comparable": true,
+      "verdict": "比べられる",
+      "reasons": [],
+      "warnings": [],
+      "formulas": [
+        "A1301 = 215366 人",
+        "A1301 = 13012 人",
+        "13012 − 215366 = -202354 人",
+        "(13012 − 215366) ÷ 215366 × 100 = -93.95819210088871 %"
+      ],
+      "axis": null,
+      "evidence": [
+        {
+          "dataset_version": "SSDSE-A-2026",
+          "kind": "A",
+          "area_code": "R01100",
+          "item_code": "A1301",
+          "year": 2020,
+          "year_label": "年",
+          "unit": "人",
+          "source_row": 4,
+          "source_url": "https://www.nstac.go.jp/files/SSDSE-A-2026.csv",
+          "definition_source": "https://www.nstac.go.jp/files/kaisetsu-A-2026.pdf",
+          "original_source": "総務省統計局「国勢調査報告」"
+        },
+        {
+          "dataset_version": "SSDSE-A-2026",
+          "kind": "A",
+          "area_code": "R01224",
+          "item_code": "A1301",
+          "year": 2020,
+          "year_label": "年",
+          "unit": "人",
+          "source_row": 27,
+          "source_url": "https://www.nstac.go.jp/files/SSDSE-A-2026.csv",
+          "definition_source": "https://www.nstac.go.jp/files/kaisetsu-A-2026.pdf",
+          "original_source": "総務省統計局「国勢調査報告」"
+        }
+      ]
+    },
+    {
+      "query": {
+        "type": "share",
+        "left": {
+          "area_code": "R01100",
+          "item_code": "A1301",
+          "year": 2020,
+          "denominator": {
+            "item_code": "A1101"
+          }
+        },
+        "right": {
+          "area_code": "R01224",
+          "item_code": "A1301",
+          "year": 2020,
+          "denominator": {
+            "item_code": "A1101"
+          }
+        }
+      },
+      "values": [
+        {
+          "value": 10.913476521426272,
+          "unit": "%",
+          "numerator": {
+            "value": 215366,
+            "raw": "215366",
+            "name": "15歳未満人口",
+            "status": "ok",
+            "reasons": [],
+            "evidence": {
+              "dataset_version": "SSDSE-A-2026",
+              "kind": "A",
+              "area_code": "R01100",
+              "item_code": "A1301",
+              "year": 2020,
+              "year_label": "年",
+              "unit": "人",
+              "source_row": 4,
+              "source_url": "https://www.nstac.go.jp/files/SSDSE-A-2026.csv",
+              "definition_source": "https://www.nstac.go.jp/files/kaisetsu-A-2026.pdf",
+              "original_source": "総務省統計局「国勢調査報告」"
+            }
+          },
+          "denominator": {
+            "value": 1973395,
+            "raw": "1973395",
+            "name": "総人口",
+            "status": "ok",
+            "reasons": [],
+            "evidence": {
+              "dataset_version": "SSDSE-A-2026",
+              "kind": "A",
+              "area_code": "R01100",
+              "item_code": "A1101",
+              "year": 2020,
+              "year_label": "年",
+              "unit": "人",
+              "source_row": 4,
+              "source_url": "https://www.nstac.go.jp/files/SSDSE-A-2026.csv",
+              "definition_source": "https://www.nstac.go.jp/files/kaisetsu-A-2026.pdf",
+              "original_source": "総務省統計局「国勢調査報告」"
+            }
+          },
+          "formula": "215366 ÷ 1973395 × 100 = 10.913476521426272 %",
+          "comparable": true,
+          "reasons": []
+        },
+        {
+          "value": 13.28432873915263,
+          "unit": "%",
+          "numerator": {
+            "value": 13012,
+            "raw": "13012",
+            "name": "15歳未満人口",
+            "status": "ok",
+            "reasons": [],
+            "evidence": {
+              "dataset_version": "SSDSE-A-2026",
+              "kind": "A",
+              "area_code": "R01224",
+              "item_code": "A1301",
+              "year": 2020,
+              "year_label": "年",
+              "unit": "人",
+              "source_row": 27,
+              "source_url": "https://www.nstac.go.jp/files/SSDSE-A-2026.csv",
+              "definition_source": "https://www.nstac.go.jp/files/kaisetsu-A-2026.pdf",
+              "original_source": "総務省統計局「国勢調査報告」"
+            }
+          },
+          "denominator": {
+            "value": 97950,
+            "raw": "97950",
+            "name": "総人口",
+            "status": "ok",
+            "reasons": [],
+            "evidence": {
+              "dataset_version": "SSDSE-A-2026",
+              "kind": "A",
+              "area_code": "R01224",
+              "item_code": "A1101",
+              "year": 2020,
+              "year_label": "年",
+              "unit": "人",
+              "source_row": 27,
+              "source_url": "https://www.nstac.go.jp/files/SSDSE-A-2026.csv",
+              "definition_source": "https://www.nstac.go.jp/files/kaisetsu-A-2026.pdf",
+              "original_source": "総務省統計局「国勢調査報告」"
+            }
+          },
+          "formula": "13012 ÷ 97950 × 100 = 13.28432873915263 %",
+          "comparable": true,
+          "reasons": []
+        }
+      ],
+      "difference": 2.370852217726357,
+      "difference_unit": "ポイント",
+      "percent_change": null,
+      "point_difference": 2.370852217726357,
+      "duration_years": null,
+      "periods": [],
+      "comparable": true,
+      "verdict": "比べられる",
+      "reasons": [],
+      "warnings": [],
+      "formulas": [
+        "215366 ÷ 1973395 × 100 = 10.913476521426272 %",
+        "13012 ÷ 97950 × 100 = 13.28432873915263 %",
+        "13.28432873915263 − 10.913476521426272 = 2.370852217726357 ポイント"
+      ],
+      "axis": null,
+      "evidence": [
+        {
+          "dataset_version": "SSDSE-A-2026",
+          "kind": "A",
+          "area_code": "R01100",
+          "item_code": "A1301",
+          "year": 2020,
+          "year_label": "年",
+          "unit": "人",
+          "source_row": 4,
+          "source_url": "https://www.nstac.go.jp/files/SSDSE-A-2026.csv",
+          "definition_source": "https://www.nstac.go.jp/files/kaisetsu-A-2026.pdf",
+          "original_source": "総務省統計局「国勢調査報告」"
+        },
+        {
+          "dataset_version": "SSDSE-A-2026",
+          "kind": "A",
+          "area_code": "R01100",
+          "item_code": "A1101",
+          "year": 2020,
+          "year_label": "年",
+          "unit": "人",
+          "source_row": 4,
+          "source_url": "https://www.nstac.go.jp/files/SSDSE-A-2026.csv",
+          "definition_source": "https://www.nstac.go.jp/files/kaisetsu-A-2026.pdf",
+          "original_source": "総務省統計局「国勢調査報告」"
+        },
+        {
+          "dataset_version": "SSDSE-A-2026",
+          "kind": "A",
+          "area_code": "R01224",
+          "item_code": "A1301",
+          "year": 2020,
+          "year_label": "年",
+          "unit": "人",
+          "source_row": 27,
+          "source_url": "https://www.nstac.go.jp/files/SSDSE-A-2026.csv",
+          "definition_source": "https://www.nstac.go.jp/files/kaisetsu-A-2026.pdf",
+          "original_source": "総務省統計局「国勢調査報告」"
+        },
+        {
+          "dataset_version": "SSDSE-A-2026",
+          "kind": "A",
+          "area_code": "R01224",
+          "item_code": "A1101",
+          "year": 2020,
+          "year_label": "年",
+          "unit": "人",
+          "source_row": 27,
+          "source_url": "https://www.nstac.go.jp/files/SSDSE-A-2026.csv",
+          "definition_source": "https://www.nstac.go.jp/files/kaisetsu-A-2026.pdf",
+          "original_source": "総務省統計局「国勢調査報告」"
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "dataset_version": "SSDSE-A-2026",
+      "kind": "A",
+      "area_code": "R01100",
+      "item_code": "A1301",
+      "year": 2020,
+      "year_label": "年",
+      "unit": "人",
+      "source_row": 4,
+      "source_url": "https://www.nstac.go.jp/files/SSDSE-A-2026.csv",
+      "definition_source": "https://www.nstac.go.jp/files/kaisetsu-A-2026.pdf",
+      "original_source": "総務省統計局「国勢調査報告」"
+    },
+    {
+      "dataset_version": "SSDSE-A-2026",
+      "kind": "A",
+      "area_code": "R01224",
+      "item_code": "A1301",
+      "year": 2020,
+      "year_label": "年",
+      "unit": "人",
+      "source_row": 27,
+      "source_url": "https://www.nstac.go.jp/files/SSDSE-A-2026.csv",
+      "definition_source": "https://www.nstac.go.jp/files/kaisetsu-A-2026.pdf",
+      "original_source": "総務省統計局「国勢調査報告」"
+    },
+    {
+      "dataset_version": "SSDSE-A-2026",
+      "kind": "A",
+      "area_code": "R01100",
+      "item_code": "A1101",
+      "year": 2020,
+      "year_label": "年",
+      "unit": "人",
+      "source_row": 4,
+      "source_url": "https://www.nstac.go.jp/files/SSDSE-A-2026.csv",
+      "definition_source": "https://www.nstac.go.jp/files/kaisetsu-A-2026.pdf",
+      "original_source": "総務省統計局「国勢調査報告」"
+    },
+    {
+      "dataset_version": "SSDSE-A-2026",
+      "kind": "A",
+      "area_code": "R01224",
+      "item_code": "A1101",
+      "year": 2020,
+      "year_label": "年",
+      "unit": "人",
+      "source_row": 27,
+      "source_url": "https://www.nstac.go.jp/files/SSDSE-A-2026.csv",
+      "definition_source": "https://www.nstac.go.jp/files/kaisetsu-A-2026.pdf",
+      "original_source": "総務省統計局「国勢調査報告」"
+    }
+  ],
+  "years": [
+    2020
+  ],
+  "formulas": [
+    "A1301 = 215366 人",
+    "A1301 = 13012 人",
+    "13012 − 215366 = -202354 人",
+    "(13012 − 215366) ÷ 215366 × 100 = -93.95819210088871 %",
+    "215366 ÷ 1973395 × 100 = 10.913476521426272 %",
+    "13012 ÷ 97950 × 100 = 13.28432873915263 %",
+    "13.28432873915263 − 10.913476521426272 = 2.370852217726357 ポイント"
+  ],
+  "sources": [
+    "出典：独立行政法人統計センター SSDSE-A-2026（https://www.nstac.go.jp/files/SSDSE-A-2026.csv）。元統計：総務省統計局「国勢調査報告」。解説：https://www.nstac.go.jp/files/kaisetsu-A-2026.pdf"
+  ],
+  "processing": "SSDSEをもとに「まちのデータ探偵」が割合・差・増減率・軸の見える長さを計算して加工。統計センターの公式教材ではありません。",
+  "official": false
+}

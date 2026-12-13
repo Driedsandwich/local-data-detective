@@ -1,0 +1,322 @@
+{
+  "browser": "Chromium 159.0.8154.6",
+  "mount_path": "/local-data-detective/",
+  "screenshots": [
+    "1440-01-initial.png",
+    "1440-02-share.png",
+    "1440-03-card.png",
+    "1440-04-axis.png",
+    "1440-05-year-original.png",
+    "1440-06-year-aligned.png",
+    "390-01-initial.png",
+    "390-02-share.png",
+    "390-03-card.png",
+    "390-04-axis.png",
+    "390-05-year-original.png",
+    "390-06-year-aligned.png"
+  ],
+  "overflow_390_px": 0,
+  "minimum_measured_control_height_px": 44,
+  "states": [
+    {
+      "state": "01-initial",
+      "viewport_width": 1440,
+      "viewport_height": 1050,
+      "document_width": 1440,
+      "body_width": 1440,
+      "overflow_px": 0,
+      "smallest_control_px": 44,
+      "japanese_text_width_px": 54
+    },
+    {
+      "state": "02-share",
+      "viewport_width": 1440,
+      "viewport_height": 1050,
+      "document_width": 1440,
+      "body_width": 1440,
+      "overflow_px": 0,
+      "smallest_control_px": 44,
+      "japanese_text_width_px": 54
+    },
+    {
+      "state": "observations",
+      "viewport_width": 1440,
+      "viewport_height": 1050,
+      "document_width": 1440,
+      "body_width": 1440,
+      "overflow_px": 0,
+      "smallest_control_px": 44,
+      "japanese_text_width_px": 54
+    },
+    {
+      "state": "03-card",
+      "viewport_width": 1440,
+      "viewport_height": 1050,
+      "document_width": 1440,
+      "body_width": 1440,
+      "overflow_px": 0,
+      "smallest_control_px": 44,
+      "japanese_text_width_px": 54
+    },
+    {
+      "state": "Q2-count",
+      "viewport_width": 1440,
+      "viewport_height": 1050,
+      "document_width": 1440,
+      "body_width": 1440,
+      "overflow_px": 0,
+      "smallest_control_px": 44,
+      "japanese_text_width_px": 54
+    },
+    {
+      "state": "Q2-share",
+      "viewport_width": 1440,
+      "viewport_height": 1050,
+      "document_width": 1440,
+      "body_width": 1440,
+      "overflow_px": 0,
+      "smallest_control_px": 44,
+      "japanese_text_width_px": 54
+    },
+    {
+      "state": "Q3-zero",
+      "viewport_width": 1440,
+      "viewport_height": 1050,
+      "document_width": 1440,
+      "body_width": 1440,
+      "overflow_px": 0,
+      "smallest_control_px": 44,
+      "japanese_text_width_px": 54
+    },
+    {
+      "state": "04-axis",
+      "viewport_width": 1440,
+      "viewport_height": 1050,
+      "document_width": 1440,
+      "body_width": 1440,
+      "overflow_px": 0,
+      "smallest_control_px": 44,
+      "japanese_text_width_px": 54
+    },
+    {
+      "state": "Q4-zero",
+      "viewport_width": 1440,
+      "viewport_height": 1050,
+      "document_width": 1440,
+      "body_width": 1440,
+      "overflow_px": 0,
+      "smallest_control_px": 44,
+      "japanese_text_width_px": 54
+    },
+    {
+      "state": "Q4-cropped",
+      "viewport_width": 1440,
+      "viewport_height": 1050,
+      "document_width": 1440,
+      "body_width": 1440,
+      "overflow_px": 0,
+      "smallest_control_px": 44,
+      "japanese_text_width_px": 54
+    },
+    {
+      "state": "05-year-original",
+      "viewport_width": 1440,
+      "viewport_height": 1050,
+      "document_width": 1440,
+      "body_width": 1440,
+      "overflow_px": 0,
+      "smallest_control_px": 44,
+      "japanese_text_width_px": 54
+    },
+    {
+      "state": "06-year-aligned",
+      "viewport_width": 1440,
+      "viewport_height": 1050,
+      "document_width": 1440,
+      "body_width": 1440,
+      "overflow_px": 0,
+      "smallest_control_px": 44,
+      "japanese_text_width_px": 54
+    },
+    {
+      "state": "Q6-original",
+      "viewport_width": 1440,
+      "viewport_height": 1050,
+      "document_width": 1440,
+      "body_width": 1440,
+      "overflow_px": 0,
+      "smallest_control_px": 44,
+      "japanese_text_width_px": 54
+    },
+    {
+      "state": "Q6-aligned",
+      "viewport_width": 1440,
+      "viewport_height": 1050,
+      "document_width": 1440,
+      "body_width": 1440,
+      "overflow_px": 0,
+      "smallest_control_px": 44,
+      "japanese_text_width_px": 54
+    },
+    {
+      "state": "01-initial",
+      "viewport_width": 390,
+      "viewport_height": 920,
+      "document_width": 390,
+      "body_width": 390,
+      "overflow_px": 0,
+      "smallest_control_px": 44,
+      "japanese_text_width_px": 54
+    },
+    {
+      "state": "02-share",
+      "viewport_width": 390,
+      "viewport_height": 920,
+      "document_width": 390,
+      "body_width": 390,
+      "overflow_px": 0,
+      "smallest_control_px": 44,
+      "japanese_text_width_px": 54
+    },
+    {
+      "state": "observations",
+      "viewport_width": 390,
+      "viewport_height": 920,
+      "document_width": 390,
+      "body_width": 390,
+      "overflow_px": 0,
+      "smallest_control_px": 44,
+      "japanese_text_width_px": 54
+    },
+    {
+      "state": "03-card",
+      "viewport_width": 390,
+      "viewport_height": 920,
+      "document_width": 390,
+      "body_width": 390,
+      "overflow_px": 0,
+      "smallest_control_px": 44,
+      "japanese_text_width_px": 54
+    },
+    {
+      "state": "Q2-count",
+      "viewport_width": 390,
+      "viewport_height": 920,
+      "document_width": 390,
+      "body_width": 390,
+      "overflow_px": 0,
+      "smallest_control_px": 44,
+      "japanese_text_width_px": 54
+    },
+    {
+      "state": "Q2-share",
+      "viewport_width": 390,
+      "viewport_height": 920,
+      "document_width": 390,
+      "body_width": 390,
+      "overflow_px": 0,
+      "smallest_control_px": 44,
+      "japanese_text_width_px": 54
+    },
+    {
+      "state": "Q3-zero",
+      "viewport_width": 390,
+      "viewport_height": 920,
+      "document_width": 390,
+      "body_width": 390,
+      "overflow_px": 0,
+      "smallest_control_px": 44,
+      "japanese_text_width_px": 54
+    },
+    {
+      "state": "04-axis",
+      "viewport_width": 390,
+      "viewport_height": 920,
+      "document_width": 390,
+      "body_width": 390,
+      "overflow_px": 0,
+      "smallest_control_px": 44,
+      "japanese_text_width_px": 54
+    },
+    {
+      "state": "Q4-zero",
+      "viewport_width": 390,
+      "viewport_height": 920,
+      "document_width": 390,
+      "body_width": 390,
+      "overflow_px": 0,
+      "smallest_control_px": 44,
+      "japanese_text_width_px": 54
+    },
+    {
+      "state": "Q4-cropped",
+      "viewport_width": 390,
+      "viewport_height": 920,
+      "document_width": 390,
+      "body_width": 390,
+      "overflow_px": 0,
+      "smallest_control_px": 44,
+      "japanese_text_width_px": 54
+    },
+    {
+      "state": "05-year-original",
+      "viewport_width": 390,
+      "viewport_height": 920,
+      "document_width": 390,
+      "body_width": 390,
+      "overflow_px": 0,
+      "smallest_control_px": 44,
+      "japanese_text_width_px": 54
+    },
+    {
+      "state": "06-year-aligned",
+      "viewport_width": 390,
+      "viewport_height": 920,
+      "document_width": 390,
+      "body_width": 390,
+      "overflow_px": 0,
+      "smallest_control_px": 44,
+      "japanese_text_width_px": 54
+    },
+    {
+      "state": "Q6-original",
+      "viewport_width": 390,
+      "viewport_height": 920,
+      "document_width": 390,
+      "body_width": 390,
+      "overflow_px": 0,
+      "smallest_control_px": 44,
+      "japanese_text_width_px": 54
+    },
+    {
+      "state": "Q6-aligned",
+      "viewport_width": 390,
+      "viewport_height": 920,
+      "document_width": 390,
+      "body_width": 390,
+      "overflow_px": 0,
+      "smallest_control_px": 44,
+      "japanese_text_width_px": 54
+    }
+  ],
+  "downloads": [
+    {
+      "width": 1440,
+      "filename": "data-detective-Q1-card.json",
+      "matched_api": true
+    },
+    {
+      "width": 390,
+      "filename": "data-detective-Q1-card.json",
+      "matched_api": true
+    }
+  ],
+  "external_requests": [],
+  "page_errors": [],
+  "non_get_requests": [],
+  "runtime_json_requests": [
+    "GET /local-data-detective/assets/lesson.json"
+  ],
+  "cookie_count": 0,
+  "checked_at": "2026-12-13T00:40:14.532Z"
+}

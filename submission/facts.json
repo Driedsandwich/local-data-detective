@@ -1,0 +1,202 @@
+{
+  "claims": {
+    "tests_total": 92,
+    "tests_passed": 92,
+    "tsc_errors": 0,
+    "site_bytes": 5632960,
+    "api_files": 14,
+    "mcp_tools": 4,
+    "overflow_390_px": 0
+  },
+  "data_version": [
+    {
+      "id": "SSDSE-A-2026",
+      "kind": "A",
+      "url": "https://www.nstac.go.jp/files/SSDSE-A-2026.csv",
+      "retrieved_at": "2026-12-13T00:23:31.001Z",
+      "sha256_prefix": "471ad23bd8f9"
+    },
+    {
+      "id": "SSDSE-B-2026",
+      "kind": "B",
+      "url": "https://www.nstac.go.jp/files/SSDSE-B-2026.csv",
+      "retrieved_at": "2026-12-13T00:23:31.184Z",
+      "sha256_prefix": "0fdbe5f603bb"
+    }
+  ],
+  "datasets": {
+    "A": {
+      "source_data_rows": 1741,
+      "metadata_rows": 3,
+      "source_rows_including_headers": 1744,
+      "source_columns": 128,
+      "source_statistical_items": 125,
+      "core_supported_items": 6,
+      "used_series": [
+        "A1101",
+        "A1301",
+        "E2501"
+      ],
+      "distributed_rows": 2,
+      "distributed_observations": 5,
+      "source_area_count": 1741,
+      "source_years": [
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+      ]
+    },
+    "B": {
+      "source_data_rows": 564,
+      "metadata_rows": 2,
+      "source_rows_including_headers": 566,
+      "source_columns": 112,
+      "source_statistical_items": 109,
+      "core_supported_items": 6,
+      "used_series": [
+        "A1101",
+        "A1301",
+        "E2501"
+      ],
+      "distributed_rows": 6,
+      "distributed_observations": 10,
+      "source_area_count": 47,
+      "source_years": [
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023
+      ]
+    }
+  },
+  "counts": {
+    "topics": 3,
+    "questions": 6,
+    "comparison_variants": 12,
+    "used_series_unique": 3,
+    "used_series_by_dataset_total": 6,
+    "used_areas_unique": 4,
+    "screenshots": 12,
+    "submission_figures": 2
+  },
+  "scope": {
+    "lesson_areas": [
+      {
+        "code": "R01100",
+        "name": "札幌市"
+      },
+      {
+        "code": "R01224",
+        "name": "千歳市"
+      },
+      {
+        "code": "R13000",
+        "name": "東京都"
+      },
+      {
+        "code": "R01000",
+        "name": "北海道"
+      }
+    ],
+    "years_in_lesson": [
+      2012,
+      2013,
+      2020,
+      2022,
+      2023,
+      2024
+    ],
+    "series_by_question": {
+      "Q1": [
+        "A1301",
+        "A1101"
+      ],
+      "Q2": [
+        "A1301",
+        "A1101"
+      ],
+      "Q3": [
+        "A1101"
+      ],
+      "Q4": [
+        "E2501"
+      ],
+      "Q5": [
+        "E2501",
+        "A1101",
+        "A1301"
+      ],
+      "Q6": [
+        "E2501"
+      ]
+    }
+  },
+  "assumptions": [
+    "構成割合は同じ地域・年の15歳未満人口 ÷ 総人口 × 100。",
+    "人数の増減率は開始値に対する変化。割合どうしの差はポイント。",
+    "見える棒の長さは値から目盛りの下限を引く。下限は教材の設定。",
+    "期間の長さは終了年 − 開始年。期間どうしは等しい長さで比較する。",
+    "欠けは0に置き換えず、年や対象集団が異なる場合は比較を止める。"
+  ],
+  "verification": {
+    "npm_test": {
+      "total": 88,
+      "passed": 88
+    },
+    "raw_source_tests": {
+      "total": 4,
+      "passed": 4
+    },
+    "browser": {
+      "engine": "Chromium 159.0.8154.6",
+      "checked_states": 28,
+      "screenshots": [
+        "1440-01-initial.png",
+        "1440-02-share.png",
+        "1440-03-card.png",
+        "1440-04-axis.png",
+        "1440-05-year-original.png",
+        "1440-06-year-aligned.png",
+        "390-01-initial.png",
+        "390-02-share.png",
+        "390-03-card.png",
+        "390-04-axis.png",
+        "390-05-year-original.png",
+        "390-06-year-aligned.png"
+      ],
+      "min_control_height_px": 44,
+      "external_requests": 0,
+      "download_checks": 2
+    },
+    "mcp_tools": [
+      "list_challenges",
+      "get_observations",
+      "compare_values",
+      "make_evidence_card"
+    ],
+    "processed_bytes": 6787,
+    "site_and_processed_bytes": 5639747,
+    "reproducible_with": [
+      "npm run fetch:data",
+      "npm run verify:data",
+      "npm run build -- --from-raw",
+      "npm test",
+      "npm run test:raw",
+      "npx tsc --noEmit",
+      "npm run screens",
+      "npm run figures",
+      "npm run facts"
+    ]
+  }
+}

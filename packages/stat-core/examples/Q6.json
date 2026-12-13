@@ -1,0 +1,538 @@
+{
+  "schema_version": "1.0",
+  "challenge": {
+    "id": "Q6",
+    "title": "年②",
+    "prompt": "R01000の小学校児童数の2012〜2023年度と2022〜2023年度の減り方を調べよう。何年間の変化？"
+  },
+  "choices": {
+    "conclusion": "2012〜2023年度は11年間、2022〜2023年度は1年間。期間全体の減少率を1年間の減少率として説明できない。",
+    "explanation": "これは動作確認用の記入例です。実際の子どもの回答ではありません。"
+  },
+  "results": [
+    {
+      "query": {
+        "type": "period",
+        "left": {
+          "start": {
+            "area_code": "R01000",
+            "item_code": "E2501",
+            "year": 2012
+          },
+          "end": {
+            "area_code": "R01000",
+            "item_code": "E2501",
+            "year": 2023
+          }
+        },
+        "right": {
+          "start": {
+            "area_code": "R01000",
+            "item_code": "E2501",
+            "year": 2022
+          },
+          "end": {
+            "area_code": "R01000",
+            "item_code": "E2501",
+            "year": 2023
+          }
+        }
+      },
+      "values": [
+        {
+          "value": 265023,
+          "unit": "人",
+          "numerator": {
+            "value": 265023,
+            "raw": "265023",
+            "name": "小学校児童数",
+            "status": "ok",
+            "reasons": [],
+            "evidence": {
+              "dataset_version": "SSDSE-B-2026",
+              "kind": "B",
+              "area_code": "R01000",
+              "item_code": "E2501",
+              "year": 2012,
+              "year_label": "年度",
+              "unit": "人",
+              "source_row": 14,
+              "source_url": "https://www.nstac.go.jp/files/SSDSE-B-2026.csv",
+              "definition_source": "https://www.nstac.go.jp/files/kaisetsu-B-2026.pdf",
+              "original_source": "文部科学省「学校基本調査報告書」"
+            }
+          },
+          "denominator": null,
+          "formula": "E2501 = 265023 人",
+          "comparable": true,
+          "reasons": []
+        },
+        {
+          "value": 221397,
+          "unit": "人",
+          "numerator": {
+            "value": 221397,
+            "raw": "221397",
+            "name": "小学校児童数",
+            "status": "ok",
+            "reasons": [],
+            "evidence": {
+              "dataset_version": "SSDSE-B-2026",
+              "kind": "B",
+              "area_code": "R01000",
+              "item_code": "E2501",
+              "year": 2023,
+              "year_label": "年度",
+              "unit": "人",
+              "source_row": 3,
+              "source_url": "https://www.nstac.go.jp/files/SSDSE-B-2026.csv",
+              "definition_source": "https://www.nstac.go.jp/files/kaisetsu-B-2026.pdf",
+              "original_source": "文部科学省「学校基本調査報告書」"
+            }
+          },
+          "denominator": null,
+          "formula": "E2501 = 221397 人",
+          "comparable": true,
+          "reasons": []
+        },
+        {
+          "value": 227372,
+          "unit": "人",
+          "numerator": {
+            "value": 227372,
+            "raw": "227372",
+            "name": "小学校児童数",
+            "status": "ok",
+            "reasons": [],
+            "evidence": {
+              "dataset_version": "SSDSE-B-2026",
+              "kind": "B",
+              "area_code": "R01000",
+              "item_code": "E2501",
+              "year": 2022,
+              "year_label": "年度",
+              "unit": "人",
+              "source_row": 4,
+              "source_url": "https://www.nstac.go.jp/files/SSDSE-B-2026.csv",
+              "definition_source": "https://www.nstac.go.jp/files/kaisetsu-B-2026.pdf",
+              "original_source": "文部科学省「学校基本調査報告書」"
+            }
+          },
+          "denominator": null,
+          "formula": "E2501 = 227372 人",
+          "comparable": true,
+          "reasons": []
+        },
+        {
+          "value": 221397,
+          "unit": "人",
+          "numerator": {
+            "value": 221397,
+            "raw": "221397",
+            "name": "小学校児童数",
+            "status": "ok",
+            "reasons": [],
+            "evidence": {
+              "dataset_version": "SSDSE-B-2026",
+              "kind": "B",
+              "area_code": "R01000",
+              "item_code": "E2501",
+              "year": 2023,
+              "year_label": "年度",
+              "unit": "人",
+              "source_row": 3,
+              "source_url": "https://www.nstac.go.jp/files/SSDSE-B-2026.csv",
+              "definition_source": "https://www.nstac.go.jp/files/kaisetsu-B-2026.pdf",
+              "original_source": "文部科学省「学校基本調査報告書」"
+            }
+          },
+          "denominator": null,
+          "formula": "E2501 = 221397 人",
+          "comparable": true,
+          "reasons": []
+        }
+      ],
+      "periods": [
+        {
+          "query": {
+            "type": "time",
+            "left": {
+              "area_code": "R01000",
+              "item_code": "E2501",
+              "year": 2012
+            },
+            "right": {
+              "area_code": "R01000",
+              "item_code": "E2501",
+              "year": 2023
+            }
+          },
+          "values": [
+            {
+              "value": 265023,
+              "unit": "人",
+              "numerator": {
+                "value": 265023,
+                "raw": "265023",
+                "name": "小学校児童数",
+                "status": "ok",
+                "reasons": [],
+                "evidence": {
+                  "dataset_version": "SSDSE-B-2026",
+                  "kind": "B",
+                  "area_code": "R01000",
+                  "item_code": "E2501",
+                  "year": 2012,
+                  "year_label": "年度",
+                  "unit": "人",
+                  "source_row": 14,
+                  "source_url": "https://www.nstac.go.jp/files/SSDSE-B-2026.csv",
+                  "definition_source": "https://www.nstac.go.jp/files/kaisetsu-B-2026.pdf",
+                  "original_source": "文部科学省「学校基本調査報告書」"
+                }
+              },
+              "denominator": null,
+              "formula": "E2501 = 265023 人",
+              "comparable": true,
+              "reasons": []
+            },
+            {
+              "value": 221397,
+              "unit": "人",
+              "numerator": {
+                "value": 221397,
+                "raw": "221397",
+                "name": "小学校児童数",
+                "status": "ok",
+                "reasons": [],
+                "evidence": {
+                  "dataset_version": "SSDSE-B-2026",
+                  "kind": "B",
+                  "area_code": "R01000",
+                  "item_code": "E2501",
+                  "year": 2023,
+                  "year_label": "年度",
+                  "unit": "人",
+                  "source_row": 3,
+                  "source_url": "https://www.nstac.go.jp/files/SSDSE-B-2026.csv",
+                  "definition_source": "https://www.nstac.go.jp/files/kaisetsu-B-2026.pdf",
+                  "original_source": "文部科学省「学校基本調査報告書」"
+                }
+              },
+              "denominator": null,
+              "formula": "E2501 = 221397 人",
+              "comparable": true,
+              "reasons": []
+            }
+          ],
+          "difference": -43626,
+          "difference_unit": "人",
+          "percent_change": -16.461212800398457,
+          "point_difference": null,
+          "duration_years": 11,
+          "periods": [],
+          "comparable": true,
+          "verdict": "比べられる",
+          "reasons": [],
+          "warnings": [
+            {
+              "code": "school_scope",
+              "message": "2016年度以降の義務教育学校は小学校と別枠です。小学校児童数の差を、地域の子ども全体の減少とは解釈できません。"
+            }
+          ],
+          "formulas": [
+            "E2501 = 265023 人",
+            "E2501 = 221397 人",
+            "221397 − 265023 = -43626 人",
+            "(221397 − 265023) ÷ 265023 × 100 = -16.461212800398457 %",
+            "2023 − 2012 = 11 年間（両端の差）"
+          ],
+          "axis": null,
+          "evidence": [
+            {
+              "dataset_version": "SSDSE-B-2026",
+              "kind": "B",
+              "area_code": "R01000",
+              "item_code": "E2501",
+              "year": 2012,
+              "year_label": "年度",
+              "unit": "人",
+              "source_row": 14,
+              "source_url": "https://www.nstac.go.jp/files/SSDSE-B-2026.csv",
+              "definition_source": "https://www.nstac.go.jp/files/kaisetsu-B-2026.pdf",
+              "original_source": "文部科学省「学校基本調査報告書」"
+            },
+            {
+              "dataset_version": "SSDSE-B-2026",
+              "kind": "B",
+              "area_code": "R01000",
+              "item_code": "E2501",
+              "year": 2023,
+              "year_label": "年度",
+              "unit": "人",
+              "source_row": 3,
+              "source_url": "https://www.nstac.go.jp/files/SSDSE-B-2026.csv",
+              "definition_source": "https://www.nstac.go.jp/files/kaisetsu-B-2026.pdf",
+              "original_source": "文部科学省「学校基本調査報告書」"
+            }
+          ]
+        },
+        {
+          "query": {
+            "type": "time",
+            "left": {
+              "area_code": "R01000",
+              "item_code": "E2501",
+              "year": 2022
+            },
+            "right": {
+              "area_code": "R01000",
+              "item_code": "E2501",
+              "year": 2023
+            }
+          },
+          "values": [
+            {
+              "value": 227372,
+              "unit": "人",
+              "numerator": {
+                "value": 227372,
+                "raw": "227372",
+                "name": "小学校児童数",
+                "status": "ok",
+                "reasons": [],
+                "evidence": {
+                  "dataset_version": "SSDSE-B-2026",
+                  "kind": "B",
+                  "area_code": "R01000",
+                  "item_code": "E2501",
+                  "year": 2022,
+                  "year_label": "年度",
+                  "unit": "人",
+                  "source_row": 4,
+                  "source_url": "https://www.nstac.go.jp/files/SSDSE-B-2026.csv",
+                  "definition_source": "https://www.nstac.go.jp/files/kaisetsu-B-2026.pdf",
+                  "original_source": "文部科学省「学校基本調査報告書」"
+                }
+              },
+              "denominator": null,
+              "formula": "E2501 = 227372 人",
+              "comparable": true,
+              "reasons": []
+            },
+            {
+              "value": 221397,
+              "unit": "人",
+              "numerator": {
+                "value": 221397,
+                "raw": "221397",
+                "name": "小学校児童数",
+                "status": "ok",
+                "reasons": [],
+                "evidence": {
+                  "dataset_version": "SSDSE-B-2026",
+                  "kind": "B",
+                  "area_code": "R01000",
+                  "item_code": "E2501",
+                  "year": 2023,
+                  "year_label": "年度",
+                  "unit": "人",
+                  "source_row": 3,
+                  "source_url": "https://www.nstac.go.jp/files/SSDSE-B-2026.csv",
+                  "definition_source": "https://www.nstac.go.jp/files/kaisetsu-B-2026.pdf",
+                  "original_source": "文部科学省「学校基本調査報告書」"
+                }
+              },
+              "denominator": null,
+              "formula": "E2501 = 221397 人",
+              "comparable": true,
+              "reasons": []
+            }
+          ],
+          "difference": -5975,
+          "difference_unit": "人",
+          "percent_change": -2.6278521541790547,
+          "point_difference": null,
+          "duration_years": 1,
+          "periods": [],
+          "comparable": true,
+          "verdict": "比べられる",
+          "reasons": [],
+          "warnings": [],
+          "formulas": [
+            "E2501 = 227372 人",
+            "E2501 = 221397 人",
+            "221397 − 227372 = -5975 人",
+            "(221397 − 227372) ÷ 227372 × 100 = -2.6278521541790547 %",
+            "2023 − 2022 = 1 年間（両端の差）"
+          ],
+          "axis": null,
+          "evidence": [
+            {
+              "dataset_version": "SSDSE-B-2026",
+              "kind": "B",
+              "area_code": "R01000",
+              "item_code": "E2501",
+              "year": 2022,
+              "year_label": "年度",
+              "unit": "人",
+              "source_row": 4,
+              "source_url": "https://www.nstac.go.jp/files/SSDSE-B-2026.csv",
+              "definition_source": "https://www.nstac.go.jp/files/kaisetsu-B-2026.pdf",
+              "original_source": "文部科学省「学校基本調査報告書」"
+            },
+            {
+              "dataset_version": "SSDSE-B-2026",
+              "kind": "B",
+              "area_code": "R01000",
+              "item_code": "E2501",
+              "year": 2023,
+              "year_label": "年度",
+              "unit": "人",
+              "source_row": 3,
+              "source_url": "https://www.nstac.go.jp/files/SSDSE-B-2026.csv",
+              "definition_source": "https://www.nstac.go.jp/files/kaisetsu-B-2026.pdf",
+              "original_source": "文部科学省「学校基本調査報告書」"
+            }
+          ]
+        }
+      ],
+      "difference": null,
+      "difference_unit": "人",
+      "percent_change": null,
+      "point_difference": null,
+      "duration_years": null,
+      "comparable": false,
+      "verdict": "比べられない",
+      "reasons": [
+        {
+          "code": "duration_mismatch",
+          "message": "期間の長さが違うため、期間全体の増減を同じ長さの変化として比べられません。"
+        }
+      ],
+      "warnings": [
+        {
+          "code": "school_scope",
+          "message": "2016年度以降の義務教育学校は小学校と別枠です。小学校児童数の差を、地域の子ども全体の減少とは解釈できません。"
+        }
+      ],
+      "formulas": [
+        "E2501 = 265023 人",
+        "E2501 = 221397 人",
+        "221397 − 265023 = -43626 人",
+        "(221397 − 265023) ÷ 265023 × 100 = -16.461212800398457 %",
+        "2023 − 2012 = 11 年間（両端の差）",
+        "E2501 = 227372 人",
+        "E2501 = 221397 人",
+        "221397 − 227372 = -5975 人",
+        "(221397 − 227372) ÷ 227372 × 100 = -2.6278521541790547 %",
+        "2023 − 2022 = 1 年間（両端の差）"
+      ],
+      "axis": null,
+      "evidence": [
+        {
+          "dataset_version": "SSDSE-B-2026",
+          "kind": "B",
+          "area_code": "R01000",
+          "item_code": "E2501",
+          "year": 2012,
+          "year_label": "年度",
+          "unit": "人",
+          "source_row": 14,
+          "source_url": "https://www.nstac.go.jp/files/SSDSE-B-2026.csv",
+          "definition_source": "https://www.nstac.go.jp/files/kaisetsu-B-2026.pdf",
+          "original_source": "文部科学省「学校基本調査報告書」"
+        },
+        {
+          "dataset_version": "SSDSE-B-2026",
+          "kind": "B",
+          "area_code": "R01000",
+          "item_code": "E2501",
+          "year": 2023,
+          "year_label": "年度",
+          "unit": "人",
+          "source_row": 3,
+          "source_url": "https://www.nstac.go.jp/files/SSDSE-B-2026.csv",
+          "definition_source": "https://www.nstac.go.jp/files/kaisetsu-B-2026.pdf",
+          "original_source": "文部科学省「学校基本調査報告書」"
+        },
+        {
+          "dataset_version": "SSDSE-B-2026",
+          "kind": "B",
+          "area_code": "R01000",
+          "item_code": "E2501",
+          "year": 2022,
+          "year_label": "年度",
+          "unit": "人",
+          "source_row": 4,
+          "source_url": "https://www.nstac.go.jp/files/SSDSE-B-2026.csv",
+          "definition_source": "https://www.nstac.go.jp/files/kaisetsu-B-2026.pdf",
+          "original_source": "文部科学省「学校基本調査報告書」"
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "dataset_version": "SSDSE-B-2026",
+      "kind": "B",
+      "area_code": "R01000",
+      "item_code": "E2501",
+      "year": 2012,
+      "year_label": "年度",
+      "unit": "人",
+      "source_row": 14,
+      "source_url": "https://www.nstac.go.jp/files/SSDSE-B-2026.csv",
+      "definition_source": "https://www.nstac.go.jp/files/kaisetsu-B-2026.pdf",
+      "original_source": "文部科学省「学校基本調査報告書」"
+    },
+    {
+      "dataset_version": "SSDSE-B-2026",
+      "kind": "B",
+      "area_code": "R01000",
+      "item_code": "E2501",
+      "year": 2023,
+      "year_label": "年度",
+      "unit": "人",
+      "source_row": 3,
+      "source_url": "https://www.nstac.go.jp/files/SSDSE-B-2026.csv",
+      "definition_source": "https://www.nstac.go.jp/files/kaisetsu-B-2026.pdf",
+      "original_source": "文部科学省「学校基本調査報告書」"
+    },
+    {
+      "dataset_version": "SSDSE-B-2026",
+      "kind": "B",
+      "area_code": "R01000",
+      "item_code": "E2501",
+      "year": 2022,
+      "year_label": "年度",
+      "unit": "人",
+      "source_row": 4,
+      "source_url": "https://www.nstac.go.jp/files/SSDSE-B-2026.csv",
+      "definition_source": "https://www.nstac.go.jp/files/kaisetsu-B-2026.pdf",
+      "original_source": "文部科学省「学校基本調査報告書」"
+    }
+  ],
+  "years": [
+    2012,
+    2022,
+    2023
+  ],
+  "formulas": [
+    "E2501 = 265023 人",
+    "E2501 = 221397 人",
+    "221397 − 265023 = -43626 人",
+    "(221397 − 265023) ÷ 265023 × 100 = -16.461212800398457 %",
+    "2023 − 2012 = 11 年間（両端の差）",
+    "E2501 = 227372 人",
+    "E2501 = 221397 人",
+    "221397 − 227372 = -5975 人",
+    "(221397 − 227372) ÷ 227372 × 100 = -2.6278521541790547 %",
+    "2023 − 2022 = 1 年間（両端の差）"
+  ],
+  "sources": [
+    "出典：独立行政法人統計センター SSDSE-B-2026（https://www.nstac.go.jp/files/SSDSE-B-2026.csv）。元統計：文部科学省「学校基本調査報告書」。解説：https://www.nstac.go.jp/files/kaisetsu-B-2026.pdf"
+  ],
+  "processing": "SSDSEをもとに「まちのデータ探偵」が割合・差・増減率・軸の見える長さを計算して加工。統計センターの公式教材ではありません。",
+  "official": false
+}

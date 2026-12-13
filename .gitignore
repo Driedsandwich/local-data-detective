@@ -1,0 +1,11 @@
+node_modules/
+.npm-cache/
+.playwright/
+.working/
+packages/stat-core/data/SSDSE-*.csv
+packages/stat-core/data/kaisetsu-*.pdf
+packages/stat-core/data/retrieval.json
+packages/stat-core/data/*.incoming
+
+.npmrc
+packages/stat-core/test-results.json
