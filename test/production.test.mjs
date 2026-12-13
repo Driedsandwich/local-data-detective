@@ -138,6 +138,19 @@ it('Q6の作図幅が300px前後でも値の幅に応じて上下にずらす', 
   expect(barChart(model, 600, 330, { measureValue })).not.toContain('stroke-dasharray');
 });
 
+it('Q6の2023年度の値が狭いSVGの右端に収まる', () => {
+  const run = engine.compare(snapshot, 'Q6', { year: 'aligned' });
+  const model = chartOptions('Q6', run, engine.questions.Q6);
+  const measureValue = () => 52;
+  for (const width of [178, 202]) {
+    const svg = barChart(model, width, 280, { measureValue });
+    const label = svg.match(/class="value" x="([^"]+)"[^>]*>22\.14万<\/text>/);
+    expect(label).not.toBeNull();
+    const right = Number(label[1]) + measureValue() / 2;
+    expect(right).toBeLessThanOrEqual(width);
+  }
+});
+
 it('共通の問いと選択肢をAPIと調査カードのJSON・Markdownに出す', () => {
   const catalog = read(`${path}/challenges.json`);
   const q5 = catalog.topics.flatMap(topic => topic.questions).find(question => question.id === 'Q5');

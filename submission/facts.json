@@ -1,9 +1,9 @@
 {
   "claims": {
-    "tests_total": 96,
-    "tests_passed": 96,
+    "tests_total": 97,
+    "tests_passed": 97,
     "tsc_errors": 0,
-    "site_bytes": 5638762,
+    "site_bytes": 5639081,
     "api_files": 14,
     "mcp_tools": 4,
     "overflow_390_px": 0
@@ -156,8 +156,8 @@
   ],
   "verification": {
     "npm_test": {
-      "total": 92,
-      "passed": 92
+      "total": 93,
+      "passed": 93
     },
     "raw_source_tests": {
       "total": 4,
@@ -165,7 +165,7 @@
     },
     "browser": {
       "engine": "Chromium 143.0.7499.4",
-      "checked_at": "2026-12-13T04:14:42.281Z",
+      "checked_at": "2026-12-13T04:31:30.873Z",
       "capture_mode": "測定のみ",
       "checked_states": 38,
       "screenshots": [],
@@ -174,12 +174,16 @@
       "download_checks": 2,
       "cross_browser_390": {
         "webkit": {
-          "status": "起動できず",
-          "reason": "ブラウザを実行できない"
+          "status": "測定済み",
+          "version": "26.0",
+          "overflow_390_px": 0,
+          "checked_states": 12
         },
         "firefox": {
-          "status": "起動できず",
-          "reason": "起動が時間切れ"
+          "status": "測定済み",
+          "version": "144.0.2",
+          "overflow_390_px": 0,
+          "checked_states": 12
         }
       }
     },
@@ -190,7 +194,7 @@
       "make_evidence_card"
     ],
     "processed_bytes": 6787,
-    "site_and_processed_bytes": 5645549,
+    "site_and_processed_bytes": 5645868,
     "reproducible_with": [
       "npm run fetch:data",
       "npm run verify:data",

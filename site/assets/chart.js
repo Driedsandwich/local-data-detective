@@ -23,7 +23,13 @@ export function barChart({ bars, lower = 0, upper, unit, title }, width, height,
   const labels = bars.map(({ value }) => unit === '%' ? withUnit(value, unit)
     : small && bars.length > 2 ? compact(value) : number(value));
   const widths = measureValue ? labels.map(label => measureValue(label, valueSize)) : [];
-  const stagger = widths.some((width, i) => i > 0 && (widths[i - 1] + width) / 2 + 4 > stepX);
+  const barCenters = bars.map((_, index) => left + stepX * (index + .5));
+  const valueCenters = barCenters.map((x, index) => {
+    const inset = (widths[index] ?? 0) / 2 + 2;
+    return Math.min(width - inset, Math.max(inset, x));
+  });
+  const stagger = widths.some((width, i) => i > 0 &&
+    (widths[i - 1] + width) / 2 + 4 > valueCenters[i] - valueCenters[i - 1]);
   const firstLabel = 20;
   const labelGap = valueSize + 14;
   const top = stagger ? firstLabel + labelGap + 16 : 40;
@@ -38,16 +44,17 @@ export function barChart({ bars, lower = 0, upper, unit, title }, width, height,
       <text class="tick" x="${left - 7}" y="${y + 4}" text-anchor="end" font-size="${textSize}">${xml(label)}</text>`;
   }).join('');
   const shapes = bars.map(({ label, length }, index) => {
-    const x = left + stepX * (index + .5);
+    const x = barCenters[index];
+    const valueX = valueCenters[index];
     const shortLabel = small ? label.replace(/^(\d{4})年(度)?$/, '$1') : label;
     const y = length == null ? bottom : scaleY(lower + length);
     const labelY = stagger ? firstLabel + (index % 2) * labelGap : y - 7;
     const leader = stagger && length != null
-      ? `<path d="M${x} ${labelY + 3}V${y}" stroke="#66877d" stroke-dasharray="2 3"/>`
+      ? `<path d="M${valueX} ${labelY + 3}L${x} ${y}" stroke="#66877d" stroke-dasharray="2 3"/>`
       : '';
     return `${length == null ? '' : `<rect x="${x - barWidth / 2}" y="${y}" width="${barWidth}" height="${bottom - y}" rx="2"
       fill="#176b5b"/>`}${leader}
-      <text class="value" x="${x}" y="${labelY}" text-anchor="middle" font-size="${valueSize}">${xml(labels[index])}</text>
+      <text class="value" x="${valueX}" y="${labelY}" text-anchor="middle" font-size="${valueSize}">${xml(labels[index])}</text>
       <text x="${x}" y="${bottom + 20}" text-anchor="middle" font-size="${textSize}">${xml(shortLabel)}</text>`;
   }).join('');
   const breakMark = lower > 0

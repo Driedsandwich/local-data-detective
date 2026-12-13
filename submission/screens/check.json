@@ -1037,15 +1037,651 @@
     "GET /local-data-detective/assets/lesson.json"
   ],
   "cookie_count": 0,
-  "checked_at": "2026-12-13T04:14:42.281Z",
+  "checked_at": "2026-12-13T04:31:30.873Z",
   "cross_browser": {
     "webkit": {
-      "status": "起動できず",
-      "reason": "ブラウザを実行できない"
+      "status": "測定済み",
+      "version": "26.0",
+      "overflow_390_px": 0,
+      "states": [
+        {
+          "problem": "札幌と千歳の子ども",
+          "option": "人数",
+          "viewport_width": 390,
+          "viewport_height": 900,
+          "document_width": 390,
+          "body_width": 390,
+          "overflow_px": 0,
+          "smallest_control_px": 44,
+          "japanese_text_width_px": 53.99967956542969,
+          "plot_width_px": 202,
+          "bar_widths_px": [
+            65,
+            65
+          ],
+          "svg_text_clipped_count": 0,
+          "svg_value_label_overlaps": 0,
+          "finding_frame": {
+            "scroll_y_px": 0,
+            "finding_top_px": 735,
+            "finding_bottom_px": 775,
+            "next_action_top_px": 783,
+            "next_action_bottom_px": 827,
+            "both_visible": true
+          }
+        },
+        {
+          "problem": "札幌と千歳の子ども",
+          "option": "割合",
+          "viewport_width": 390,
+          "viewport_height": 900,
+          "document_width": 390,
+          "body_width": 390,
+          "overflow_px": 0,
+          "smallest_control_px": 44,
+          "japanese_text_width_px": 53.99967956542969,
+          "plot_width_px": 202,
+          "bar_widths_px": [
+            65,
+            65
+          ],
+          "svg_text_clipped_count": 0,
+          "svg_value_label_overlaps": 0,
+          "finding_frame": {
+            "scroll_y_px": 0,
+            "finding_top_px": 763,
+            "finding_bottom_px": 827,
+            "next_action_top_px": 835,
+            "next_action_bottom_px": 879,
+            "both_visible": true
+          }
+        },
+        {
+          "problem": "東京の子どもの変化",
+          "option": "人数",
+          "viewport_width": 390,
+          "viewport_height": 900,
+          "document_width": 390,
+          "body_width": 390,
+          "overflow_px": 0,
+          "smallest_control_px": 44,
+          "japanese_text_width_px": 53.99967956542969,
+          "plot_width_px": 202,
+          "bar_widths_px": [
+            65,
+            65
+          ],
+          "svg_text_clipped_count": 0,
+          "svg_value_label_overlaps": 0,
+          "finding_frame": {
+            "scroll_y_px": 0,
+            "finding_top_px": 767,
+            "finding_bottom_px": 807,
+            "next_action_top_px": 815,
+            "next_action_bottom_px": 859,
+            "both_visible": true
+          }
+        },
+        {
+          "problem": "東京の子どもの変化",
+          "option": "割合",
+          "viewport_width": 390,
+          "viewport_height": 900,
+          "document_width": 390,
+          "body_width": 390,
+          "overflow_px": 0,
+          "smallest_control_px": 44,
+          "japanese_text_width_px": 53.99967956542969,
+          "plot_width_px": 202,
+          "bar_widths_px": [
+            65,
+            65
+          ],
+          "svg_text_clipped_count": 0,
+          "svg_value_label_overlaps": 0,
+          "finding_frame": {
+            "scroll_y_px": 45,
+            "finding_top_px": 760,
+            "finding_bottom_px": 848,
+            "next_action_top_px": 856,
+            "next_action_bottom_px": 900,
+            "both_visible": true
+          }
+        },
+        {
+          "problem": "北海道の人口",
+          "option": "0人から",
+          "viewport_width": 390,
+          "viewport_height": 900,
+          "document_width": 390,
+          "body_width": 390,
+          "overflow_px": 0,
+          "smallest_control_px": 44,
+          "japanese_text_width_px": 53.99967956542969,
+          "plot_width_px": 202,
+          "bar_widths_px": [
+            65,
+            65
+          ],
+          "svg_text_clipped_count": 0,
+          "svg_value_label_overlaps": 0,
+          "finding_frame": {
+            "scroll_y_px": 0,
+            "finding_top_px": 781,
+            "finding_bottom_px": 845,
+            "next_action_top_px": 853,
+            "next_action_bottom_px": 897,
+            "both_visible": true
+          }
+        },
+        {
+          "problem": "北海道の人口",
+          "option": "500万人から",
+          "viewport_width": 390,
+          "viewport_height": 900,
+          "document_width": 390,
+          "body_width": 390,
+          "overflow_px": 0,
+          "smallest_control_px": 44,
+          "japanese_text_width_px": 53.99967956542969,
+          "plot_width_px": 202,
+          "bar_widths_px": [
+            65,
+            65
+          ],
+          "svg_text_clipped_count": 0,
+          "svg_value_label_overlaps": 0,
+          "finding_frame": {
+            "scroll_y_px": 0,
+            "finding_top_px": 781,
+            "finding_bottom_px": 845,
+            "next_action_top_px": 853,
+            "next_action_bottom_px": 897,
+            "both_visible": true
+          }
+        },
+        {
+          "problem": "北海道の小学生",
+          "option": "0人から",
+          "viewport_width": 390,
+          "viewport_height": 900,
+          "document_width": 390,
+          "body_width": 390,
+          "overflow_px": 0,
+          "smallest_control_px": 44,
+          "japanese_text_width_px": 53.99967956542969,
+          "plot_width_px": 202,
+          "bar_widths_px": [
+            65,
+            65
+          ],
+          "svg_text_clipped_count": 0,
+          "svg_value_label_overlaps": 0,
+          "finding_frame": {
+            "scroll_y_px": 0,
+            "finding_top_px": 781,
+            "finding_bottom_px": 845,
+            "next_action_top_px": 853,
+            "next_action_bottom_px": 897,
+            "both_visible": true
+          }
+        },
+        {
+          "problem": "北海道の小学生",
+          "option": "20万人から",
+          "viewport_width": 390,
+          "viewport_height": 900,
+          "document_width": 390,
+          "body_width": 390,
+          "overflow_px": 0,
+          "smallest_control_px": 44,
+          "japanese_text_width_px": 53.99967956542969,
+          "plot_width_px": 202,
+          "bar_widths_px": [
+            65,
+            65
+          ],
+          "svg_text_clipped_count": 0,
+          "svg_value_label_overlaps": 0,
+          "finding_frame": {
+            "scroll_y_px": 0,
+            "finding_top_px": 781,
+            "finding_bottom_px": 845,
+            "next_action_top_px": 853,
+            "next_action_bottom_px": 897,
+            "both_visible": true
+          }
+        },
+        {
+          "problem": "札幌の児童数と人口",
+          "option": "児童数を使う",
+          "viewport_width": 390,
+          "viewport_height": 900,
+          "document_width": 390,
+          "body_width": 390,
+          "overflow_px": 0,
+          "smallest_control_px": 44,
+          "japanese_text_width_px": 53.99967956542969,
+          "plot_width_px": 202,
+          "bar_widths_px": [
+            65,
+            65
+          ],
+          "svg_text_clipped_count": 0,
+          "svg_value_label_overlaps": 0,
+          "finding_frame": {
+            "scroll_y_px": 95,
+            "finding_top_px": 688,
+            "finding_bottom_px": 848,
+            "next_action_top_px": 856,
+            "next_action_bottom_px": 900,
+            "both_visible": true
+          }
+        },
+        {
+          "problem": "札幌の児童数と人口",
+          "option": "同じ年の15歳未満",
+          "viewport_width": 390,
+          "viewport_height": 900,
+          "document_width": 390,
+          "body_width": 390,
+          "overflow_px": 0,
+          "smallest_control_px": 44,
+          "japanese_text_width_px": 53.99967956542969,
+          "plot_width_px": 202,
+          "bar_widths_px": [
+            65,
+            65
+          ],
+          "svg_text_clipped_count": 0,
+          "svg_value_label_overlaps": 0,
+          "finding_frame": {
+            "scroll_y_px": 0,
+            "finding_top_px": 761,
+            "finding_bottom_px": 825,
+            "next_action_top_px": 833,
+            "next_action_bottom_px": 877,
+            "both_visible": true
+          }
+        },
+        {
+          "problem": "北海道の児童数の期間",
+          "option": "11年間と1年間",
+          "viewport_width": 390,
+          "viewport_height": 900,
+          "document_width": 390,
+          "body_width": 390,
+          "overflow_px": 0,
+          "smallest_control_px": 44,
+          "japanese_text_width_px": 53.99967956542969,
+          "plot_width_px": 202,
+          "bar_widths_px": [
+            34,
+            34,
+            34
+          ],
+          "svg_text_clipped_count": 0,
+          "svg_value_label_overlaps": 0,
+          "finding_frame": {
+            "scroll_y_px": 215,
+            "finding_top_px": 592,
+            "finding_bottom_px": 848,
+            "next_action_top_px": 856,
+            "next_action_bottom_px": 900,
+            "both_visible": true
+          }
+        },
+        {
+          "problem": "北海道の児童数の期間",
+          "option": "1年間どうし",
+          "viewport_width": 390,
+          "viewport_height": 900,
+          "document_width": 390,
+          "body_width": 390,
+          "overflow_px": 0,
+          "smallest_control_px": 44,
+          "japanese_text_width_px": 53.99967956542969,
+          "plot_width_px": 202,
+          "bar_widths_px": [
+            26,
+            26,
+            26,
+            26
+          ],
+          "svg_text_clipped_count": 0,
+          "svg_value_label_overlaps": 0,
+          "finding_frame": {
+            "scroll_y_px": 95,
+            "finding_top_px": 712,
+            "finding_bottom_px": 848,
+            "next_action_top_px": 856,
+            "next_action_bottom_px": 900,
+            "both_visible": true
+          }
+        }
+      ]
     },
     "firefox": {
-      "status": "起動できず",
-      "reason": "起動が時間切れ"
+      "status": "測定済み",
+      "version": "144.0.2",
+      "overflow_390_px": 0,
+      "states": [
+        {
+          "problem": "札幌と千歳の子ども",
+          "option": "人数",
+          "viewport_width": 390,
+          "viewport_height": 900,
+          "document_width": 390,
+          "body_width": 390,
+          "overflow_px": 0,
+          "smallest_control_px": 44,
+          "japanese_text_width_px": 54,
+          "plot_width_px": 202,
+          "bar_widths_px": [
+            65,
+            65
+          ],
+          "svg_text_clipped_count": 0,
+          "svg_value_label_overlaps": 0,
+          "finding_frame": {
+            "scroll_y_px": 0,
+            "finding_top_px": 739.0999755859375,
+            "finding_bottom_px": 779.0999755859375,
+            "next_action_top_px": 787.0999755859375,
+            "next_action_bottom_px": 831.0999755859375,
+            "both_visible": true
+          }
+        },
+        {
+          "problem": "札幌と千歳の子ども",
+          "option": "割合",
+          "viewport_width": 390,
+          "viewport_height": 900,
+          "document_width": 390,
+          "body_width": 390,
+          "overflow_px": 0,
+          "smallest_control_px": 44,
+          "japanese_text_width_px": 54,
+          "plot_width_px": 202,
+          "bar_widths_px": [
+            65,
+            65
+          ],
+          "svg_text_clipped_count": 0,
+          "svg_value_label_overlaps": 0,
+          "finding_frame": {
+            "scroll_y_px": 0,
+            "finding_top_px": 772.7000122070312,
+            "finding_bottom_px": 836.7000122070312,
+            "next_action_top_px": 844.7000122070312,
+            "next_action_bottom_px": 888.7000122070312,
+            "both_visible": true
+          }
+        },
+        {
+          "problem": "東京の子どもの変化",
+          "option": "人数",
+          "viewport_width": 390,
+          "viewport_height": 900,
+          "document_width": 390,
+          "body_width": 390,
+          "overflow_px": 0,
+          "smallest_control_px": 44,
+          "japanese_text_width_px": 54,
+          "plot_width_px": 202,
+          "bar_widths_px": [
+            65,
+            65
+          ],
+          "svg_text_clipped_count": 0,
+          "svg_value_label_overlaps": 0,
+          "finding_frame": {
+            "scroll_y_px": 0,
+            "finding_top_px": 777.5,
+            "finding_bottom_px": 817.5,
+            "next_action_top_px": 825.5,
+            "next_action_bottom_px": 869.5,
+            "both_visible": true
+          }
+        },
+        {
+          "problem": "東京の子どもの変化",
+          "option": "割合",
+          "viewport_width": 390,
+          "viewport_height": 900,
+          "document_width": 390,
+          "body_width": 390,
+          "overflow_px": 0,
+          "smallest_control_px": 44,
+          "japanese_text_width_px": 54,
+          "plot_width_px": 202,
+          "bar_widths_px": [
+            65,
+            65
+          ],
+          "svg_text_clipped_count": 0,
+          "svg_value_label_overlaps": 0,
+          "finding_frame": {
+            "scroll_y_px": 56,
+            "finding_top_px": 759.9000244140625,
+            "finding_bottom_px": 847.9000244140625,
+            "next_action_top_px": 855.9000244140625,
+            "next_action_bottom_px": 899.9000244140625,
+            "both_visible": true
+          }
+        },
+        {
+          "problem": "北海道の人口",
+          "option": "0人から",
+          "viewport_width": 390,
+          "viewport_height": 900,
+          "document_width": 390,
+          "body_width": 390,
+          "overflow_px": 0,
+          "smallest_control_px": 44,
+          "japanese_text_width_px": 54,
+          "plot_width_px": 202,
+          "bar_widths_px": [
+            65,
+            65
+          ],
+          "svg_text_clipped_count": 0,
+          "svg_value_label_overlaps": 0,
+          "finding_frame": {
+            "scroll_y_px": 2,
+            "finding_top_px": 783.7999877929688,
+            "finding_bottom_px": 847.7999877929688,
+            "next_action_top_px": 855.7999877929688,
+            "next_action_bottom_px": 899.7999877929688,
+            "both_visible": true
+          }
+        },
+        {
+          "problem": "北海道の人口",
+          "option": "500万人から",
+          "viewport_width": 390,
+          "viewport_height": 900,
+          "document_width": 390,
+          "body_width": 390,
+          "overflow_px": 0,
+          "smallest_control_px": 44,
+          "japanese_text_width_px": 54,
+          "plot_width_px": 202,
+          "bar_widths_px": [
+            65,
+            65
+          ],
+          "svg_text_clipped_count": 0,
+          "svg_value_label_overlaps": 0,
+          "finding_frame": {
+            "scroll_y_px": 2,
+            "finding_top_px": 783.7999877929688,
+            "finding_bottom_px": 847.7999877929688,
+            "next_action_top_px": 855.7999877929688,
+            "next_action_bottom_px": 899.7999877929688,
+            "both_visible": true
+          }
+        },
+        {
+          "problem": "北海道の小学生",
+          "option": "0人から",
+          "viewport_width": 390,
+          "viewport_height": 900,
+          "document_width": 390,
+          "body_width": 390,
+          "overflow_px": 0,
+          "smallest_control_px": 44,
+          "japanese_text_width_px": 54,
+          "plot_width_px": 202,
+          "bar_widths_px": [
+            65,
+            65
+          ],
+          "svg_text_clipped_count": 0,
+          "svg_value_label_overlaps": 0,
+          "finding_frame": {
+            "scroll_y_px": 2,
+            "finding_top_px": 783.7999877929688,
+            "finding_bottom_px": 847.7999877929688,
+            "next_action_top_px": 855.7999877929688,
+            "next_action_bottom_px": 899.7999877929688,
+            "both_visible": true
+          }
+        },
+        {
+          "problem": "北海道の小学生",
+          "option": "20万人から",
+          "viewport_width": 390,
+          "viewport_height": 900,
+          "document_width": 390,
+          "body_width": 390,
+          "overflow_px": 0,
+          "smallest_control_px": 44,
+          "japanese_text_width_px": 54,
+          "plot_width_px": 202,
+          "bar_widths_px": [
+            65,
+            65
+          ],
+          "svg_text_clipped_count": 0,
+          "svg_value_label_overlaps": 0,
+          "finding_frame": {
+            "scroll_y_px": 2,
+            "finding_top_px": 783.7999877929688,
+            "finding_bottom_px": 847.7999877929688,
+            "next_action_top_px": 855.7999877929688,
+            "next_action_bottom_px": 899.7999877929688,
+            "both_visible": true
+          }
+        },
+        {
+          "problem": "札幌の児童数と人口",
+          "option": "児童数を使う",
+          "viewport_width": 390,
+          "viewport_height": 900,
+          "document_width": 390,
+          "body_width": 390,
+          "overflow_px": 0,
+          "smallest_control_px": 44,
+          "japanese_text_width_px": 54,
+          "plot_width_px": 202,
+          "bar_widths_px": [
+            65,
+            65
+          ],
+          "svg_text_clipped_count": 0,
+          "svg_value_label_overlaps": 0,
+          "finding_frame": {
+            "scroll_y_px": 102,
+            "finding_top_px": 687.5999755859375,
+            "finding_bottom_px": 847.5999755859375,
+            "next_action_top_px": 855.5999755859375,
+            "next_action_bottom_px": 899.5999755859375,
+            "both_visible": true
+          }
+        },
+        {
+          "problem": "札幌の児童数と人口",
+          "option": "同じ年の15歳未満",
+          "viewport_width": 390,
+          "viewport_height": 900,
+          "document_width": 390,
+          "body_width": 390,
+          "overflow_px": 0,
+          "smallest_control_px": 44,
+          "japanese_text_width_px": 54,
+          "plot_width_px": 202,
+          "bar_widths_px": [
+            65,
+            65
+          ],
+          "svg_text_clipped_count": 0,
+          "svg_value_label_overlaps": 0,
+          "finding_frame": {
+            "scroll_y_px": 0,
+            "finding_top_px": 767.2000122070312,
+            "finding_bottom_px": 831.2000122070312,
+            "next_action_top_px": 839.2000122070312,
+            "next_action_bottom_px": 883.2000122070312,
+            "both_visible": true
+          }
+        },
+        {
+          "problem": "北海道の児童数の期間",
+          "option": "11年間と1年間",
+          "viewport_width": 390,
+          "viewport_height": 900,
+          "document_width": 390,
+          "body_width": 390,
+          "overflow_px": 0,
+          "smallest_control_px": 44,
+          "japanese_text_width_px": 54,
+          "plot_width_px": 202,
+          "bar_widths_px": [
+            34.0333251953125,
+            34,
+            34.0333251953125
+          ],
+          "svg_text_clipped_count": 0,
+          "svg_value_label_overlaps": 0,
+          "finding_frame": {
+            "scroll_y_px": 228,
+            "finding_top_px": 591.7000122070312,
+            "finding_bottom_px": 847.7000122070312,
+            "next_action_top_px": 855.7000122070312,
+            "next_action_bottom_px": 899.7000122070312,
+            "both_visible": true
+          }
+        },
+        {
+          "problem": "北海道の児童数の期間",
+          "option": "1年間どうし",
+          "viewport_width": 390,
+          "viewport_height": 900,
+          "document_width": 390,
+          "body_width": 390,
+          "overflow_px": 0,
+          "smallest_control_px": 44,
+          "japanese_text_width_px": 54,
+          "plot_width_px": 202,
+          "bar_widths_px": [
+            26,
+            26,
+            26,
+            26
+          ],
+          "svg_text_clipped_count": 0,
+          "svg_value_label_overlaps": 0,
+          "finding_frame": {
+            "scroll_y_px": 108,
+            "finding_top_px": 711.7000122070312,
+            "finding_bottom_px": 847.7000122070312,
+            "next_action_top_px": 855.7000122070312,
+            "next_action_bottom_px": 899.7000122070312,
+            "both_visible": true
+          }
+        }
+      ]
     }
   }
 }
