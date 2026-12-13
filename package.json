@@ -15,7 +15,8 @@
     "screens": "node scripts/screens.mjs",
     "check:pages": "node scripts/check-pages.mjs",
     "figures": "node scripts/figures.mjs",
-    "facts": "node scripts/facts.mjs"
+    "facts": "node scripts/facts.mjs",
+    "deck": "node deck/build-pdf.mjs"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "1.32.2",

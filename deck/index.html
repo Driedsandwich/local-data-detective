@@ -1,0 +1,620 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="x-dns-prefetch-control" content="off">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>まちのデータ探偵｜作品説明資料</title>
+<style>
+  :root {
+    color-scheme: light;
+    --page: #f4f7f6;
+    --white: #fff;
+    --ink: #17352f;
+    --muted: #344f47;
+    --teal: #176b5b;
+    --teal-dark: #0d564a;
+    --mint: #e5f1ed;
+    --line: #c9d8d2;
+    --line-strong: #66877d;
+    font-family: "Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;
+    font-size: 30px;
+    line-height: 1.48;
+    color: var(--ink);
+    background: var(--line);
+    font-variant-numeric: tabular-nums;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  body, h1, h2, h3, p, figure, blockquote, dl, dd { margin: 0; }
+  a { color: var(--teal-dark); text-underline-offset: .18em; }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--teal); outline-offset: 4px; }
+  .slide {
+    width: 1920px;
+    height: 1080px;
+    padding: 46px 80px 39px;
+    background: var(--page);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+  .masthead, .foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 24px;
+    font-size: 24px;
+    color: var(--muted);
+  }
+  .masthead {
+    padding-bottom: 17px;
+    border-bottom: 2px solid var(--line);
+    font-weight: 700;
+  }
+  .foot {
+    margin-top: auto;
+    padding-top: 15px;
+    border-top: 2px solid var(--line);
+  }
+  .foot > :last-child { flex-shrink: 0; }
+  .content { padding-top: 35px; }
+  h1 { font-size: 62px; line-height: 1.15; letter-spacing: -.025em; }
+  h2 { font-size: 64px; line-height: 1.16; letter-spacing: -.035em; }
+  h3 { font-size: 35px; line-height: 1.28; }
+  strong { font-weight: 750; }
+  .subtitle { margin-top: 12px; color: var(--muted); font-size: 31px; }
+  .small { font-size: 26px; color: var(--muted); }
+  .question { margin-top: 30px; font-size: 72px; color: var(--teal-dark); }
+  .split, .steps, .compare, .source-cards { display: grid; gap: 30px; align-items: start; }
+  .split, .compare, .source-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .hero-steps { margin-top: 55px; }
+  .stage { min-width: 0; }
+  .stage-name { margin-bottom: 14px; }
+  .rail {
+    position: relative;
+    height: 2px;
+    margin: 24px -30px 25px 0;
+    background: var(--line-strong);
+  }
+  .rail::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: -6px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--teal);
+  }
+  .stage:last-child .rail { margin-right: 2px; }
+  .stage:last-child .rail::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: -5px;
+    width: 12px;
+    height: 12px;
+    border-top: 2px solid var(--line-strong);
+    border-right: 2px solid var(--line-strong);
+    transform: rotate(45deg);
+  }
+  .panel, .screen {
+    border: 2px solid var(--line);
+    border-radius: 14px;
+    background: var(--white);
+  }
+  .panel { padding: 25px 30px; }
+  .teal { background: var(--teal-dark); color: var(--white); border-color: var(--teal-dark); }
+  .mint { background: var(--mint); }
+  .stage figure, .stage .panel { height: 284px; }
+  .stage-text { margin-top: 20px; font-weight: 650; }
+  .board {
+    display: grid;
+    align-content: center;
+    gap: 14px;
+    padding: 31px;
+    border: 7px solid var(--line-strong);
+    box-shadow: inset 0 0 0 2px var(--mint);
+  }
+  .board p { color: var(--mint); font-size: 25px; }
+  .board blockquote { font-size: 39px; line-height: 1.28; font-weight: 750; }
+  .screen {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+  }
+  .screen img { display: block; width: 100%; height: auto; object-fit: cover; }
+  .screen .chart-crop { width: min(100%, 630px); aspect-ratio: 670 / 285; object-view-box: inset(270px 512px 495px 258px); }
+  .card-crop { aspect-ratio: 797 / 349; object-view-box: inset(197px 483px 504px 160px); }
+  .save-crop { aspect-ratio: 292 / 88; object-view-box: inset(779px 965px 183px 183px); }
+  .screen .source-crop { width: 300px; aspect-ratio: 293 / 129; object-view-box: inset(462px 177px 459px 970px); }
+  .card-fields { margin-top: 12px; }
+  .card-fields div { display: grid; grid-template-columns: 95px 1fr; gap: 10px; padding: 10px 0; border-top: 2px solid var(--line); }
+  .card-fields dt { color: var(--muted); font-weight: 750; }
+  .card-fields dd { font-size: 27px; }
+  .compare { margin-top: 24px; }
+  .compare .screen { height: 296px; margin-top: 10px; }
+  .compare h3 { display: flex; justify-content: space-between; gap: 14px; align-items: baseline; }
+  .compare h3 span { font-size: 27px; color: var(--teal-dark); }
+  .values { display: flex; justify-content: space-between; gap: 12px; margin-top: 9px; font-size: 27px; }
+  .values strong { color: var(--teal-dark); }
+  .callout {
+    padding: 19px 28px;
+    border-left: 6px solid var(--teal);
+    border-radius: 0 12px 12px 0;
+    background: var(--mint);
+  }
+  .axis {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr 1fr;
+    align-items: center;
+    gap: 26px;
+    margin-top: 27px;
+  }
+  .axis .metric { border-left: 2px solid var(--line-strong); padding-left: 27px; }
+  .number { display: block; font-size: 56px; line-height: 1.14; font-weight: 800; color: var(--teal-dark); }
+  .after-title { margin-top: 33px; }
+  .stack { display: grid; gap: 18px; }
+  .card-evidence .screen { height: 396px; }
+  .card-evidence .save { height: 96px; justify-content: start; }
+  .card-evidence .save img { width: 225px; }
+  .record { margin-top: 15px; }
+  .record div { padding: 17px 0; border-top: 2px solid var(--line); }
+  .record dt { font-weight: 750; color: var(--teal-dark); }
+  .record dd { margin-top: 4px; }
+  .record blockquote { font-size: 36px; line-height: 1.32; font-weight: 750; }
+  .scope { grid-template-columns: .78fr .86fr 1.6fr; }
+  .scope .panel { min-height: 441px; }
+  .scope .number { margin: 16px 0 10px; }
+  .scope p + p { margin-top: 13px; }
+  table { width: 100%; border-collapse: collapse; font-size: 27px; text-align: left; }
+  th, td { padding: 8px 13px; border-bottom: 2px solid var(--line); }
+  th { font-weight: 750; }
+  thead { background: var(--mint); }
+  .scope table { margin-top: 13px; }
+  .scope table :is(th, td):not(:first-child) { text-align: right; white-space: nowrap; }
+  .strip { margin-top: 24px; display: flex; align-items: center; gap: 35px; }
+  .strip strong { white-space: nowrap; color: var(--teal-dark); }
+  .audit .panel { min-height: 438px; }
+  .audit .screen { height: 148px; margin-top: 14px; }
+  .audit p, .audit li { margin-top: 11px; }
+  .audit { align-items: stretch; }
+  .audit-gaps { margin-top: 8px; }
+  .audit ol { padding-left: 1.2em; margin: 0; list-style: none; padding: 0; }
+  .audit li + li { border-top: 2px solid var(--line); padding-top: 10px; }
+  .lesson-plan { display: grid; grid-template-columns: 205px 1fr 1fr; }
+  .lesson-plan > * { padding: 18px 26px; border-bottom: 2px solid var(--line); }
+  .lesson-plan .label { background: var(--mint); font-weight: 750; }
+  .lesson-plan > :nth-last-child(-n + 3) { border-bottom: 0; }
+  .lesson-plan .phase { font-weight: 750; color: var(--teal-dark); }
+  .verify { grid-template-columns: .9fr 1.1fr; }
+  .verify .number { margin: 15px 0 9px; font-size: 74px; }
+  .verify table { margin-top: 12px; }
+  .verify table th:last-child, .verify table td:last-child { text-align: right; white-space: nowrap; }
+  .verify .small { margin-top: 13px; }
+  .commands { display: flex; flex-wrap: wrap; gap: 4px 32px; }
+  code { font-family: ui-monospace, monospace; font-size: 26px; }
+  .tools { grid-template-columns: 1fr 1fr; }
+  .tools dl { margin-top: 15px; display: grid; grid-template-columns: max-content 1fr; column-gap: 24px; }
+  .tools dt, .tools dd { border-top: 2px solid var(--line); padding: 9px 0; font-size: 26px; }
+  .tools p { margin-top: 12px; }
+  .rule-list { display: grid; gap: 12px; padding-left: 1.15em; margin: 14px 0 0; }
+  .links { grid-template-columns: 1.55fr 1fr; gap: 26px; }
+  .links .panel { padding: 20px 25px; }
+  .links p { margin-top: 5px; }
+  .links .buttons { display: flex; flex-wrap: wrap; gap: 9px 26px; margin-top: 10px; }
+  .source-cards { margin-top: 16px; gap: 26px; }
+  .source-cards .panel { padding: 16px 25px; }
+  .source-cards h3 { font-size: 30px; }
+  .source-cards p { font-size: 25px; }
+  .rights { margin-top: 16px; padding-block: 14px; font-size: 25px; }
+  .rights p + p { margin-top: 4px; }
+  .speaker-notes { display: none; }
+  @media screen {
+    main { padding-bottom: var(--deck-trailing-space, 0px); }
+    .slide { margin-inline: auto; zoom: var(--deck-zoom, 1); }
+    .speaker-notes:not([hidden]) {
+      display: block;
+      position: absolute;
+      z-index: 1;
+      right: 80px;
+      bottom: 103px;
+      width: 900px;
+      padding: 22px 28px;
+      border: 2px solid var(--line-strong);
+      border-radius: 14px;
+      color: var(--white);
+      background: var(--teal-dark);
+      box-shadow: 0 12px 32px rgb(23 53 47 / 25%);
+    }
+    .speaker-notes h3 { font-size: 28px; }
+    .speaker-notes p { margin-top: 10px; font-size: 27px; }
+  }
+  @page { size: 1920px 1080px; margin: 0; }
+  @media print {
+    :root { background: white; }
+    * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    .slide { break-inside: avoid; }
+    .slide:not(:last-child) { break-after: page; }
+  }
+</style>
+</head>
+<body>
+<main aria-label="まちのデータ探偵の作品説明資料">
+
+<section class="slide" id="classroom" aria-labelledby="classroom-title">
+  <header class="masthead"><span>アーバンデータチャレンジ</span><span>授業での使い方</span></header>
+  <div class="content">
+    <h1 id="classroom-title">まちのデータ探偵</h1>
+    <p class="subtitle">小学校高学年から中学生が、公的統計の見せ方を読み解き、根拠つきの調査カードを作る授業の道具。</p>
+    <h2 class="question">子どもが多いまちは、子どもの割合も高い？</h2>
+    <div class="steps hero-steps">
+      <div class="stage">
+        <h3 class="stage-name">教室｜問いに出会う</h3>
+        <div class="rail" aria-hidden="true"></div>
+        <div class="panel teal board">
+          <p>札幌市と千歳市を比べる</p>
+          <blockquote>「子どもが多いまちは、<br>割合も高い？」</blockquote>
+        </div>
+        <p class="stage-text">先生が問いかけ、子どもは「多い」の意味を予想する。</p>
+      </div>
+      <div class="stage">
+        <h3 class="stage-name">実験机｜見せ方を変える</h3>
+        <div class="rail" aria-hidden="true"></div>
+        <figure class="screen">
+          <img class="chart-crop" src="../submission/screens/1440-01-initial.png" alt="札幌市と千歳市の子どもの人数を示す棒グラフ" data-image-facts="highlights.0#2=215,366|highlights.0#3=13,012">
+        </figure>
+        <p class="stage-text">人数と割合では順位が逆転。目盛りを原点から始めるかで、棒の印象も変わる。</p>
+      </div>
+      <div class="stage">
+        <h3 class="stage-name">調査カード｜判断を残す</h3>
+        <div class="rail" aria-hidden="true"></div>
+        <div class="panel mint">
+          <h3>根拠つきの調査カード</h3>
+          <dl class="card-fields">
+            <div><dt>問い</dt><dd>「子どもが多い」とは？</dd></div>
+            <div><dt>根拠</dt><dd>人数・割合・元表の行</dd></div>
+            <div><dt>結論</dt><dd>どの指標で言えるか</dd></div>
+          </dl>
+        </div>
+        <p class="stage-text">使った数と出典を添え、自分のことばで結論を言い直す。</p>
+      </div>
+    </div>
+  </div>
+  <footer class="foot"><span>問いの引用・画面｜<a href="https://driedsandwich.github.io/local-data-detective/">まちのデータ探偵</a>　統計｜独立行政法人統計センター <span data-fact="data_version.0.id">SSDSE-A-2026</span> を加工</span><span>DriedSandwich</span></footer>
+  <aside class="speaker-notes" aria-label="発表者メモ" hidden>
+    <h3>発表者メモ</h3>
+    <p>先生のつもりで問いを読み、聞き手にも「多い」の意味を予想してもらいます。教室、実験机、調査カードの順に、予想が根拠のある結論に変わる流れを指さします。</p>
+  </aside>
+</section>
+
+<section class="slide" id="comparison" aria-labelledby="comparison-title">
+  <header class="masthead"><span>まちのデータ探偵</span><span>実験机</span></header>
+  <div class="content">
+    <h2 id="comparison-title">人数は札幌市が多く、割合は千歳市が高い</h2>
+    <p class="subtitle"><span data-fact="highlights.0#0">2020年</span>の<span data-fact="highlights.0#1">15歳未満</span>の住民。割合の分母は、同じ地域・同じ年の総人口。</p>
+    <div class="compare">
+      <div>
+        <h3>人数 <span>札幌市が多い</span></h3>
+        <figure class="screen"><img class="chart-crop" src="../submission/screens/1440-01-initial.png" alt="人数の棒グラフ。左の札幌市の方が高い。" data-image-facts="highlights.0#2=215,366|highlights.0#3=13,012"></figure>
+        <p class="values"><span>札幌市 <strong data-fact="highlights.0#2">215,366人</strong></span><span>千歳市 <strong data-fact="highlights.0#3">13,012人</strong></span></p>
+      </div>
+      <div>
+        <h3>割合 <span>千歳市が高い</span></h3>
+        <figure class="screen"><img class="chart-crop" src="../submission/screens/1440-02-share.png" alt="割合の棒グラフ。右の千歳市の方が高い。" data-image-facts="highlights.0#5=10.91%|highlights.0#6=13.28%"></figure>
+        <p class="values"><span>札幌市 <strong data-fact="highlights.0#5">10.91%</strong></span><span>千歳市 <strong data-fact="highlights.0#6">13.28%</strong></span></p>
+      </div>
+    </div>
+    <div class="callout axis">
+      <div><h3>目盛りを変えると？</h3><p class="small">北海道 <span data-fact="highlights.1#0">2022</span>→<span data-fact="highlights.1#1">2023年</span>。目盛りの下限を<span data-fact="highlights.1#3">5,000,000人</span>に設定。</p></div>
+      <div class="metric"><p class="small">総人口（人口推計）の変化</p><strong class="number"><span data-fact="highlights.1#2">0.93%</span>減</strong></div>
+      <div class="metric"><p class="small">見える棒の長さの変化</p><strong class="number"><span data-fact="highlights.1#4">34.29%</span>短く</strong></div>
+    </div>
+  </div>
+  <footer class="foot"><span>出典｜独立行政法人統計センター <span data-fact="data_version.0.id">SSDSE-A-2026</span>・<span data-fact="data_version.1.id">SSDSE-B-2026</span> を加工。見える長さは値から目盛りの下限を引いて計算。</span><span>DriedSandwich</span></footer>
+  <aside class="speaker-notes" aria-label="発表者メモ" hidden>
+    <h3>発表者メモ</h3>
+    <p>人数の棒を読んでから、割合の棒を見せます。北海道の例では、目盛りの始まりを変えたときの棒の変化と、人口推計の増減をそれぞれ読み上げます。</p>
+  </aside>
+</section>
+
+<section class="slide" id="card" aria-labelledby="card-title">
+  <header class="masthead"><span>まちのデータ探偵</span><span>調査カード</span></header>
+  <div class="content">
+    <h2 id="card-title">根拠を添えて、最初の考えを言い直す</h2>
+    <p class="subtitle">「調査カードを作る」で、試した条件、計算式、元表の行、出典を読み返せる。</p>
+    <div class="split after-title">
+      <div class="card-evidence stack">
+        <figure class="screen"><img class="card-crop" src="../submission/screens/1440-03-card.png" alt="仮説への答えを選び、分かったことを書いて調査カードを作る画面"></figure>
+        <figure class="screen save"><img class="save-crop" src="../submission/screens/1440-03-card.png" alt="「次の問題に進む前に保存しよう。」と「端末に保存（JSON）」ボタン"></figure>
+      </div>
+      <div class="panel">
+        <h3>何をどう比べたかが残る</h3>
+        <dl class="record">
+          <div><dt>結論の記入欄から引用</dt><dd><blockquote>「札幌市は人数が多く、千歳市は割合が高い。」</blockquote></dd></div>
+          <div><dt>確かめた条件</dt><dd>人数と割合。割合は両市で同じ年の総人口を分母に使う。</dd></div>
+          <div><dt>結論を書く → 保存する → 次の題へ</dt><dd>題の切り替えや再読み込みで、入力した答えが消える。</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+  <footer class="foot"><span>引用・画面｜保存済みの調査カード画面。操作と保存条件｜<a href="../README.md">README「授業で使う」</a></span><span>DriedSandwich</span></footer>
+  <aside class="speaker-notes" aria-label="発表者メモ" hidden>
+    <h3>発表者メモ</h3>
+    <p>右に引用した文を読み、どの条件を確かめたかカードに残ることを示します。画面の保存ボタンを示してから、次の題に移る順を伝えます。</p>
+  </aside>
+</section>
+
+<section class="slide" id="scope" aria-labelledby="scope-title">
+  <header class="masthead"><span>まちのデータ探偵</span><span>授業を広げる</span></header>
+  <div class="content">
+    <h2 id="scope-title">目盛り、年と期間へ問いを広げる</h2>
+    <p class="subtitle">「何を・いつ数えたか」を変えて、同じ条件で比べられるかを確かめる。</p>
+    <div class="steps scope after-title">
+      <div class="panel">
+        <h3>教材の範囲</h3>
+        <p class="number"><span data-fact="counts.topics">3課題</span>・<span data-fact="counts.questions">6題</span></p>
+        <p>人数と割合<br>グラフの目盛り<br>年をそろえる</p>
+        <p class="small"><span data-fact="counts.used_areas_unique">4地域</span>｜札幌市・千歳市・東京都・北海道</p>
+      </div>
+      <div class="panel mint">
+        <h3>実験机の操作</h3>
+        <p class="number"><span data-fact="counts.comparison_variants">12通り</span></p>
+        <p>人数 ↔ 割合<br>目盛りの始まりを変更<br>年・対象集団・期間を照合</p>
+        <p class="small"><span data-fact="counts.used_series_unique">3系列</span>｜<span data-fact="datasets.A.used_series.0">A1101</span>・<span data-fact="datasets.A.used_series.1">A1301</span>・<span data-fact="datasets.A.used_series.2">E2501</span></p>
+      </div>
+      <div class="panel">
+        <h3>原本と教材で使う範囲</h3>
+        <table aria-label="原本の規模と教材への配布範囲">
+          <thead><tr><th scope="col">対象</th><th scope="col" data-fact="data_version.0.id">SSDSE-A-2026</th><th scope="col" data-fact="data_version.1.id">SSDSE-B-2026</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">原本の観測年</th><td><span data-fact="datasets.A.source_years.0">2019</span>〜<span data-fact="datasets.A.source_years.5">2024</span></td><td><span data-fact="datasets.B.source_years.0">2012</span>〜<span data-fact="datasets.B.source_years.11">2023</span></td></tr>
+            <tr><th scope="row">原本のデータ行</th><td data-fact="datasets.A.source_data_rows">1,741</td><td data-fact="datasets.B.source_data_rows">564</td></tr>
+            <tr><th scope="row">原本の地域</th><td data-fact="datasets.A.source_area_count">1,741</td><td data-fact="datasets.B.source_area_count">47</td></tr>
+            <tr><th scope="row">原本の統計項目</th><td data-fact="datasets.A.source_statistical_items">125</td><td data-fact="datasets.B.source_statistical_items">109</td></tr>
+            <tr><th scope="row">配布する行</th><td data-fact="datasets.A.distributed_rows">2</td><td data-fact="datasets.B.distributed_rows">6</td></tr>
+            <tr><th scope="row">配布する観測値</th><td data-fact="datasets.A.distributed_observations">5</td><td data-fact="datasets.B.distributed_observations">10</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="callout strip"><strong>授業を支える実装</strong><span>試験 <span data-fact="claims.tests_passed">97件</span>通過　読むだけの API <span data-fact="claims.api_files">14ファイル</span>　MCP <span data-fact="claims.mcp_tools">4道具</span></span></div>
+  </div>
+  <footer class="foot"><span>出典｜<a href="../submission/facts.json">submission/facts.json</a> の教材範囲・原本規模・検証記録。年の範囲は原本に収録する統計項目の観測年。</span><span>DriedSandwich</span></footer>
+  <aside class="speaker-notes" aria-label="発表者メモ" hidden>
+    <h3>発表者メモ</h3>
+    <p>札幌市と千歳市の比較から、目盛り、年、対象集団、期間の問いに広がります。右の表で、原本に収録されている範囲と、教材に取り込んだ行を指します。</p>
+  </aside>
+</section>
+
+<section class="slide" id="trace" aria-labelledby="trace-title">
+  <header class="masthead"><span>まちのデータ探偵</span><span>授業の最後に照合する</span></header>
+  <div class="content">
+    <h2 id="trace-title">画面の数を、元表と別の入口で確かめる</h2>
+    <p class="subtitle">札幌市と千歳市に戻り、先生が確かめ方を示す。子どもは調査カードに戻って根拠を読み上げる。</p>
+    <div class="steps audit after-title">
+      <div class="panel">
+        <h3>実験机の条件を控える</h3>
+        <p>「札幌と千歳の子ども」で、<span data-fact="highlights.0#0">2020年</span>の「割合」に切り替える。</p>
+        <p>「元の表を見る」で年・地域・項目と、分子・分母の CSV 行を控える。</p>
+        <figure class="screen"><img class="source-crop" src="../submission/screens/1440-01-initial.png" alt="独立行政法人統計センターの出典表示と「元の表を見る」ボタン" data-image-facts="data_version.0.id=SSDSE-A-2026"></figure>
+      </div>
+      <div class="panel">
+        <h3>統計センターの元表へ</h3>
+        <p><a href="https://www.nstac.go.jp/files/SSDSE-A-2026.csv" data-fact="data_version.0.id">SSDSE-A-2026</a> の CSV で、控えた行・項目を開く。</p>
+        <p>同じ市・年の<span data-fact="highlights.0#1">15歳未満</span>人口を総人口で割り、百分率にして画面と同じ丸めで確かめる。</p>
+        <p class="small">札幌市 <strong data-fact="highlights.0#5">10.91%</strong> ／ 千歳市 <strong data-fact="highlights.0#6">13.28%</strong></p>
+      </div>
+      <div class="panel mint">
+        <h3>API・MCP で再計算を照合</h3>
+        <ol>
+          <li><a href="https://driedsandwich.github.io/local-data-detective/api/v1/results/Q1.json">結果 JSON</a> は <code>share</code> を開く。MCP は <code>compare_values</code> に <code data-fact="scope.series_by_question.Q1@key">Q1</code> と <code>share</code> を渡す。</li>
+          <li>値・版・CSV 行を照合し、調査カードを読み返す。</li>
+        </ol>
+        <p class="small">試験 <span data-fact="claims.tests_passed">97件</span>通過<br>API <span data-fact="claims.api_files">14ファイル</span> ／ MCP <span data-fact="claims.mcp_tools">4道具</span></p>
+      </div>
+    </div>
+    <div class="callout strip"><strong>この題で確認</strong><span>割合の値・データ版・CSV 行は、手元の画面・API・MCP・保存カードで一致。</span></div>
+    <p class="small audit-gaps">未確認｜人口推計・学校統計の基準日、全条件での入口間照合、授業での学習効果。</p>
+  </div>
+  <footer class="foot"><span>引用・手順｜作品画面、<a href="../README.md">README「読むだけの API」「MCP」</a>。試験｜<a href="../submission/facts.json">submission/facts.json</a>　<a href="NUMBERS.md">この題の照合記録</a></span><span>DriedSandwich</span></footer>
+  <aside class="speaker-notes" aria-label="発表者メモ" hidden>
+    <h3>発表者メモ</h3>
+    <p>割合を選び、「元の表を見る」で年・項目・行を控えるところから説明します。同じ条件で手元の API と MCP を開き、確認した内容を調査カードへ戻します。</p>
+  </aside>
+</section>
+
+<section class="slide" id="utility" aria-labelledby="utility-title">
+  <header class="masthead"><span>審査観点</span><span>実用度</span></header>
+  <div class="content">
+    <h2 id="utility-title">先生が問いを出し、子どもが根拠を説明する</h2>
+    <p class="subtitle">小学校高学年〜中学生の授業で、グラフを読んで判断を言い直す活動に使う。</p>
+    <div class="panel lesson-plan after-title">
+      <div class="label">授業の流れ</div><div class="label">先生</div><div class="label">子ども</div>
+      <div class="phase">導入</div><div>札幌と千歳を示して「多い」の意味を尋ねる。</div><div>多いと思う市とその理由を、隣の人に伝える。</div>
+      <div class="phase">比較</div><div>「割合にすると順位が変わるのはなぜ？」と問い、元表に戻す。</div><div>人数と割合を切り替え、分子・分母の地域と年をペアで確かめる。</div>
+      <div class="phase">共有</div><div>「割合を出すとき、何で割った？」と問い返す。</div><div>結論を書いて保存し、同じ年の各市の総人口を分母にしたことをカードで説明する。</div>
+    </div>
+    <div class="callout strip"><strong>保存してから次の題へ</strong><span>題を変えると入力した答えが消える。保存したカードで振り返る。</span></div>
+    <p class="small" style="margin-top: 13px">授業での所要時間と学習効果は未測定。上は README をもとにした授業案。</p>
+  </div>
+  <footer class="foot"><span>出典｜<a href="../README.md">README「授業で使う」</a>、作品画面</span><span>DriedSandwich</span></footer>
+  <aside class="speaker-notes" aria-label="発表者メモ" hidden>
+    <h3>発表者メモ</h3>
+    <p>導入では予想を隣の人に伝え、比較ではペアで元表を開く授業案です。共有では何で割ったかを問い返し、同じ年の総人口を分母にしたと説明できるか聞きます。</p>
+  </aside>
+</section>
+
+<section class="slide" id="quality" aria-labelledby="quality-title">
+  <header class="masthead"><span>審査観点</span><span>完成度</span></header>
+  <div class="content">
+    <h2 id="quality-title">計算と原本照合、端末上の操作を検証</h2>
+    <p class="subtitle"><span data-fact="counts.topics">3課題</span>・<span data-fact="counts.questions">6題</span>・<span data-fact="counts.comparison_variants">12通り</span>の比較から、根拠つきのカードを端末に保存できる。</p>
+    <div class="split verify after-title">
+      <div class="panel mint">
+        <h3>試験の記録</h3>
+        <p class="number"><span data-fact="claims.tests_passed">97</span>／<span data-fact="claims.tests_total">97件</span>通過</p>
+        <table aria-label="試験の内訳">
+          <tbody>
+            <tr><th scope="row"><code>npm test</code></th><td><span data-fact="verification.npm_test.passed">93</span>／<span data-fact="verification.npm_test.total">93</span></td></tr>
+            <tr><th scope="row">原本照合</th><td><span data-fact="verification.raw_source_tests.passed">4</span>／<span data-fact="verification.raw_source_tests.total">4</span></td></tr>
+            <tr><th scope="row">型検査エラー</th><td data-fact="claims.tsc_errors">0件</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="panel">
+        <h3>表示と保存の測定</h3>
+        <table aria-label="ブラウザごとの表示の測定">
+          <thead><tr><th scope="col">ブラウザ</th><th scope="col">確認状態</th><th scope="col">幅<span data-fact="claims.overflow_390_px@key#0">390px</span>の横はみ出し</th></tr></thead>
+          <tbody>
+            <tr><th scope="row" data-fact="verification.browser.engine">Chromium 143.0.7499.4</th><td data-fact="verification.browser.checked_states">38</td><td data-fact="claims.overflow_390_px">0px</td></tr>
+            <tr><th scope="row">WebKit <span data-fact="verification.browser.cross_browser_390.webkit.version">26.0</span></th><td data-fact="verification.browser.cross_browser_390.webkit.checked_states">12</td><td data-fact="verification.browser.cross_browser_390.webkit.overflow_390_px">0px</td></tr>
+            <tr><th scope="row">Firefox <span data-fact="verification.browser.cross_browser_390.firefox.version">144.0.2</span></th><td data-fact="verification.browser.cross_browser_390.firefox.checked_states">12</td><td data-fact="verification.browser.cross_browser_390.firefox.overflow_390_px">0px</td></tr>
+          </tbody>
+        </table>
+        <p class="small">測定時の最小操作部高 <span data-fact="verification.browser.min_control_height_px">44px</span>、外部リクエスト <span data-fact="verification.browser.external_requests">0件</span>、ダウンロード確認 <span data-fact="verification.browser.download_checks">2件</span>。画面の写しは別実行の保存記録。</p>
+      </div>
+    </div>
+    <div class="callout strip"><strong>原本から追試</strong><p class="commands"><code>npm run fetch:data</code><code>npm run verify:data</code><code>npm run test:raw</code><code>npm run build -- --from-raw</code></p></div>
+  </div>
+  <footer class="foot"><span>出典｜<a href="../submission/facts.json">submission/facts.json</a> の試験・測定記録、<a href="../README.md">README「再現と試験」</a>。原本 CSV と利用条件は「入口と出典」に掲載。</span><span>DriedSandwich</span></footer>
+  <aside class="speaker-notes" aria-label="発表者メモ" hidden>
+    <h3>発表者メモ</h3>
+    <p>左の表で通常の試験と原本照合の内訳を示します。右の値はブラウザ測定の記録なので、授業で子どもが学べたかは別途確認する必要があります。</p>
+  </aside>
+</section>
+
+<section class="slide" id="challenge" aria-labelledby="challenge-title">
+  <header class="masthead"><span>審査観点</span><span>挑戦度</span></header>
+  <div class="content">
+    <h2 id="challenge-title">比べられる条件まで、画面と AI に渡す</h2>
+    <p class="subtitle">画面・静的 JSON の生成・MCP が、同じデータ版と共通の統計計算 <code>stat-core</code> を使う。</p>
+    <div class="split tools after-title">
+      <div class="panel mint">
+        <h3>出せる計算と、言える結論</h3>
+        <ul class="rule-list">
+          <li>構成割合は分子・分母の地域と年をそろえる。欠けた値は欠けたまま扱う。</li>
+          <li><span data-fact="scope.series_by_question.Q5@key">Q5</span>では児童数と総人口の年・対象集団が異なり、画面は「比べられない」と表示する。同年の住民の年齢別人口に替えて確かめ直す。</li>
+          <li>期間の長さは終了年から開始年を引く。変化は同じ長さの期間どうしで比べる。</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>AI からも根拠までたどれる</h3>
+        <p class="small">静的 JSON <span data-fact="claims.api_files">14ファイル</span>、MCP <span data-fact="claims.mcp_tools">4道具</span></p>
+        <dl>
+          <dt><code>list_challenges</code></dt><dd>課題と題の一覧</dd>
+          <dt><code>get_observations</code></dt><dd>元の数・単位・出典の行</dd>
+          <dt><code>compare_values</code></dt><dd>操作を指定して比較</dd>
+          <dt><code>make_evidence_card</code></dt><dd>利用者が書いた結論からカードを返す</dd>
+        </dl>
+        <p class="small">API・MCP の <code>comparable</code> に判定、<code>reasons</code> に理由が入る。</p>
+      </div>
+    </div>
+    <div class="callout strip"><strong>データを更新する際の点検</strong><span>原本を照合して再構築し、比較の可否とカードが指す元表の行を題ごとに点検する。</span></div>
+  </div>
+  <footer class="foot"><span>出典｜<a href="../README.md">README「計算の前提と範囲」「読むだけの API」「MCP」</a>、<a href="../mcp/server.mjs">MCP サーバー</a></span><span>DriedSandwich</span></footer>
+  <aside class="speaker-notes" aria-label="発表者メモ" hidden>
+    <h3>発表者メモ</h3>
+    <p>学校の児童数と住民全員では、年と数えた集団を確かめる必要があります。AI 側にも判定と理由を渡し、出典と条件を確認した上で子どもが結論を書きます。</p>
+  </aside>
+</section>
+
+<section class="slide" id="sources" aria-labelledby="sources-title">
+  <header class="masthead"><span>まちのデータ探偵</span><span>入口と出典</span></header>
+  <div class="content">
+    <h2 id="sources-title">作品を開く。元の統計までたどる。</h2>
+    <div class="split links" style="margin-top: 20px">
+      <div class="panel mint">
+        <h3>実行サイト</h3>
+        <p><a href="https://driedsandwich.github.io/local-data-detective/">https://driedsandwich.github.io/local-data-detective/</a></p>
+        <div class="buttons"><a href="https://driedsandwich.github.io/local-data-detective/api/v1/index.json">静的 JSON API</a><a href="https://driedsandwich.github.io/local-data-detective/llms.txt">llms.txt</a><a href="https://driedsandwich.github.io/local-data-detective/openapi.json">OpenAPI</a></div>
+        <p class="small">README 記載の公開予定先。ローカルでは <code>npm run dev</code>。</p>
+      </div>
+      <div class="panel">
+        <h3>MCP（ローカル接続）</h3>
+        <p class="small"><code>npm ci</code> 後、MCP クライアントの stdio に <code>node mcp/server.mjs</code> を登録。</p>
+        <p class="small"><a href="../README.md#mcp">設定例</a>　<a href="../mcp/server.mjs">サーバーの入口</a></p>
+      </div>
+    </div>
+    <div class="source-cards">
+      <div class="panel">
+        <h3><a href="https://www.nstac.go.jp/files/SSDSE-A-2026.csv" data-fact="data_version.0.id">SSDSE-A-2026</a>（市区町村）</h3>
+        <p>取得 <span data-fact="data_version.0.retrieved_at">2026-12-13T00:23:31.001Z</span></p>
+        <p>ハッシュの先頭 <code data-fact="data_version.0.sha256_prefix">471ad23bd8f9</code></p>
+      </div>
+      <div class="panel">
+        <h3><a href="https://www.nstac.go.jp/files/SSDSE-B-2026.csv" data-fact="data_version.1.id">SSDSE-B-2026</a>（都道府県の年次）</h3>
+        <p>取得 <span data-fact="data_version.1.retrieved_at">2026-12-13T00:23:31.184Z</span></p>
+        <p>ハッシュの先頭 <code data-fact="data_version.1.sha256_prefix">0fdbe5f603bb</code></p>
+      </div>
+    </div>
+    <div class="callout rights">
+      <p><strong>独立行政法人統計センターの両データをもとに「まちのデータ探偵」が抽出・計算して作成。</strong></p>
+      <p>元資料は総務省統計局「統計でみる都道府県・市区町村のすがた（社会・人口統計体系）」。</p>
+      <p><a href="https://www.nstac.go.jp/use/literacy/ssdse/">SSDSE 案内</a>「本コンテンツを利用する際は、出典を記載してください。」</p>
+      <p><a href="https://www.nstac.go.jp/info/site-policy/">サイトポリシー</a>「編集・加工等を行ったことを記載してください。」</p>
+      <p>データ・解説は提供者の利用条件が適用される。同ルールの対象は CC BY（サイトポリシー記載の版）でも利用可。</p>
+    </div>
+  </div>
+  <footer class="foot"><span><a href="../data/manifests/source-manifest.json">取得記録</a> ｜ <a href="../THIRD_PARTY_NOTICES.md">データと同梱部品の利用条件</a> ｜ <a href="../LICENSE">作品コード MIT</a></span><span>DriedSandwich</span></footer>
+  <aside class="speaker-notes" aria-label="発表者メモ" hidden>
+    <h3>発表者メモ</h3>
+    <p>実行サイトの公開予定先と、配布リポジトリで開く方法を案内します。最後に原本の取得記録、出典の記載、抽出・計算した旨の記載を示します。</p>
+  </aside>
+</section>
+
+</main>
+<script>
+  const slides = [...document.querySelectorAll('main > section')];
+  let openNotes;
+  let notesOn = false;
+
+  function selectedIndex() {
+    return slides.reduce((nearest, slide, index) =>
+      Math.abs(slide.getBoundingClientRect().top) < Math.abs(slides[nearest].getBoundingClientRect().top)
+        ? index : nearest, 0);
+  }
+
+  function showNotes(index) {
+    if (openNotes) openNotes.hidden = true;
+    openNotes = notesOn ? slides[index].querySelector('.speaker-notes') : undefined;
+    if (openNotes) openNotes.hidden = false;
+  }
+
+  function fitSlides() {
+    const index = selectedIndex();
+    const { offsetWidth: width, offsetHeight: height } = slides[0];
+    const scale = Math.min(1, innerWidth / width, innerHeight / height);
+    document.documentElement.style.setProperty('--deck-zoom', scale);
+    document.documentElement.style.setProperty('--deck-trailing-space', Math.max(0, innerHeight - scale * height) + 'px');
+    if (index > 0) slides[index].scrollIntoView({ block: 'start' });
+  }
+
+  fitSlides();
+  window.addEventListener('resize', fitSlides);
+  window.addEventListener('scroll', () => {
+    if (notesOn) showNotes(selectedIndex());
+  }, { passive: true });
+
+  window.addEventListener('keydown', event => {
+    if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey) return;
+    const key = event.key.toLowerCase();
+    const index = selectedIndex();
+    if (key === 'p' && !event.repeat) {
+      event.preventDefault();
+      notesOn = !notesOn;
+      showNotes(index);
+    }
+    const direction = { arrowleft: -1, arrowup: -1, arrowright: 1, arrowdown: 1 }[key];
+    if (direction !== -1 && direction !== 1) return;
+    event.preventDefault();
+    const next = Math.max(0, Math.min(slides.length - 1, index + direction));
+    slides[next].scrollIntoView({ block: 'start' });
+    showNotes(next);
+  });
+</script>
+</body>
+</html>

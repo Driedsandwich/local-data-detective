@@ -11,3 +11,5 @@ packages/stat-core/data/*.incoming
 packages/stat-core/test-results.json
 /test-results/
 /playwright-report/
+
+/deck/out/
