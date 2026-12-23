@@ -8,6 +8,8 @@ const minimumFont = 24;
 const viewport = { width, height };
 const deckUrl = new URL('./index.html', import.meta.url);
 const screensUrl = new URL('../submission/screens/', deckUrl);
+const fontStylesUrl = new URL('../site/assets/fonts.css', deckUrl);
+const fontsUrl = new URL('./fonts/', fontStylesUrl);
 const out = new URL('./out/', deckUrl);
 const pngDir = new URL('png/', out);
 const report = {
@@ -16,9 +18,11 @@ const report = {
 };
 
 function isLocalResource(url) {
-  if (url === deckUrl.href) return true;
-  return url.startsWith(screensUrl.href) &&
-    /^[A-Za-z0-9_-]+\.png$/.test(url.slice(screensUrl.href.length));
+  if (url === deckUrl.href || url === fontStylesUrl.href) return true;
+  return (url.startsWith(screensUrl.href) &&
+    /^[A-Za-z0-9_-]+\.png$/.test(url.slice(screensUrl.href.length))) ||
+    (url.startsWith(fontsUrl.href) &&
+    /^noto-sans-jp-[a-z0-9-]+-wght-normal\.woff2$/.test(url.slice(fontsUrl.href.length)));
 }
 
 async function inspect(page) {
@@ -81,7 +85,8 @@ await mkdir(pngDir, { recursive: true });
 let browser;
 try {
   const executablePath = process.env.DETECTIVE_CHROMIUM;
-  browser = await chromium.launch(executablePath ? { executablePath } : {});
+  // Chromium otherwise blocks repository-relative web fonts on file: pages.
+  browser = await chromium.launch({ executablePath, args: ['--allow-file-access-from-files'] });
   const context = await browser.newContext({ viewport, deviceScaleFactor: 1, serviceWorkers: 'block' });
   const attempts = [];
   await context.route(/^(?!file:)/i, route => route.abort());

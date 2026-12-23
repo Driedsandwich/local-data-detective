@@ -2,34 +2,34 @@
 
 ## 作品概要
 
-小学校高学年から中学生が、公的統計の見せ方を読み解く授業の道具です。SSDSE-A-2026とSSDSE-B-2026をもとに、人数と割合、グラフの目盛り、年をそろえる3課題・6題・12通りの比較を用意しました。「調べる画面」でグラフと元表を見比べ、自分の結論を根拠つきの調査カードに残します。
+まちのデータ探偵は、小学校高学年から中学生が地域の公的統計を読み解く教材です。人数と割合・目盛り・年をそろえる3テーマに、2題ずつ計6題あります。グラフを切り替え、元表の数字と出典から何をどう比べたかを確かめます。根拠付きの調査カードに自分の言葉で結論を残します。
 
-空白を除いた字数 147字
+空白込みの字数 132字
 
-<!-- facts: data_version.0.id=SSDSE-A-2026|data_version.1.id=SSDSE-B-2026|counts.topics=3課題|counts.questions=6題|counts.comparison_variants=12通り -->
+<!-- facts: counts.topics=3テーマ|api:challenges.json:topics.*.questions@length=2題|counts.questions=6題 -->
 
 ## 実用度
 
-先生が「子どもが多いまちは、割合も高い？」と問い、子どもは「人数」と「割合」を切り替えます。2020年の15歳未満の住民は札幌市215,366人、千歳市13,012人。割合は札幌市10.91%、千歳市13.28%です。順位が逆転する理由を各市の総人口から説明し、「端末に保存」で調査カードを持ち帰る授業案です。
+令和7年度の全国学力・学習状況調査の小学校算数では、ブロッコリーの出荷量の増減をグラフで判断し、理由を書く設問の正答率が札幌市の公立小学校で31.3%でした。この設問の全国の全解答のうち、割合を見て減ったと判断したとみられる解答は17.9%でした。本作では人数と割合を切り替え、元表で数字を確かめて理由を調査カードに書く練習ができます。
 
-空白を除いた字数 155字
+空白込みの字数 168字
 
-<!-- facts: highlights.0#0=2020年|highlights.0#1=15歳未満|highlights.0#2=215,366人|highlights.0#3=13,012人|highlights.0#5=10.91%|highlights.0#6=13.28% -->
+<!-- facts: source:sapporo-year=令和7年度|source:sapporo-rate=31.3%|source:ratio-misread=17.9% -->
 
 ## 完成度
 
-3課題・6題・12通りの比較と、根拠つき調査カードの端末保存を実装しました。試験97件が通過し、内訳はnpm test 93件と原本照合4件です。型検査のエラーは0件。Chromium、WebKit、Firefoxで測定した表示状態では、幅390pxの横はみ出しは0pxでした。カードから出典とCSV行をたどれます。
+6題・12通りの比較、元表の参照、根拠付き調査カードの端末保存を実装しました。通常試験93件（画面と公開データの計算など）と原本照合4件（値や出典行と原表の一致など）は、計97件すべてで期待した結果と一致しました。Chromium・WebKit・Firefoxで測定し、幅390pxで横はみ出しは0pxでした。
 
-空白を除いた字数 156字
+空白込みの字数 155字
 
-<!-- facts: counts.topics=3課題|counts.questions=6題|counts.comparison_variants=12通り|claims.tests_passed=97件|verification.npm_test.passed=93件|verification.raw_source_tests.passed=4件|claims.tsc_errors=0件|claims.overflow_390_px@key#0=390px|claims.overflow_390_px=0px -->
+<!-- facts: counts.questions=6題|counts.comparison_variants=12通り|verification.npm_test.passed=93件|verification.raw_source_tests.passed=4件|claims.tests_passed=97件|claims.overflow_390_px@key#0=390px|claims.overflow_390_px=0px -->
 
 ## 挑戦度
 
-構成割合を出すには地域・年・対象集団をそろえ、増減を比べるには期間の長さをそろえます。画面・静的JSONの生成・MCPが共通の統計計算を使い、比較の判定と理由を返します。静的JSONは14ファイル、MCPは4道具です。AIからも値と出典の行をたどれ、調査カードの結論は子どもが自分の言葉で書きます。
+本作の6題では、地域統計の比較条件を確かめ、元表と出典を添えて結論を言い直します。画面の比較結果は公開データで読めます。開発者はAIから同じ計算を呼び出し、比べられるかを理由と出典で確かめます。原本の新版を登録し、使う地域・年・項目を見直して教材を作り直し、全国の収録データで別の町の題へ広げる計画です。
 
-空白を除いた字数 149字
+空白込みの字数 152字
 
-<!-- facts: claims.api_files=14ファイル|claims.mcp_tools=4道具 -->
+<!-- facts: counts.questions=6題 -->
 
-**出典**　[作品画面](https://driedsandwich.github.io/local-data-detective/)、[README「授業で使う」](../README.md#授業で使う)、[検証記録](../submission/facts.json)、[数値の出典](NUMBERS.md)
+**出典**　[作品画面](https://driedsandwich.github.io/local-data-detective/) ／ [授業案](../README.md#授業で使う) ／ [学力調査・先行例・全国データの出典](SOURCES.md) ／ [検証記録](../submission/facts.json) ／ [数値の照合表](NUMBERS.md)

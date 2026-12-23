@@ -8,20 +8,62 @@ const rows = [];
 const digits = /[0-9０-９]/u;
 // Comma grouping, decimal places, and the sign must all match the source.
 const numeral = /[−-]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?/g;
-const units = /^(?:人|年|歳(?:未満)?|課題|題|地域|通り|系列|件|ファイル|道具|px|%)?$/u;
+const units = /^(?:人|年(?:度)?|歳(?:未満)?|課題|テーマ|題|地域|通り|系列|件|ファイル|道具|文字|px|%)?$/u;
+const sources = new Map();
+for (const [index, line] of read('./SOURCES.md').split(/\r?\n/).entries()) {
+  const entry = /^- <a id="([a-z0-9-]+)"><\/a> \*\*([^*]+)\*\*.+\]\(https:\/\/[^)]+\)$/.exec(line);
+  if (!entry) continue;
+  const [, id, value] = entry;
+  assert.ok(!sources.has(id), `SOURCES.md の数値参照 ${id} が重複しています`);
+  sources.set(id, { value, line: index + 1 });
+}
 
 function add(where, ref, display) {
-  const [, path, asKey, capture] = /^([\w.]+)(@key)?(?:#(\d+))?$/.exec(ref) ?? [];
+  if (ref.startsWith('source:')) {
+    const id = ref.slice('source:'.length);
+    const source = sources.get(id);
+    assert.ok(source, `${where} に存在しない出典 ${id}`);
+    assert.ok(digits.test(source.value), `${where} に数以外の出典 ${id} があります`);
+    assert.equal(display, source.value, `${where} の SOURCES.md#${id}`);
+    rows.push([where, display, `SOURCES.md ${source.line}行`, source.value, `SOURCES.md#${id}`]);
+    return;
+  }
+  const [, apiFile, path, mode, capture] =
+    /^(?:api:(challenges\.json|(?:observations|results)\/Q[1-6]\.json):)?([\w*]+(?:\.[\w*]+)*)(?:@(key|major|length))?(?:#(\d+))?$/.exec(ref) ?? [];
   assert.ok(path, `${where} に無効な参照 ${ref}`);
+  assert.ok(!['major', 'length'].includes(mode) || capture === undefined, `${where} に無効な参照 ${ref}`);
+  const apiLink = apiFile && `../site/api/v1/${apiFile}`;
+  const data = apiLink ? JSON.parse(read(apiLink)) : facts;
   const keys = path.split('.');
-  const value = keys.reduce((node, key) => {
+  const property = (node, key) => {
     assert.ok(node !== null && typeof node === 'object' && Object.hasOwn(node, key),
-      `${where} に存在しない参照 ${path}`);
+      `${where} に存在しない参照 ${ref}`);
     return node[key];
-  }, facts);
-  const source = asKey ? keys.at(-1) : value;
+  };
+  const lengthOf = item => {
+    assert.ok(typeof item === 'string' || Array.isArray(item), `${ref} は文字列または配列を指定してください`);
+    return [...item].length;
+  };
+  const wildcard = keys.indexOf('*');
+  let value;
+  if (wildcard === -1) {
+    value = keys.reduce(property, data);
+  } else {
+    assert.equal(mode, 'length', `${ref} は共通の長さを照合する場合にのみ * を使えます`);
+    const entries = keys.slice(0, wildcard).reduce(property, data);
+    assert.ok(Array.isArray(entries) && entries.length > 0, `${ref} は空でない配列を指定してください`);
+    const lengths = entries.map(entry => lengthOf(keys.slice(wildcard + 1).reduce(property, entry)));
+    assert.ok(lengths.every(length => length === lengths[0]), `${ref} の長さが揃っていません`);
+    value = lengths[0];
+  }
+  const source = mode === 'key' ? keys.at(-1) : mode === 'length' && wildcard === -1 ? lengthOf(value) : value;
   assert.ok(typeof source === 'string' || typeof source === 'number', `${ref} は単独の値を指定してください`);
-  const expected = capture === undefined ? String(source) : String(source).match(numeral)?.[Number(capture)];
+  let expected = String(source);
+  if (mode === 'major') {
+    expected = /^(?:[A-Za-z]+ )?(\d+)(?:\.\d+)+$/.exec(expected)?.[1];
+  } else if (capture !== undefined) {
+    expected = expected.match(numeral)?.[Number(capture)];
+  }
   assert.ok(expected, `${where} の参照から数を取り出せません ${ref}`);
 
   if (typeof source === 'number' || capture !== undefined) {
@@ -34,7 +76,10 @@ function add(where, ref, display) {
     assert.equal(display, expected, `${where} の ${ref}`);
   }
   assert.ok(digits.test(display), `${where} に数以外の照合行があります`);
-  rows.push([where, display, path + (asKey ? ' （欄名）' : ''), String(value)]);
+  const modeLabel = { key: ' （欄名）', major: ' （メジャー版）', length: ' （長さ）' };
+  const label = path + (modeLabel[mode] ?? '');
+  rows.push([where, display, apiFile ? `site/api/v1/${apiFile} → ${label}` : label,
+    String(mode === 'length' ? source : value), apiLink]);
 }
 
 function readPairs(text) {
@@ -53,7 +98,13 @@ let outsideSlides = slideHtml;
 for (const [index, [section, html]] of slides.entries()) {
   const where = String(index + 1) + '頁';
   outsideSlides = outsideSlides.replace(section, '');
-  const rest = html.replace(/<([a-z][\w-]*)\b[^>]*\bdata-fact="([^"]+)"[^>]*>([^<]*)<\/\1>|<img\b[^>]*>/g,
+  const content = html.replace(/<span data-page-ref="([\w-]+)">([^<]*)<\/span>/g, (_, id, display) => {
+    const target = slides.findIndex(([section]) => section.startsWith(`<section class="slide" id="${id}"`));
+    assert.ok(target !== -1, `${where} に存在しない頁への参照 ${id}`);
+    assert.equal(display, `${target + 1}頁`, `${where} の頁参照 ${id}`);
+    return '';
+  });
+  const rest = content.replace(/<([a-z][\w-]*)\b[^>]*\bdata-fact="([^"]+)"[^>]*>([^<]*)<\/\1>|<img\b[^>]*>/g,
     (element, tag, ref, display) => {
       if (tag) {
         add(where, ref, display.trim());
@@ -69,7 +120,7 @@ for (const [index, [section, html]] of slides.entries()) {
       }
       return '';
     });
-  assert.ok(!/\bdata-(?:image-)?fact/.test(rest), `${where} に未処理の照合指定があります`);
+  assert.ok(!/\bdata-(?:fact|image-fact|page-ref)/.test(rest), `${where} に未処理の照合指定があります`);
   assert.ok(!digits.test(rest.replace(/<[^>]*>/g, '')),
     `${where} に未照合の数があります`);
 }
@@ -78,10 +129,10 @@ assert.ok(!digits.test(outsideSlides.replace(/<[^>]*>/g, '')), '頁の外に未�
 const form = read('./FORM_FIELDS.md');
 const formChars = {};
 for (const [, name, body, declared, annotations] of form.matchAll(
-  /^## (.+)\r?\n\r?\n(.+)\r?\n\r?\n空白を除いた字数 (\d+)字\r?\n\r?\n<!-- facts: (.+) -->$/gm,
+  /^## (.+)\r?\n\r?\n(.+)\r?\n\r?\n空白込みの字数 (\d+)字\r?\n\r?\n<!-- facts: (.+) -->$/gm,
 )) {
   assert.ok(!Object.hasOwn(formChars, name), `${name} が重複しています`);
-  const length = [...body.replace(/\s/gu, '')].length;
+  const length = [...body].length;
   assert.equal(length, Number(declared), `${name} の字数表示`);
   assert.ok(length <= 200, `${name} は200字以内にしてください`);
   formChars[name] = length;
@@ -106,9 +157,13 @@ const [before, rest] = numbers.split(start);
 const [previousTable, after] = rest.split(end);
 assert.ok(after !== undefined, 'NUMBERS.md の照合表の目印を確認してください');
 const escapeCell = value => value.replaceAll('|', '\\|');
-const table = '\n\n| 頁・欄 | 資料での書き方 | facts.json の欄の道 | 欄の値 |\n' +
+const table = '\n\n| 頁・欄 | 資料での書き方 | 照合先 | 照合先の値 |\n' +
   '| --- | --- | --- | --- |\n' +
-  rows.map(row => '| ' + row.map(value => '`' + escapeCell(value) + '`').join(' | ') + ' |').join('\n') +
+  rows.map(([where, display, reference, value, link]) => {
+    const code = text => '`' + escapeCell(text) + '`';
+    const citation = link ? `[${reference}](${link})` : code(reference);
+    return `| ${code(where)} | ${code(display)} | ${citation} | ${code(value)} |`;
+  }).join('\n') +
   '\n\n';
 if (process.argv.includes('--write')) {
   writeFileSync(numbersFile, before + start + table + end + after);
