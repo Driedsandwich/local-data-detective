@@ -27,6 +27,7 @@
 | `4頁` | `5,000,000人` | `highlights.1` | `北海道の総人口は2022年から2023年に0.93%減りました。目盛りを5,000,000人から始めた場合、同じ期間に棒の見える長さは34.29%短くなりました。` |
 | `4頁` | `0.93%` | `highlights.1` | `北海道の総人口は2022年から2023年に0.93%減りました。目盛りを5,000,000人から始めた場合、同じ期間に棒の見える長さは34.29%短くなりました。` |
 | `4頁` | `34.29%` | `highlights.1` | `北海道の総人口は2022年から2023年に0.93%減りました。目盛りを5,000,000人から始めた場合、同じ期間に棒の見える長さは34.29%短くなりました。` |
+| `4頁` | `5,000,000` | [site/api/v1/results/Q3.json → variants.1.result.axis.lower](../site/api/v1/results/Q3.json) | `5000000` |
 | `4頁` | `140,000` | [site/api/v1/results/Q3.json → variants.1.result.axis.lengths.0](../site/api/v1/results/Q3.json) | `140000` |
 | `4頁` | `92,000` | [site/api/v1/results/Q3.json → variants.1.result.axis.lengths.1](../site/api/v1/results/Q3.json) | `92000` |
 | `4頁` | `140,000` | [site/api/v1/results/Q3.json → variants.1.result.axis.lengths.0](../site/api/v1/results/Q3.json) | `140000` |
