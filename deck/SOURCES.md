@@ -17,6 +17,8 @@
 
 | 名 | 読んだ範囲と短い引用 | 一次資料 |
 | --- | --- | --- |
+| すうじ探偵事務所 | README の説明と事件の一覧。「数字の「見せ方」にだまされない力を、探偵ゲームで鍛えるアプリです。」「対象は小学校高学年〜中学生。」。舞台は物語の町「数見町」で、最後に合言葉カードが付く（2026-12-25閲覧）。 | [制作者の README](https://github.com/futaman/numeracy_learning) |
+| Fake Chart Detective | 紹介の頁。「see the raw numbers behind it and rebuild the chart honestly」。対象は Grades 6-12（2026-12-25閲覧）。 | [Cuemath の頁](https://www.cuemath.com/real-world-math/fake-chart-detective/) |
 | まちケア・ステップ | 「まちケア・ステップでの学び」「データキッズが目指すこと」。抜き書き「自分の考えに基づいてデータを『数える』『分ける』」「最後に自分の言葉で『伝える』」（引用内のかぎ括弧を二重に変更）。 | [公式サービス説明](https://step.machicare.co.jp/) |
 | キッズすたっと～探そう統計データ～ | 「自分の住んでいる地域や、授業に出てくるキーワードなどから統計データを探すことができる検索サイトです。」 | [総務省のサイト説明](https://dashboard.e-stat.go.jp/kids/static/whatIs) |
 | わくわく！統計アカデミー for KIDS 2023 | 印刷頁11「自分の住む都道府県のデータを調べよう」の記入指示。33〜34頁「原点（ゼロ）を書く」「適切な補助線・目盛り」。 | [総務省統計局の教材 PDF](https://www.stat.go.jp/naruhodo/wakuwaku/pdf/kyouzai.pdf) |
@@ -24,8 +26,10 @@
 
 - <a id="academy-year"></a> **2023**。表紙の教材名にある年。抜き書き「わくわく！統計アカデミー for KIDS 2023」。[総務省統計局の教材 PDF](https://www.stat.go.jp/naruhodo/wakuwaku/pdf/kyouzai.pdf)
 
-以下も開いて読んだ。スライドの比較表には上記の四例を採用した。
+以下も開いて読んだ。スライドの比較表には、すうじ探偵事務所、Fake Chart Detective、わくわく！統計アカデミー、まちケア・ステップを採用した。
 
+- とうけいクエスト（仮）。アーバンデータチャレンジ2026に参加するチームの案の一つ。小中学生が自分の町のデータでグラフを作る学び場で、状態は「アイデア」。同じチームの README は、応募に向けて作る作品を政治教育の「Politica」としている（2026-12-25閲覧）。[案の README](https://github.com/akazuki0117-netizen/2026_UrbanDataChallenge/blob/main/idea/akazuki0117-netizen/toukei-quest/README.md)
+- MediaWatch。誤解を招くグラフの読み方を教えるゲームを高校生101人で確かめた研究。要旨と導入を読んだ（2026-12-25閲覧）。[論文 PDF](https://ceur-ws.org/Vol-3669/paper8.pdf)
 - アーバンデータチャレンジ「2025ファイナル審査結果」。ビジネス・プロフェッショナル部門の優秀賞の行に子ども統計教室「まちケア・ステップ」。[主催の受賞結果](https://urbandata-challenge.jp/news/udc2025prize)
 - CODAP の教育者向け頁には対象学年と教科の一覧があり、操作説明には表やグラフで選んだデータが開いている表・グラフ・地図でも選択されるとある。ブラウズ用の取得でエラーが出たため、両頁の HTML を取得し直して本文を確認した。[教育者向け説明](https://codap.concord.org/educators/)・[グラフの選択操作](https://codap.concord.org/how-to/select-data-in-a-graph/)
 

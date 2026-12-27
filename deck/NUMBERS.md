@@ -20,12 +20,17 @@
 | `2頁` | `31.3%` | [SOURCES.md 8行](SOURCES.md#sapporo-rate) | `31.3%` |
 | `2頁` | `31.0%` | [SOURCES.md 9行](SOURCES.md#national-rate) | `31.0%` |
 | `2頁` | `17.9%` | [SOURCES.md 10行](SOURCES.md#ratio-misread) | `17.9%` |
-| `4頁` | `2022年` | `highlights.1` | `北海道の総人口は2022年から2023年に0.93%減りました。目盛りを5,000,000人から始めた場合、同じ期間に棒の見える長さは34.29%短くなりました。` |
+| `4頁` | `0人` | [site/api/v1/results/Q3.json → variants.0.result.axis.lower](../site/api/v1/results/Q3.json) | `0` |
 | `4頁` | `5,140,000人` | [site/api/v1/observations/Q3.json → observations.0.value](../site/api/v1/observations/Q3.json) | `5140000` |
-| `4頁` | `2023年` | `highlights.1` | `北海道の総人口は2022年から2023年に0.93%減りました。目盛りを5,000,000人から始めた場合、同じ期間に棒の見える長さは34.29%短くなりました。` |
+| `4頁` | `2022年` | `highlights.1` | `北海道の総人口は2022年から2023年に0.93%減りました。目盛りを5,000,000人から始めた場合、同じ期間に棒の見える長さは34.29%短くなりました。` |
 | `4頁` | `5,092,000人` | [site/api/v1/observations/Q3.json → observations.1.value](../site/api/v1/observations/Q3.json) | `5092000` |
-| `4頁` | `5,000,000人` | `highlights.1` | `北海道の総人口は2022年から2023年に0.93%減りました。目盛りを5,000,000人から始めた場合、同じ期間に棒の見える長さは34.29%短くなりました。` |
+| `4頁` | `2023年` | `highlights.1` | `北海道の総人口は2022年から2023年に0.93%減りました。目盛りを5,000,000人から始めた場合、同じ期間に棒の見える長さは34.29%短くなりました。` |
 | `4頁` | `0.93%` | `highlights.1` | `北海道の総人口は2022年から2023年に0.93%減りました。目盛りを5,000,000人から始めた場合、同じ期間に棒の見える長さは34.29%短くなりました。` |
+| `4頁` | `5,000,000人` | `highlights.1` | `北海道の総人口は2022年から2023年に0.93%減りました。目盛りを5,000,000人から始めた場合、同じ期間に棒の見える長さは34.29%短くなりました。` |
+| `4頁` | `5,140,000人` | [site/api/v1/observations/Q3.json → observations.0.value](../site/api/v1/observations/Q3.json) | `5140000` |
+| `4頁` | `2022年` | `highlights.1` | `北海道の総人口は2022年から2023年に0.93%減りました。目盛りを5,000,000人から始めた場合、同じ期間に棒の見える長さは34.29%短くなりました。` |
+| `4頁` | `5,092,000人` | [site/api/v1/observations/Q3.json → observations.1.value](../site/api/v1/observations/Q3.json) | `5092000` |
+| `4頁` | `2023年` | `highlights.1` | `北海道の総人口は2022年から2023年に0.93%減りました。目盛りを5,000,000人から始めた場合、同じ期間に棒の見える長さは34.29%短くなりました。` |
 | `4頁` | `34.29%` | `highlights.1` | `北海道の総人口は2022年から2023年に0.93%減りました。目盛りを5,000,000人から始めた場合、同じ期間に棒の見える長さは34.29%短くなりました。` |
 | `4頁` | `5,000,000` | [site/api/v1/results/Q3.json → variants.1.result.axis.lower](../site/api/v1/results/Q3.json) | `5000000` |
 | `4頁` | `140,000` | [site/api/v1/results/Q3.json → variants.1.result.axis.lengths.0](../site/api/v1/results/Q3.json) | `140000` |
@@ -49,7 +54,7 @@
 | `5頁` | `2020年` | [site/api/v1/observations/Q5.json → observations.1.evidence.year](../site/api/v1/observations/Q5.json) | `2020` |
 | `5頁` | `2020年` | [site/api/v1/observations/Q5.json → observations.2.evidence.year](../site/api/v1/observations/Q5.json) | `2020` |
 | `5頁` | `15歳未満` | `highlights.0` | `2020年の15歳未満の住民は札幌市215,366人、千歳市13,012人。住民全員のうち15歳未満の割合は札幌市10.91%、千歳市13.28%。` |
-| `6頁` | `2023` | [SOURCES.md 25行](SOURCES.md#academy-year) | `2023` |
+| `6頁` | `2023` | [SOURCES.md 27行](SOURCES.md#academy-year) | `2023` |
 | `8頁` | `3テーマ` | `counts.topics` | `3` |
 | `8頁` | `6題` | `counts.questions` | `6` |
 | `8頁` | `12通り` | `counts.comparison_variants` | `12` |
@@ -77,8 +82,8 @@
 | `11頁` | `471ad23bd8f9` | `data_version.0.sha256_prefix` | `471ad23bd8f9` |
 | `11頁` | `SSDSE-B-2026` | `data_version.1.id` | `SSDSE-B-2026` |
 | `11頁` | `0fdbe5f603bb` | `data_version.1.sha256_prefix` | `0fdbe5f603bb` |
-| `11頁` | `10月1日` | [SOURCES.md 42行](SOURCES.md#population-date) | `10月1日` |
-| `11頁` | `5月1日` | [SOURCES.md 43行](SOURCES.md#school-date) | `5月1日` |
+| `11頁` | `10月1日` | [SOURCES.md 46行](SOURCES.md#population-date) | `10月1日` |
+| `11頁` | `5月1日` | [SOURCES.md 47行](SOURCES.md#school-date) | `5月1日` |
 | `11頁` | `256` | `data_version.0.sha256_prefix （欄名）` | `471ad23bd8f9` |
 | `11頁` | `12文字` | `data_version.0.sha256_prefix （長さ）` | `12` |
 | `応募・作品概要` | `3テーマ` | `counts.topics` | `3` |

@@ -364,6 +364,23 @@
     .slide:not(:last-child) { break-after: page; }
   }
   .practice-note { display: block; font-weight: 400; color: inherit; margin-top: 2px; }
+  .card-digest { align-self: center; padding: 26px 26px 22px; background: var(--mint); border-radius: 14px; }
+  .card-digest h2 { font-size: 33px; line-height: 1.3; }
+  .card-digest dl { display: grid; margin: 16px 0 0; }
+  .card-digest dt { font-size: 26px; color: var(--muted); }
+  .card-digest dd { margin: 0 0 12px; font-size: 32px; line-height: 1.35; font-weight: 650; }
+  .card-digest .told { color: var(--teal-dark); font-size: 35px; font-weight: 750; }
+  .card-digest p { font-size: 24px; color: var(--muted); }
+  .axis-example .axis-pair { gap: 24px; margin-top: 18px; }
+  .axis-chart h3 { font-size: 32px; }
+  .axis-body { display: grid; grid-template-columns: 1fr 318px; gap: 26px; align-items: center; }
+  .axis-chart .chart-grid { height: 268px; margin-top: 10px; }
+  .axis-read { display: grid; justify-items: start; font-size: 32px; }
+  .axis-read .number { font-size: 84px; }
+  .column::after { flex: none; }
+  #reading .axis-example { padding-block: 20px 24px; margin-top: 28px; }
+  #reading .reading-keys { margin-top: 26px; }
+  .axis-read b { font-size: 40px; color: var(--teal-dark); }
 </style>
 </head>
 <body>
@@ -390,10 +407,10 @@
           <figure class="chart" aria-label="人数の棒グラフ">
             <h3>人数</h3>
             <div class="chart-grid">
-              <div class="column" style="--bar: calc(100% * 215366 / 240000)">
+              <div class="column" style="--bar: calc(100% * 215366 / 256000)">
                 <strong class="bar-value" data-fact="highlights.0#2">215,366人</strong><span class="city">札幌市</span>
               </div>
-              <div class="column" style="--bar: calc(100% * 13012 / 240000)">
+              <div class="column" style="--bar: calc(100% * 13012 / 256000)">
                 <strong class="bar-value" data-fact="highlights.0#3">13,012人</strong><span class="city">千歳市</span>
               </div>
             </div>
@@ -411,9 +428,15 @@
           </figure>
         </div>
       </div>
-      <figure class="scene-card">
-        <img class="card-image" src="../submission/screens/1440-03-card.png" alt="札幌と千歳について、答えと結論、試した見方、出典と保存ボタンが並ぶ調査カード。">
-      </figure>
+      <div class="card-digest">
+        <h2>札幌と千歳の子ども</h2>
+        <dl>
+          <dt>選んだ答え</dt><dd>最初の考えを言い直す</dd>
+          <dt>書いた結論</dt><dd class="told">札幌市は人数が多く、<br>千歳市は割合が高い。</dd>
+          <dt>試した見方</dt><dd>割合・人数</dd>
+        </dl>
+        <p>カードの要点。画面は<span data-page-ref="card">3頁</span>。</p>
+      </div>
     </div>
     <div class="callout scene-condition">
       <strong>比べた条件</strong>
@@ -499,11 +522,23 @@
     <div class="callout axis-example after-title">
       <div class="axis-heading">
         <h3>別の題の例｜北海道の総人口</h3>
-        <p><span class="nowrap"><span data-fact="highlights.1#0">2022年</span> <span data-fact="api:observations/Q3.json:observations.0.value">5,140,000人</span> → <span data-fact="highlights.1#1">2023年</span> <span data-fact="api:observations/Q3.json:observations.1.value">5,092,000人</span></span>　<span class="nowrap">目盛りは<span data-fact="highlights.1#3">5,000,000人</span>から。</span></p>
+        <p>同じ人口でも、目盛りの始まりで棒の見え方が変わる（人口推計・<span data-page-ref="sources">11頁</span>）。</p>
       </div>
       <div class="axis-pair">
-        <div class="metric"><h3>総人口（人口推計・<span data-page-ref="sources">11頁</span>）</h3><p><strong class="number" data-fact="highlights.1#2">0.93%</strong>減</p></div>
-        <div class="metric"><h3>グラフの棒は見かけ上</h3><p><strong class="number" data-fact="highlights.1#4">34.29%</strong><span class="nowrap">短く見える</span></p></div>
+        <figure class="chart axis-chart" aria-label="目盛りの始まりがゼロの棒グラフ">
+          <h3>目盛りを<span data-fact="api:results/Q3.json:variants.0.result.axis.lower">0人</span>から始める</h3>
+          <div class="axis-body">
+            <div class="chart-grid"><div class="column" style="--bar: calc(100% * 5140000 / 6400000)"><strong class="bar-value" data-fact="api:observations/Q3.json:observations.0.value">5,140,000人</strong><span class="city" data-fact="highlights.1#0">2022年</span></div><div class="column" style="--bar: calc(100% * 5092000 / 6400000)"><strong class="bar-value" data-fact="api:observations/Q3.json:observations.1.value">5,092,000人</strong><span class="city" data-fact="highlights.1#1">2023年</span></div></div>
+            <p class="axis-read"><span>総人口は</span><strong class="number" data-fact="highlights.1#2">0.93%</strong><b>減</b></p>
+          </div>
+        </figure>
+        <figure class="chart axis-chart" aria-label="目盛りを途中から始めた棒グラフ">
+          <h3>目盛りを<span data-fact="highlights.1#3">5,000,000人</span>から始める</h3>
+          <div class="axis-body">
+            <div class="chart-grid"><div class="column" style="--bar: calc(100% * 140000 / 174000)"><strong class="bar-value" data-fact="api:observations/Q3.json:observations.0.value">5,140,000人</strong><span class="city" data-fact="highlights.1#0">2022年</span></div><div class="column" style="--bar: calc(100% * 92000 / 174000)"><strong class="bar-value" data-fact="api:observations/Q3.json:observations.1.value">5,092,000人</strong><span class="city" data-fact="highlights.1#1">2023年</span></div></div>
+            <p class="axis-read"><span>棒の長さは</span><strong class="number" data-fact="highlights.1#4">34.29%</strong><b>短く見える</b></p>
+          </div>
+        </figure>
       </div>
     </div>
     <div class="reading-keys">
@@ -511,7 +546,6 @@
       <div><h3>棒が短くなった割合</h3><p>棒の長さ＝人数−<span data-fact="api:results/Q3.json:variants.1.result.axis.lower">5,000,000</span>人（目盛りの始まり）<br><span class="nowrap">（<span data-fact="api:results/Q3.json:variants.1.result.axis.lengths.0">140,000</span>−<span data-fact="api:results/Q3.json:variants.1.result.axis.lengths.1">92,000</span>）÷<span data-fact="api:results/Q3.json:variants.1.result.axis.lengths.0">140,000</span>×<span data-fact="api:results/Q3.json:variants.1.result.axis.formulas.2#3">100</span></span></p></div>
       <div><h3>減る速さは期間をそろえて比べる</h3><p>北海道の小学校児童数の増減（<span data-page-ref="sources">11頁</span>）<br><span class="nowrap"><span data-fact="api:results/Q6.json:conditions.variants.1.query.left.start.year">2012</span>→<span data-fact="api:results/Q6.json:conditions.variants.1.query.left.end.year">2013年度</span>　<span data-fact="api:results/Q6.json:variants.1.result.periods.0.difference">−3,653人</span></span><br><span class="nowrap"><span data-fact="api:results/Q6.json:conditions.variants.1.query.right.start.year">2022</span>→<span data-fact="api:results/Q6.json:conditions.variants.1.query.right.end.year">2023年度</span>　<span data-fact="api:results/Q6.json:variants.1.result.periods.1.difference">−5,975人</span></span></p></div>
     </div>
-    <p class="card-quote"><span>カードの記入例</span>「札幌市は人数が多く、千歳市は割合が高い。」</p>
   </div>
   <footer class="foot">
     <span>データ｜<a href="https://www.nstac.go.jp/use/literacy/ssdse/">独立行政法人統計センター SSDSE</a>（教育用標準データセット）を抽出・計算して作成</span>
@@ -562,23 +596,23 @@
   <header class="masthead"><span>まちのデータ探偵</span><span>挑戦度 ／ 似た物との違い</span></header>
   <div class="content">
     <h2 id="precedents-title">本作は比較条件を確かめて結論を言い直す練習に絞る</h2>
-    <table class="comparison-table after-title" aria-label="公式資料で確かめた先行例と本作の工夫">
+    <table class="comparison-table after-title" aria-label="公開資料で確かめた先行例と本作の工夫">
       <thead><tr><th scope="col">名</th><th scope="col">公開の説明で確かめた活動</th><th scope="col">この作品で扱う活動</th></tr></thead>
       <tbody>
-        <tr><th scope="row"><a href="https://step.machicare.co.jp/">まちケア・ステップ</a></th><td>データを見て数えたり分けたりし、自分の言葉で伝える。</td><td>地域統計の題で人数と割合を切り替え、何を分母にしたかを添えて伝える。</td></tr>
-        <tr><th scope="row"><a href="https://dashboard.e-stat.go.jp/kids/static/whatIs">キッズすたっと</a></th><td>身近な地域や授業のキーワードから統計を探せる。</td><td>用意した問いに沿って予想し、元表で確かめて結論を言い直す。</td></tr>
+        <tr><th scope="row"><a href="https://github.com/futaman/numeracy_learning">すうじ探偵事務所</a></th><td>物語の町の事件で、グラフや数字の見せ方のわなを調べて見破る。</td><td><span class="nowrap">地域の公的統計の</span>元表で比較条件を確かめ、結論を自分の言葉で言い直す。</td></tr>
+        <tr><th scope="row"><a href="https://www.cuemath.com/real-world-math/fake-chart-detective/">Fake Chart Detective</a></th><td>グラフの第一印象の後に元の数字を見て、グラフを作り直す。</td><td>直すのは言葉の結論。元表と出典を添えて<span class="nowrap">調査カード</span>に残す。</td></tr>
         <tr><th scope="row"><a href="https://www.stat.go.jp/naruhodo/wakuwaku/pdf/kyouzai.pdf">わくわく！統計アカデミー<br><span class="nowrap">for KIDS <span data-fact="source:academy-year">2023</span></span></a></th><td>地域データを表に記入し、棒グラフの原点や目盛りを学ぶ。</td><td>下限を切り替え、元の値と棒の見え方を見比べて<span class="nowrap">調査カード</span>に残す。</td></tr>
-        <tr><th scope="row"><a href="https://www.toukei.metro.tokyo.lg.jp/manabou/syou/ma1204s00g.htm">東京都「まなぼう統計」</a></th><td>データを分析し、提案書を作って発表する。</td><td>人数と割合・目盛り・年の読み違いに絞り、<span class="nowrap">根拠付き</span>の短い結論を残す。</td></tr>
+        <tr><th scope="row"><a href="https://step.machicare.co.jp/">まちケア・ステップ</a></th><td>データを見て数えたり分けたりし、自分の言葉で伝える。</td><td>地域統計の題で人数と割合を切り替え、何を分母にしたかを添えて伝える。</td></tr>
       </tbody>
     </table>
   </div>
   <footer class="foot">
-    <span>出典｜各名称の公式資料。引用箇所は <a href="https://github.com/Driedsandwich/local-data-detective/blob/main/deck/SOURCES.md#prior">出典の抜き書き</a> を参照。</span>
+    <span>出典｜各名称の公開資料。引用箇所は <a href="https://github.com/Driedsandwich/local-data-detective/blob/main/deck/SOURCES.md#prior">出典の抜き書き</a> を参照。</span>
     <span class="foot-links"><a href="https://driedsandwich.github.io/local-data-detective/">作品画面</a><span>DriedSandwich</span><span class="folio" aria-hidden="true"></span></span>
   </footer>
   <aside class="speaker-notes" aria-label="発表者メモ" hidden>
     <h3>発表者メモ</h3>
-    <p>データに触れて伝える学びには先行例があります。本作で審査してほしい点は、比較条件を確かめてから言い直す操作の流れです。</p>
+    <p>データに触れて伝える学びや、誤解を招くグラフを見抜く教材（すうじ探偵事務所、Fake Chart Detective、MediaWatchなど）には先行例があります。本作で見てほしい点は、地域の公的統計の元表で比較条件を確かめ、結論を言い直し、根拠付きの調査カードに残す流れです。</p>
   </aside>
 </section>
 
